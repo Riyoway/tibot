@@ -108,7 +108,7 @@ def _test_alert(config: Config, client: HttpClient, source: XSource | TrackerSou
     if not config.discord_channel_id:
         raise ConfigError("Use /tibot test, or set DISCORD_CHANNEL_ID for CLI testing")
     notifier = DiscordNotifier(config, client)
-    # Legacy CLI test never pings; use slash commands for Ghost Ping tests.
+    # Legacy CLI test never pings; use slash commands for mention tests.
     notifier.check_access()
     config.validate(source=True, translation=True)
     post = latest_post(source, {})

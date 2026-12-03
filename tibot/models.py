@@ -57,15 +57,6 @@ class RouteRecord(TypedDict):
     subscribed_at: float
 
 
-class GhostJobRecord(TypedDict):
-    channel_id: str
-    post_key: str
-    users_json: str
-    phase: Literal["ready", "inflight", "delete"]
-    message_id: str | None
-    due: float
-
-
 class PendingDeliveryRecord(TypedDict):
     channel_id: str
     post_key: str

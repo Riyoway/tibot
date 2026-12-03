@@ -226,7 +226,7 @@ class DiscordNotifier:
         ):
             raise DeliveryError("Discord mention IDs are invalid.")
         mentions = [f"<@{value}>" for value in user_ids] + [f"<@&{value}>" for value in role_ids]
-        content = " ".join(mentions)
+        content = "||" + " ".join(mentions) + "||" if mentions else ""
         if utf16_length(content) > MAX_MESSAGE_UNITS:
             raise DeliveryError("Too many Discord mentions for one notification.")
 

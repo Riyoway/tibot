@@ -118,14 +118,21 @@ class DeliveryTests(unittest.TestCase):
                 "replied_user": False,
             },
         )
-        self.assertIn("<@223456789012345678>", payload["content"])
-        self.assertIn("<@&323456789012345678>", payload["content"])
+        self.assertEqual(payload["content"], "||<@223456789012345678> <@&323456789012345678>||")
         for embed in payload["embeds"]:
             self.assertNotIn("@everyone", embed["description"])
             self.assertNotIn("<@999>", embed["description"])
             self.assertNotIn("[official](https://evil.example)", embed["description"])
             self.assertNotIn("https://evil.example", embed["description"])
         self.assertNotIn("@everyone", payload["content"])
+
+    def test_spoiler_delimiters_are_included_in_the_message_limit(self):
+        users = tuple(str(10000000000000000000 + index) for index in range(83))
+        # Legacy configured mentions would fit at 1997 characters without spoilers.
+        with self.assertRaisesRegex(DeliveryError, "Too many Discord mentions"):
+            DiscordNotifier(
+                config(mention_user_ids=users, mention_role_ids=("1",)), FakeHTTP()
+            ).build_payload(self.post, Translation("", "none"))
 
     def test_long_japanese_emoji_text_stays_inside_all_embed_limits(self):
         text = "日😀[*]" * 3000

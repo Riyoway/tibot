@@ -34,7 +34,7 @@ python -m tibot preview --language zh-CN
 python -m tibot preview --language zh-TW
 ```
 
-These commands do not send Discord messages. Use your own dedicated bot and test server for changes involving command synchronization, Discord permissions, or delivery. A private test should cover channel embeds, self-only Ghost Ping, DM opt-in/opt-out, and language persistence when those behaviors change.
+These commands do not send Discord messages. Use your own dedicated bot and test server for changes involving command synchronization, Discord permissions, or delivery. A private test should cover channel embeds with spoiler-formatted mentions, self-only test mentions, DM opt-in/opt-out, and language persistence when those behaviors change.
 
 ## Project layout
 
@@ -53,7 +53,7 @@ These commands do not send Discord messages. Use your own dedicated bot and test
 | `tibot/routes.py` | Persistent subscriptions, preferences, and mention settings. |
 | `tibot/state.py` | SQLite source state, delivery queue, and process locking. |
 | `tibot/models.py` | Post/translation values, cache compatibility, and typed state records. |
-| `tibot/multidelivery.py` | Delivery to multiple destinations and Ghost Ping cleanup. |
+| `tibot/multidelivery.py` | Delivery to multiple destinations with registered channel mentions. |
 | `tibot/app.py` | Synchronous single-channel delivery runner. |
 | `tibot/delivery.py` | Safe, bounded Discord embed payloads and message API requests. |
 | `tibot/retry.py` | Shared retry timing for polling and delivery. |
@@ -86,7 +86,7 @@ Interface localization and post translation are separate features. A new interfa
 
 Preserve individual-user opt-in, permission checks, explicit mention allowlists, original source links, and duplicate prevention. Tests should exercise observable behavior, especially retries, restarts, subscription removal, and independent destinations.
 
-Use fixtures or mocks for automated tests. Do not require live tokens or send messages to real users from the test suite. Keep SQLite operations on the event-loop thread and move only blocking network work into worker threads. Recheck subscriptions and language settings after awaited translation, and retain separate handling for uncertain Ghost Ping sends and known-message cleanup.
+Use fixtures or mocks for automated tests. Do not require live tokens or send messages to real users from the test suite. Keep SQLite operations on the event-loop thread and move only blocking network work into worker threads. Recheck subscriptions, language settings, and registered mention recipients after awaited translation. Server alerts carry spoiler-formatted mentions and embeds in one retained message; DM alerts have no mentions. Preserve self-only mention behavior for `/tibot test ping_me:true`.
 
 Do not commit or package `.env`, the database, logs, caches, virtual environments, or the private `.ai/standards/` snapshot. A source ZIP includes the locale catalogs and development configuration; it does not include installed dependencies.
 

@@ -10,7 +10,7 @@ from typing import Literal, cast
 
 from .config import Config
 from .i18n import SUPPORTED_LANGUAGES, normalize_locale, resolve_locale, text
-from .models import Batch, GhostJobRecord, Post, RouteRecord, Translation
+from .models import Batch, Post, RouteRecord, Translation
 from .state import State, matches, post_epoch
 
 MAX_MENTIONS = 50
@@ -41,15 +41,6 @@ class Routes(State):
                 user_id TEXT NOT NULL,
                 PRIMARY KEY(channel_id,user_id)
             );
-            CREATE TABLE IF NOT EXISTS ghost_jobs (
-                channel_id TEXT NOT NULL,
-                post_key TEXT NOT NULL,
-                users_json TEXT NOT NULL,
-                phase TEXT NOT NULL,
-                message_id TEXT,
-                due REAL NOT NULL,
-                PRIMARY KEY(channel_id,post_key)
-            );
             CREATE TABLE IF NOT EXISTS notification_posts (
                 channel_id TEXT NOT NULL,
                 message_id TEXT NOT NULL,
@@ -65,10 +56,13 @@ class Routes(State):
             );
         """)
         self.db.commit()
-        # If a crash occurred after submitting a ping but before persisting the
-        # message ID, do not send it again. Known IDs are still cleaned up.
+        # Mentions now travel with the alert. Discard legacy jobs without
+        # replaying their sends or deleting any Discord messages.
         with self.db:
-            self.db.execute("DELETE FROM ghost_jobs WHERE phase='inflight'")
+            if self.db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ghost_jobs'"
+            ).fetchone():
+                self.db.execute("DELETE FROM ghost_jobs")
 
     def get_route(self, channel_id: str | int) -> RouteRecord | None:
         row = self.db.execute(
@@ -159,10 +153,6 @@ class Routes(State):
                 "DELETE FROM deliveries WHERE channel_id=? AND status='pending'", (channel_id,)
             )
             self.db.execute("DELETE FROM delivery_limits WHERE channel_id=?", (channel_id,))
-            # Already sent temporary messages must still be removed.
-            self.db.execute(
-                "DELETE FROM ghost_jobs WHERE channel_id=? AND phase='ready'", (channel_id,)
-            )
 
     def mention_ids(self, channel_id: str | int) -> list[str]:
         rows = self.db.execute(
@@ -312,59 +302,4 @@ class Routes(State):
         return None
 
     def complete_alert(self, channel_id: str, post_key: str, message_id: str) -> None:
-        with self.db:
-            updated = self.db.execute(
-                """
-                UPDATE deliveries SET status='sent', message_id=?, sent_at=?, last_error=NULL
-                WHERE channel_id=? AND post_key=? AND status='pending'
-                """,
-                (message_id, time.time(), channel_id, post_key),
-            )
-            route = self.get_route(channel_id)
-            ids = self.mention_ids(channel_id) if route and route["kind"] == "guild" else []
-            if updated.rowcount and ids:
-                self.db.execute(
-                    "INSERT OR IGNORE INTO ghost_jobs VALUES (?, ?, ?, 'ready', NULL, ?)",
-                    (channel_id, post_key, json.dumps(ids), time.time()),
-                )
-
-    def test_ghost(self, channel_id: str | int, key: str, user_id: str | int) -> None:
-        with self.db:
-            self.db.execute(
-                "INSERT OR IGNORE INTO ghost_jobs VALUES (?, ?, ?, 'ready', NULL, ?)",
-                (str(channel_id), key, json.dumps([str(user_id)]), time.time()),
-            )
-
-    def ghosts(self, *, now: float | None = None) -> list[GhostJobRecord]:
-        rows = self.db.execute(
-            """
-            SELECT * FROM ghost_jobs
-            WHERE phase IN ('ready', 'delete') AND due<=?
-            ORDER BY due LIMIT 100
-            """,
-            (time.time() if now is None else now,),
-        )
-        return [cast(GhostJobRecord, dict(row)) for row in rows]
-
-    def ghost_update(
-        self,
-        job: GhostJobRecord,
-        phase: Literal["ready", "inflight", "delete", "done"],
-        *,
-        message_id: str | None = None,
-        delay: float = 0,
-    ) -> None:
-        with self.db:
-            if phase == "done":
-                self.db.execute(
-                    "DELETE FROM ghost_jobs WHERE channel_id=? AND post_key=?",
-                    (job["channel_id"], job["post_key"]),
-                )
-            else:
-                self.db.execute(
-                    """
-                    UPDATE ghost_jobs SET phase=?, message_id=?, due=?
-                    WHERE channel_id=? AND post_key=?
-                    """,
-                    (phase, message_id, time.time() + delay, job["channel_id"], job["post_key"]),
-                )
+        self.sent(channel_id, post_key, message_id)

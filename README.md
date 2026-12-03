@@ -19,8 +19,8 @@ The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes se
 - Optional post translation into the selected non-English language through the free MyMemory service. Translation errors fall back to the original text. English destinations use the original text without calling a translation service.
 - Native embeds for alerts, command replies, status and help. Open the original post or translate it privately with the buttons below each alert.
 - Slash commands for channel subscriptions, personal DMs, individual mentions, and language settings.
-- Ghost Ping in server channels: keep the embed, send a separate mention to configured users, then delete that mention message approximately one second later. DMs receive embeds only.
-- A shared polling loop, SQLite settings, a persistent delivery queue, duplicate prevention, retries, and cleanup for temporary messages with known IDs.
+- Individual mentions in server channels, wrapped in Discord spoiler formatting (`||…||`) above the embeds in the same message. The message stays in the channel. DMs receive embeds only.
+- A shared polling loop, SQLite settings, a persistent delivery queue, duplicate prevention, and retries.
 - No privileged Discord intents. Python and Docker deployment options.
 
 ## Quick start
@@ -31,7 +31,7 @@ Requires Python 3.11 or later, a Discord bot token, and an internet connection. 
 
 Create a dedicated application named **tibot** in the [Discord Developer Portal](https://discord.com/developers/applications), then obtain its bot token. Install it in your server with the `bot` and `applications.commands` scopes.
 
-The destination text channel must allow the bot to **View Channel**, **Send Messages**, and **Embed Links**. The bot can delete its own messages without Manage Messages. Members need permission to use application commands. Message Content and Server Members privileged intents are not required.
+The destination text channel must allow the bot to **View Channel**, **Send Messages**, and **Embed Links**. Members need permission to use application commands. Message Content and Server Members privileged intents are not required.
 
 Use a dedicated application: tibot synchronizes its own global command tree at startup.
 
@@ -129,19 +129,19 @@ Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does 
 | --- | --- |
 | `/tibot channel on` | Enable alerts in the current server text channel. Requires management permission. |
 | `/tibot channel off` | Stop channel alerts, cancel pending deliveries, and clear its mention list. Requires management permission. |
-| `/tibot mention add [user]` | Add yourself to Ghost Ping. Management permission is required to select another member. |
-| `/tibot mention remove [user]` | Remove yourself from Ghost Ping. Management permission is required to select another member. |
+| `/tibot mention add [user]` | Subscribe yourself to channel mentions. Management permission is required to select another member. |
+| `/tibot mention remove [user]` | Unsubscribe yourself from channel mentions. Management permission is required to select another member. |
 | `/tibot mention list` | Show the current channel's configured users privately. |
 | `/tibot dm on` | Subscribe yourself to DM alerts after receiving a confirmation DM. |
 | `/tibot dm off` | Unsubscribe yourself from DM alerts. |
 | `/tibot language value:<language> [scope:<me\|channel>]` | Set your personal language or the current channel's language. |
 | `/tibot status` | Show source health, language settings, channel settings, and your DM status. |
 | `/tibot help` | Show the command guide in your preferred language. |
-| `/tibot test [dm] [ping_me]` | Fetch the latest available post and send it as a clearly labeled sample. `dm:true` targets your own DMs; `ping_me:true` tests only your own registered channel Ghost Ping. |
+| `/tibot test [dm] [ping_me]` | Fetch the latest available post and send it as a clearly labeled sample. `dm:true` targets your own DMs; `ping_me:true` mentions only you, if you are registered for channel mentions. |
 
 The **View on X** button opens the source post. **Translate** opens a private language picker; it uses the original stored post and does not modify the shared message. The English option shows the original. Translation uses the configured provider, and failures retain the original text. New notification buttons remain usable after restarts when the data directory is retained.
 
-Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Ghost Ping supports up to 50 individual users per channel. It never targets roles, `@everyone`, or `@here`.
+Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Channel mentions support up to 50 individual users. Only registered users appear in the spoiler text; roles, `@everyone`, and `@here` are excluded.
 
 ## Configuration
 
@@ -160,7 +160,7 @@ Only `DISCORD_BOT_TOKEN` is required for the default setup. Add optional variabl
 
 For optional provider overrides, set `SOURCE=x` with `X_BEARER_TOKEN` (the official X API may incur charges). The X user ID is looked up automatically unless `X_USER_ID` is explicitly supplied. For translation, set `TRANSLATION_PROVIDER=deepl` with `DEEPL_API_KEY` or `TRANSLATION_PROVIDER=ollama` with `OLLAMA_MODEL` (and `OLLAMA_URL` if not local). The DeepL API endpoint is inferred from the key unless `DEEPL_API_URL` is supplied.
 
-Existing installations can still import legacy `DISCORD_CHANNEL_ID` and `MENTION_USER_IDS` settings once. Use slash commands for new subscriptions. Role IDs are not used for Ghost Ping.
+Existing installations can still import legacy `DISCORD_CHANNEL_ID` and `MENTION_USER_IDS` settings once. Use slash commands for new subscriptions. Role IDs are not used for channel mentions.
 
 ## Verification and development
 
@@ -195,10 +195,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and translation wo
 
 ## Data and operating limits
 
-- Keep `.env` and `data/tracker.sqlite3` across restarts and updates. The database stores subscriptions, language choices, user IDs, delivery state, and cleanup jobs. Do not commit these files. Run only one instance per data directory.
+- Keep `.env` and `data/tracker.sqlite3` across restarts and updates. The database stores subscriptions, language choices, user IDs, and delivery state. Do not commit these files. Run only one instance per data directory.
 - Newly registered destinations receive posts created after registration. The initial source baseline does not replay earlier posts.
 - The feed can publish after the original post, and its delay can exceed the polling interval. This bot cannot guarantee complete coverage or immediate alerts.
-- Ghost Ping deletion is scheduled for approximately one second after sending. Network errors, rate limits, processing delays, and Discord settings affect deletion and push delivery. Known message IDs are retained for cleanup retries. A crash or ambiguous send before the ID is saved can leave a temporary mention message behind; the bot avoids blindly repeating that uncertain ping.
+- Server alerts retain their spoiler-formatted mentions and embeds in one message. Discord notification settings determine whether recipients receive a sound or push notification.
 - Permanent forbidden or missing-destination responses remove DM subscriptions. Users can subscribe again with `/tibot dm on`. Disabling a route cancels pending alerts, but an already in-flight message may still arrive.
 - When enabled for a non-English destination, an external translation provider receives the public post text. Original-only English destinations do not make translation requests. Optional paid providers are used only when explicitly configured.
 

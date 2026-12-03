@@ -89,9 +89,9 @@ class ResetCommands:
             "reply.dm_unavailable",
             "reply.language_invalid",
             "reply.scope_invalid",
-            "reply.ghost_no_dm",
+            "reply.mention_no_dm",
             "reply.test_manager",
-            "reply.ghost_register_first",
+            "reply.mention_register_first",
             "reply.test_failed",
             "reply.command_error",
             "reply.sample_unavailable",
@@ -297,7 +297,7 @@ class ResetCommands:
                     interaction.channel_id
                 )
                 field("channel", label("value.on" if enabled else "value.off"))
-                field("ghost", label("value.on" if subscribed else "value.off"))
+                field("mentions", label("value.on" if subscribed else "value.off"))
                 field(
                     "channel_language",
                     LANGUAGE_NAMES[
@@ -323,7 +323,7 @@ class ResetCommands:
         ) -> None:
             if dm or interaction.guild_id is None:
                 if ping_me:
-                    return await self.respond(interaction, "reply.ghost_no_dm")
+                    return await self.respond(interaction, "reply.mention_no_dm")
             else:
                 if not guild_channel(interaction) or not can_manage(interaction):
                     return await self.respond(interaction, "reply.test_manager")
@@ -332,7 +332,7 @@ class ResetCommands:
                 if ping_me and str(interaction.user.id) not in self.state.mention_ids(
                     interaction.channel_id
                 ):
-                    return await self.respond(interaction, "reply.ghost_register_first")
+                    return await self.respond(interaction, "reply.mention_register_first")
             await interaction.response.defer(ephemeral=True, thinking=True)
             language = (
                 self.user_language(interaction)
@@ -343,6 +343,10 @@ class ResetCommands:
                 post, translation = await self.runner.latest_sample(language)
             except (HttpError, SourceError):
                 return await self.respond(interaction, "reply.sample_unavailable")
+            if ping_me and str(interaction.user.id) not in self.state.mention_ids(
+                interaction.channel_id
+            ):
+                return await self.respond(interaction, "reply.mention_register_first")
             try:
                 if dm or interaction.guild_id is None:
                     dest = await interaction.user.create_dm()
@@ -362,18 +366,13 @@ class ResetCommands:
                         time.time(),
                         language=language,
                         sample=True,
+                        mention_user_ids=(str(interaction.user.id),) if ping_me else (),
                     )
-                    if ping_me:
-                        self.state.test_ghost(
-                            interaction.channel_id,
-                            f"sample:{post.id}:{time.time_ns()}",
-                            interaction.user.id,
-                        )
             except (discord.HTTPException, HttpError, DeliveryError):
                 return await self.respond(interaction, "reply.test_failed")
             message = self.message(interaction, "reply.test_sent")
             if ping_me:
-                message += self.message(interaction, "reply.test_ghost_queued")
+                message += self.message(interaction, "reply.test_mention_sent")
             await reply(interaction, notice(message, color=SUCCESS_COLOR))
 
     def _register_errors(self, root: app_commands.Group) -> None:

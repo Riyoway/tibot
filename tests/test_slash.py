@@ -1,7 +1,6 @@
 """Real command schema and callback checks; Discord requests are never sent."""
 
 import importlib.util
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -253,7 +252,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await command.callback(interaction)
         self.assertEqual(self.state.get_route(CHANNEL)["owner_id"], str(GUILD))
 
-    async def test_members_cannot_change_other_members_ghost_ping_settings(self):
+    async def test_members_cannot_change_other_members_mention_settings(self):
         self.state.enable(CHANNEL, "guild", GUILD)
         other = Mock(spec=self.discord.Member, id=USER + 1, bot=False)
         interaction = self.interaction()
@@ -315,11 +314,58 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sent.args[2].target_language, "zh-TW")
         self.assertEqual(sent.args[2].text, f"Translated {self.latest_post.id}")
         interaction.user.create_dm.assert_not_awaited()
-        jobs = self.state.ghosts()
-        self.assertEqual(len(jobs), 1)
-        self.assertEqual(json.loads(jobs[0]["users_json"]), [str(USER)])
+        self.assertEqual(sent.kwargs["mention_user_ids"], (str(USER),))
 
-    async def test_dm_test_targets_only_the_invoker_and_never_queues_ghost_ping(self):
+    async def test_default_channel_sample_does_not_ping_registered_members(self):
+        self.state.enable(CHANNEL, "guild", GUILD)
+        self.state.add_mention(CHANNEL, USER)
+        self.state.add_mention(CHANNEL, USER + 1)
+        self.client.runner.send_embed = AsyncMock(return_value="567890123456789012")
+        interaction = self.interaction(manager=True)
+        await self.group.get_command("test").callback(interaction)
+        sent = self.client.runner.send_embed.call_args
+        self.assertTrue(sent.kwargs["sample"])
+        self.assertEqual(sent.kwargs.get("mention_user_ids", ()), ())
+        self.assertEqual(sent.args[1], self.latest_post)
+
+    async def test_channel_sample_with_ping_requires_registered_invoker(self):
+        self.state.enable(CHANNEL, "guild", GUILD)
+        self.state.add_mention(CHANNEL, USER + 1)
+        self.client.runner.send_embed = AsyncMock()
+        interaction = self.interaction(manager=True)
+        await self.group.get_command("test").callback(interaction, ping_me=True)
+        self.client.runner.send_embed.assert_not_awaited()
+        self.source.fetch.assert_not_called()
+        self.assertEqual(
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.mention_register_first"),
+        )
+
+    async def test_channel_sample_rechecks_mentions_after_fetching_the_post(self):
+        for change in ("unsubscribe", "disable_channel"):
+            with self.subTest(change=change):
+                self.state.enable(CHANNEL, "guild", GUILD)
+                self.state.add_mention(CHANNEL, USER)
+
+                async def latest_sample(language):
+                    if change == "unsubscribe":
+                        self.state.remove_mention(CHANNEL, USER)
+                    else:
+                        self.state.disable(CHANNEL)
+                    return self.latest_post, Translation("", "none", target_language=language)
+
+                self.client.runner.latest_sample = AsyncMock(side_effect=latest_sample)
+                self.client.runner.send_embed = AsyncMock()
+                interaction = self.interaction(manager=True)
+                await self.group.get_command("test").callback(interaction, ping_me=True)
+                self.client.runner.latest_sample.assert_awaited_once_with("en")
+                self.client.runner.send_embed.assert_not_awaited()
+                sent = interaction.followup.send.call_args.kwargs
+                self.assertEqual(sent["embed"].description, text("reply.mention_register_first"))
+                self.assertEqual(sent["embed"].color.value, 0xED4245)
+                self.assertTrue(sent["ephemeral"])
+
+    async def test_dm_sample_targets_only_the_invoker_without_mentions(self):
         self.state.set_user_language(USER, "ko")
         self.client.runner.send_embed = AsyncMock(return_value="567890123456789012")
         command = self.group.get_command("test")
@@ -335,7 +381,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sent.args[0], DM)
         self.assertEqual(sent.args[2].target_language, "ko")
         self.assertEqual(sent.kwargs["language"], "ko")
-        self.assertEqual(self.state.ghosts(), [])
+        self.assertEqual(sent.kwargs.get("mention_user_ids", ()), ())
         self.assertIsNone(self.state.dm_route(USER))
 
     async def test_help_is_localized_embed(self):
@@ -359,7 +405,6 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         interaction = self.interaction(manager=True)
         await self.group.get_command("test").callback(interaction, ping_me=True)
         self.client.runner.send_embed.assert_not_awaited()
-        self.assertEqual(self.state.ghosts(), [])
         self.assertEqual(
             interaction.followup.send.call_args.kwargs["embed"].description,
             text("reply.sample_unavailable"),

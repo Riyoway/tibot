@@ -9,6 +9,7 @@ import unicodedata
 from typing import Literal
 
 ResetType = Literal["global", "banked", "mixed", "unknown"]
+ResetStatus = Literal["completed", "unknown"]
 
 _URL = re.compile(r"(?:\bhttps?://|\bwww\.|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/)\S+", re.I)
 _SENTENCES = re.compile(r"(?<=[.!?;])")
@@ -49,6 +50,36 @@ _ADDITIVE = re.compile(
     r"(?:\b(?:plus|and|also)|[+&])\s+(?:(?:an?|one|another|extra|additional)\s+)*$"
 )
 _PAST_START = re.compile(r"^\s*(?:yesterday|previously|earlier|last\s+(?:week|month|year|time))\b")
+_COMPLETED = re.compile(
+    r"\bresets?\s+(?:is|are|was|were|(?:has|have)\s+(?:now\s+|just\s+)?been)\s+"
+    r"(?:(?:now|already|successfully|fully)\s+){0,2}(?:done|complete|completed|finished|applied)\b"
+    r"|\b(?:we|i|they)(?:'ve|\s+have)?\s+(?:(?:now|just|successfully|fully)\s+){0,2}"
+    r"(?:completed|finished|applied)\s+(?:(?:the|a|our|your)\s+)?"
+    r"(?:(?:global|automatic|banked|full|hard|usage|rate\s+limit)\s+){0,2}resets?\b"
+    r"|\b(?:we|i)(?:'ve|\s+have)\s+(?:(?:now|just|successfully)\s+){0,2}reset\s+"
+    r"(?:everyone's|all\s+users'?|all|your|the)\s+(?:codex\s+)?(?:usage\s+|rate\s+)?limits\b"
+    r"|\b(?:usage|rate)\s+limits\s+have\s+(?:now\s+|just\s+)?been\s+reset\b"
+    r"|^\s*(?:(?:global|automatic|banked|full|hard)\s+)?reset\s+"
+    r"(?:done|complete|completed|finished|applied)\b"
+)
+_CONDITIONAL_COMPLETION = re.compile(
+    r"\b(?:if|unless|when|once|until|whether|assuming|suppose|imagine|hope|wish|example)\b"
+)
+_UNFINISHED_PREFIX = re.compile(
+    r"\b(?:will|may|might|could|would|should|can|maybe|perhaps|almost|nearly|expect|expecting|"
+    r"plan|planning|scheduled|pending|waiting)\b|'ll\b"
+)
+_COMPLETION_REQUEST = re.compile(r"(?:^|\bplease\s+)(?:confirm|check|verify)\b")
+_FUTURE_SUFFIX = re.compile(r"^\s+(?:tomorrow|later|soon|next\s+(?:week|month))\b")
+
+
+def _normalize(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = _URL.sub(" ", normalized)
+    normalized = normalized.translate(
+        str.maketrans({"’": "'", "‘": "'", **dict.fromkeys("-‐‑‒–—−", " ")})
+    )
+    return re.sub(r"\s+", " ", normalized)
 
 
 def classify_reset_type(text: str) -> ResetType:
@@ -58,12 +89,7 @@ def classify_reset_type(text: str) -> ResetType:
     Questions, negation, comparisons, and historical asides do not establish a
     new subtype. This deliberately favors an unknown result over a false label.
     """
-    normalized = unicodedata.normalize("NFKC", text).casefold()
-    normalized = _URL.sub(" ", normalized)
-    normalized = normalized.translate(
-        str.maketrans({"’": "'", "‘": "'", **dict.fromkeys("-‐‑‒–—−", " ")})
-    )
-    normalized = re.sub(r"\s+", " ", normalized)
+    normalized = _normalize(text)
     found_global = False
     found_banked = False
     for sentence in _SENTENCES.split(normalized):
@@ -108,4 +134,26 @@ def classify_reset_type(text: str) -> ResetType:
         return "global"
     if found_banked:
         return "banked"
+    return "unknown"
+
+
+def classify_reset_status(text: str) -> ResetStatus:
+    """Recognize a reported completion independently of the reset's subtype.
+
+    One explicit completed reset is enough even if the post also announces a
+    later reset. The result does not confirm application to any user's account.
+    """
+    for sentence in _SENTENCES.split(_normalize(text)):
+        if "?" in sentence or _CONDITIONAL_COMPLETION.search(sentence):
+            continue
+        for clause in _CLAUSES.split(sentence):
+            if _NEGATED.search(clause):
+                continue
+            for match in _COMPLETED.finditer(clause):
+                prefix = clause[: match.start()].strip()
+                if _UNFINISHED_PREFIX.search(prefix) or _COMPLETION_REQUEST.search(prefix):
+                    continue
+                if _FUTURE_SUFFIX.search(clause[match.end() :]):
+                    continue
+                return "completed"
     return "unknown"

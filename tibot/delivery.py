@@ -13,7 +13,7 @@ from .http import HttpClient
 from .i18n import normalize_locale, resolve_locale
 from .i18n import text as localize
 from .models import Post, Translation
-from .reset_types import ResetType, classify_reset_type
+from .reset_types import ResetStatus, ResetType, classify_reset_status, classify_reset_type
 
 
 class DeliveryError(RuntimeError):
@@ -92,6 +92,7 @@ def _notification_fields(
     detected_at: float | None,
     *,
     reset_type: ResetType,
+    reset_status: ResetStatus,
     sample: bool = False,
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Build source and time metadata in its established display order."""
@@ -124,6 +125,14 @@ def _notification_fields(
             "inline": True,
         }
     )
+    if reset_status == "completed":
+        fields.append(
+            {
+                "name": message("reset_status"),
+                "value": message("status_completed"),
+                "inline": True,
+            }
+        )
     if post.is_reply:
         fields.append({"name": message("post_type"), "value": message("reply"), "inline": True})
     if is_demo:
@@ -251,18 +260,25 @@ class DiscordNotifier:
 
         # Classification uses the original text, never translation or feed labels.
         reset_type = classify_reset_type(post.text)
+        reset_status = classify_reset_status(post.text)
         color = SAMPLE_COLOR if is_demo or sample else RESET_COLORS[reset_type]
-        title_key = (
-            "sample_title"
-            if sample
-            else "test_title"
-            if is_demo
-            else "post_title"
-            if reset_type == "unknown"
-            else reset_type + "_title"
-        )
+        if sample:
+            title_key = "sample_title"
+        elif is_demo:
+            title_key = "test_title"
+        elif reset_type != "unknown":
+            title_key = reset_type + "_title"
+        elif reset_status == "completed":
+            title_key = "completed_title"
+        else:
+            title_key = "post_title"
         fields, timestamp = _notification_fields(
-            post, language, detected_at, reset_type=reset_type, sample=sample
+            post,
+            language,
+            detected_at,
+            reset_type=reset_type,
+            reset_status=reset_status,
+            sample=sample,
         )
         description, original = _notification_text(post, translation, language, detected_at)
 

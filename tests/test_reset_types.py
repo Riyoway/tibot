@@ -2,7 +2,7 @@
 
 import unittest
 
-from tibot.reset_types import classify_reset_type
+from tibot.reset_types import classify_reset_status, classify_reset_type
 
 
 class ResetTypeTests(unittest.TestCase):
@@ -95,6 +95,91 @@ class ResetTypeTests(unittest.TestCase):
         ):
             with self.subTest(original=original):
                 self.assertEqual(classify_reset_type(original), "banked")
+
+
+class ResetStatusTests(unittest.TestCase):
+    def test_actual_confirmation_has_completion_without_implying_a_global_type(self):
+        original = "My dot just confirmed that the reset is done"
+        self.assertEqual(classify_reset_type(original), "unknown")
+        self.assertEqual(classify_reset_status(original), "completed")
+
+    def test_explicit_completed_resets(self):
+        cases = (
+            "The reset is done.",
+            "The global reset is complete.",
+            "The banked reset has been completed.",
+            "The reset has now been successfully applied.",
+            "Both resets are finished.",
+            "We have completed the global reset.",
+            "We finished the reset.",
+            "I applied a banked reset.",
+            "I have reset everyone’s Codex usage limits.",
+            "We've just reset all usage limits.",
+            "Usage limits have been reset.",
+            "Reset complete.",
+            "Global reset done.",
+            "Full reset applied plus an extra reset deposited into the reset bank.",
+            "THE RESET\nIS DONE",
+        )
+        for original in cases:
+            with self.subTest(original=original):
+                self.assertEqual(classify_reset_status(original), "completed")
+
+    def test_unconfirmed_or_planned_completion_stays_unknown(self):
+        cases = (
+            "",
+            "The reset is not done.",
+            "We haven't completed the global reset.",
+            "I don't believe the reset is done.",
+            "Is the reset done?",
+            "The reset is done, right?",
+            "I'll notify you when the reset is done.",
+            "When the reset is done, we will post.",
+            "If the reset is done, check your usage.",
+            "The reset is done if everything went well.",
+            "We hope the reset is done.",
+            "Maybe the reset is done.",
+            "Perhaps the reset is done.",
+            "The reset will be done tomorrow.",
+            "We will have completed the reset tomorrow.",
+            "We could have completed the reset.",
+            "The reset is almost done.",
+            "We have almost completed the reset.",
+            "We have partially completed the reset.",
+            "An applied reset refreshes your usage.",
+            "A completed reset would restore usage.",
+            "We want a completed reset.",
+            "Please confirm that the reset is done.",
+            "Check that the reset has been completed.",
+            "The reset is done tomorrow.",
+            "Reset done tomorrow.",
+            "Full reset applied?",
+            "Banked reset is online.",
+            "Global reset tomorrow around 4pm PST.",
+            "The update is done. We will reset tomorrow.",
+        )
+        for original in cases:
+            with self.subTest(original=original):
+                self.assertEqual(classify_reset_status(original), "unknown")
+
+    def test_confirmation_can_coexist_with_a_later_reset_announcement(self):
+        for original in (
+            "The reset is done. Tomorrow we reset again.",
+            "The reset is done, and we'll reset again tomorrow.",
+            "The reset is done and we will reset again tomorrow.",
+            "We have completed the global reset, but another reset is planned tomorrow.",
+        ):
+            with self.subTest(original=original):
+                self.assertEqual(classify_reset_status(original), "completed")
+
+    def test_completion_in_links_does_not_count(self):
+        for url in (
+            "https://example.com/reset-is-done",
+            "www.example.com/reset-is-complete",
+            "example.com/completed-the-reset",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(classify_reset_status("Reset details: " + url), "unknown")
 
 
 if __name__ == "__main__":

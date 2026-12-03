@@ -61,7 +61,7 @@ class DeliveryTests(unittest.TestCase):
             ("global", "Global reset tomorrow around 4pm PST."),
             ("banked", "Banked reset is online"),
             ("mixed", "Full reset within the hour plus one additional banked reset"),
-            ("unknown", "My dot just confirmed that the reset is done"),
+            ("unknown", "Tomorrow we reset again"),
         )
         colors = set()
         for language in SUPPORTED_LANGUAGES:
@@ -92,6 +92,57 @@ class DeliveryTests(unittest.TestCase):
                     )
                     colors.add(embed["color"])
         self.assertEqual(len(colors), 4)
+
+    def test_generic_completion_has_its_own_title_and_separate_type_and_status(self):
+        original = "My dot just confirmed that the reset is done"
+        for language in SUPPORTED_LANGUAGES:
+            with self.subTest(language=language):
+                payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(self.post, text=original),
+                    Translation("", "none", target_language=language),
+                    language=language,
+                )
+                embed = payload["embeds"][0]
+                fields = {field["name"]: field["value"] for field in embed["fields"]}
+                self.assertEqual(embed["title"], text("embed.completed_title", language))
+                self.assertEqual(
+                    fields[text("embed.reset_type", language)],
+                    text("embed.reset_unknown", language),
+                )
+                self.assertEqual(
+                    fields[text("embed.reset_status", language)],
+                    text("embed.status_completed", language),
+                )
+                self.assertIn(original, embed["description"])
+                self.assertEqual(embed["url"], self.post.url)
+
+    def test_typed_completion_keeps_type_title_and_sample_title(self):
+        for sample, title in ((False, "Global reset"), (True, "Latest post sample")):
+            with self.subTest(sample=sample):
+                payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(self.post, text="The global reset is done."),
+                    Translation("", "none"),
+                    sample=sample,
+                    ping=False,
+                )
+                embed = payload["embeds"][0]
+                fields = {field["name"]: field["value"] for field in embed["fields"]}
+                self.assertEqual(embed["title"], title)
+                self.assertEqual(fields["Reset type"], "Global · Automatic")
+                self.assertEqual(fields["Status"], "Completed")
+                self.assertNotIn("content", payload)
+
+    def test_translated_completion_cannot_override_an_original_plan(self):
+        payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+            replace(self.post, text="Global reset tomorrow."),
+            Translation("リセットは完了しました。", "mymemory", target_language="ja"),
+            language="ja",
+        )
+        embed = payload["embeds"][0]
+        self.assertEqual(embed["title"], "Global reset")
+        self.assertFalse(
+            any(field["name"] == text("embed.reset_status", "ja") for field in embed["fields"])
+        )
 
     def test_translation_cannot_change_reset_category(self):
         for original, expected in (
@@ -249,7 +300,7 @@ class DeliveryTests(unittest.TestCase):
                 ).build_payload(
                     replace(
                         self.post,
-                        text="Full reset within the hour plus one additional banked reset. "
+                        text="Full reset applied plus an extra reset deposited into the reset bank. "
                         + samples["en"] * 3000,
                         is_reply=True,
                         source="tracker",

@@ -144,7 +144,7 @@ The **View on X** button opens the source post. **Translate** opens a private la
 
 Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Channel mentions support up to 50 individual users. Only registered users appear in the spoiler text; roles, `@everyone`, and `@here` are excluded.
 
-## Reset types
+## Reset types and completion
 
 Notifications show a reset type based on the original English post:
 
@@ -155,9 +155,11 @@ Notifications show a reset type based on the original English post:
 | **Global + Banked reset** | The post describes both an automatic reset and a separate banked reset. |
 | **Not specified** | The post does not provide enough information to distinguish the types. |
 
-The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. A generic update such as “the reset is done” remains **Not specified**; the bot does not infer its type from the timing of other posts or the feed's `scope` label. All keyword-matching posts still qualify for notification.
+The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. The bot does not infer the type from the timing of other posts or the feed's `scope` label. All keyword-matching posts still qualify for notification.
 
-These labels describe the reset type, not whether a rollout has finished or an individual account is eligible. “Global” refers to the accounts and allowances covered by the offer. See OpenAI's [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) for the official definitions.
+Reset type and completion are evaluated separately. An explicit report such as “the reset is done” shows **Status: Completed**. When the type is unspecified, the title is **Reset complete** and **Reset type** remains **Not specified**. Posts with a known type retain their Global/Banked title and show the completion status when stated.
+
+Completion reflects what the post reports; tibot does not verify an individual account's usage. “Global” refers to the accounts and allowances covered by the offer. See OpenAI's [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) for the official definitions.
 
 ## Configuration
 

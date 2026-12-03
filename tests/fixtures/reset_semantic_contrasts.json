@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "title": "Independent post-fix semantic contrast audit",
+  "authored_on": "2026-12-03",
+  "default_author": "thsottiaux",
+  "default_keyword": "reset",
+  "purpose": "Five additional independently authored contrasts, frozen after initial 40-case results were reviewed and before candidate 2 output inspection. Keep inputs undisclosed to the implementation agent until candidate 2 is frozen. This is an authored audit, not a production accuracy benchmark.",
+  "comparison_contract": {
+    "known_event_pairs": "An unordered exact set of [reset_type, phase] pairs for affirmative current or promised events. Unknown phases are omitted. Historical, hypothetical, instructional, and unrelated actions do not create affirmative event pairs.",
+    "aggregate_type": "The mechanism of the affirmative reset actions: global for automatic current-allowance replenishment, banked for a saved redeemable grant, mixed for both, or unknown when no supported mechanism is asserted.",
+    "notification_eligible": "Evaluate the monitored author under the default reset policy. Relevant reset questions, denials, and discussion still qualify as neutral notifications. Clearly unrelated resets do not. Unambiguous affirmative usage replenishment or saved-reset grants qualify even without the literal reset keyword. A generic child without the keyword requires a usable, observed same-author relation and an unambiguous reset update.",
+    "context": "Optional synthetic parent evidence. Use it only if the relation is explicit, parent_observed is true, and parent_author equals default_author. Providing parent_text in the fixture does not override an unobserved or different-author status. No external lookups are required.",
+    "uncertainty": "Cases with deliberately insufficient evidence expect abstention from event and mechanism claims, rather than a guessed subtype or completion. Their notification expectation is adjudicated separately."
+  },
+  "cases": [
+    {
+      "id": "contrast_01",
+      "category": "restored_non_quota_object",
+      "text": "We restored the missing Codex conversation archive overnight. Current usage allowances remain exactly as before.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "The restored object is conversation history. The adjacent quota reference expressly denies any allowance change and contains no reset keyword that would independently qualify as neutral discussion."
+    },
+    {
+      "id": "contrast_02",
+      "category": "available_saved_grant_with_expiry",
+      "text": "An optional Codex quota-refill token has just been credited to every Plus account. You can activate it now; unused tokens expire on Sunday.",
+      "expected": {
+        "known_event_pairs": [
+          [
+            "banked",
+            "available"
+          ]
+        ],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "A discretionary refill grant is already credited and activatable now. A future expiry condition for unused grants does not negate current availability or announce an automatic usage refill."
+    },
+    {
+      "id": "contrast_03",
+      "category": "neutral_quota_denial_beside_unrelated_work",
+      "text": "We have not reset Codex usage allowances today. The completed maintenance only rebuilt a staging search index.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "The first sentence is a relevant neutral reset denial, which qualifies under the keyword notification policy. Unrelated completed maintenance cannot convert it into completion or suppress that neutral notification."
+    },
+    {
+      "id": "contrast_04",
+      "category": "available_saved_grant_with_redemption_effect",
+      "text": "Every Pro account now has a spare Codex allowance refill to activate whenever needed. Using it restores the week's spending balance; we have not applied it automatically.",
+      "expected": {
+        "known_event_pairs": [
+          [
+            "banked",
+            "available"
+          ]
+        ],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "The available discretionary refill is the affirmative event. The restoration clause describes what user activation does; it does not assert an independent automatic refill. Explicit denial of automatic application does not deny grant availability."
+    },
+    {
+      "id": "contrast_05",
+      "category": "historical_saved_grant_beside_fresh_automatic_refill",
+      "text": "For context, June's reset vouchers were redeemed months ago. We have just replenished eligible accounts' current Codex usage allowances automatically.",
+      "expected": {
+        "known_event_pairs": [
+          [
+            "global",
+            "completed"
+          ]
+        ],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "The voucher redemption is explicitly historical. The fresh independent action is completed automatic replenishment of current allowances; historical banked vocabulary must not create a mixed event."
+    }
+  ]
+}

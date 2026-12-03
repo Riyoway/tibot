@@ -6,9 +6,9 @@
 
 **v1.0.0** · Discord notifications for reset-related posts from [@thsottiaux](https://x.com/thsottiaux).
 
-tibot watches a public announcement feed, matches posts containing `reset`, and sends Discord embeds to subscribed channels and DMs. English is the default language; Japanese, Korean, Simplified Chinese, and Traditional Chinese are available through slash commands. The default setup needs no X API key or translation API key.
+tibot watches a public announcement feed, identifies usage-reset reports and related posts, and sends Discord embeds to subscribed channels and DMs. English is the default language; Japanese, Korean, Simplified Chinese, and Traditional Chinese are available through slash commands. The default setup needs no X API key or translation API key.
 
-The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes selected announcements, **not every post or reply on X**. A match means that a post mentions a reset, not that an account's quota has necessarily changed.
+The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes selected announcements, **not every post or reply on X**. Notifications describe what a public post reports; they do not verify an individual account's quota.
 
 [Japanese setup guide](SETUP.ja.md) · [Contributing and translations](CONTRIBUTING.md)
 
@@ -155,7 +155,9 @@ Notifications show a reset type based on the original English post:
 | **Global + Banked reset** | The post describes both an automatic reset and a separate banked reset. |
 | **Not specified** | Neither the original evidence nor the completion default below resolves the type. |
 
-The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. It does not use a feed's editorial event labels, `scope`, or a nearby post's timing as classification evidence. All keyword-matching posts still qualify for notification.
+The classifier runs locally using rules developed from reviewed announcement examples, with no API key, model download, or inference service. It connects an action to the resource it changes: replenishing current usage allowances is a Global action; adding a stored reset for later use is a Banked grant; redeeming a saved reset is a Banked use. The words `global` and `banked` are not required. It also checks tense, negation, uncertainty, and propagation qualifiers.
+
+Classification uses the original text, so translation does not change its category. Feed editorial labels, `scope`, and nearby timestamps are not classification evidence. The default `reset` monitor also accepts supported usage-replenishment statements without that literal word. Explicit password, database, device, and conversation resets are excluded from this default monitor. Questions and uncertain reset-related posts retain neutral notifications; other configured keywords keep literal substring matching.
 
 Each reset action retains its own type and state:
 
@@ -171,6 +173,8 @@ A Global completion and a Banked promise in the same post appear as separate **R
 For `@thsottiaux`, a completed reset without a specified type, such as **the reset is done**, defaults to **Global · Automatic / Completed**. Explicit Banked wording and verified Banked reply/quote context take priority. Ambiguous mixed announcements and possible same-post Banked references block this default; a clearly separate future Banked grant keeps its own state. This is a notification policy for the monitored author, not a claim that the word *done* itself identifies a Global reset. It does not apply to other authors, unspecified future plans, or standalone **Done** without a reset referent.
 
 Short updates can use explicit reply or quote links to observed posts by the same author. The bot follows at most two links, keeps up to 512 observations per source for 14 days, and shows a **Context** link when that evidence changes the classification. It never copies a parent's completion state. A parent mentioning both types cannot make a bare confirmation mean that both completed. The default `reset` keyword also permits unambiguous short reset updates; other configured keywords keep literal substring matching.
+
+A short completion report can also use an observed direct explanation reply from the same author. The original must state completion itself, and the reply must identify the completed usage reset or delivered stored grant. Conflicting explanations remain unresolved. This can refine a pending notification without retranslating its body; already sent messages are not edited or replayed.
 
 Context requires the source to supply the relationship and the parent to have been observed. The free feed may omit quoted-post IDs or entire posts, so some short confirmations remain unknown or are not delivered. Context is cached during the initial baseline without replaying historical notifications.
 
@@ -190,7 +194,7 @@ Only `DISCORD_BOT_TOKEN` is required for the default setup. Add optional variabl
 | `DEFAULT_LANGUAGE` | `en` | Language for destinations and users without a saved choice; `en`, `ja`, `ko`, `zh-CN`, or `zh-TW`. |
 | `TRANSLATION_PROVIDER` | `mymemory` | Post translation for non-English destinations: `mymemory`, `none`, `deepl`, or `ollama`. |
 | `POLL_SECONDS` | `60` | Source polling interval; minimum 60 seconds. |
-| `KEYWORDS` | `reset` | Comma-separated, case-insensitive substring matches; `reset` also enables explicit short reset updates. |
+| `KEYWORDS` | `reset` | Comma-separated, case-insensitive substring matches; `reset` enables usage-reset interpretation, linked updates, and exclusion of explicitly unrelated resets. |
 | `DATA_DIR` | `./data` | Persistent SQLite data directory. |
 
 For optional provider overrides, set `SOURCE=x` with `X_BEARER_TOKEN` (the official X API may incur charges). The X user ID is looked up automatically unless `X_USER_ID` is explicitly supplied. For translation, set `TRANSLATION_PROVIDER=deepl` with `DEEPL_API_KEY` or `TRANSLATION_PROVIDER=ollama` with `OLLAMA_MODEL` (and `OLLAMA_URL` if not local). The DeepL API endpoint is inferred from the key unless `DEEPL_API_URL` is supplied.

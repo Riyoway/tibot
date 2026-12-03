@@ -1,0 +1,4173 @@
+{
+  "schema_version": 1,
+  "research_date": "2026-12-03",
+  "scope": "Original English text, bounded observed context, Tibo notification policy and default reset eligibility.",
+  "interpretation": "Authored scenarios and regression agreement, not production accuracy, precision, recall or calibrated confidence. All original expectations were frozen before the corresponding initial evaluation and remain unchanged. Final passing results follow disclosure and fixes.",
+  "fixtures": [
+    "../../tests/fixtures/reset_semantic_challenge.json",
+    "../../tests/fixtures/reset_semantic_contrasts.json"
+  ],
+  "reproduce_final": "python -m unittest discover -s tests -p test_reset_scenarios.py -v",
+  "evaluations": [
+    {
+      "snapshot": "baseline_909ee44",
+      "evaluation_role": "independent_inputs_not_used_for_implementation",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "6b6a51a3a1c80f394c0ab9c943cdec74e290e87f866c8f6c15005b0fc921b2d3",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "f3c7258f9155117a462ed553d1a80709747c1a8c364227eb1f70a8ed753d4427",
+        "tibot/reset_context.py": "92c0dc2386a7575d5b6ad2657602dc94ed2e9c78e2c97020a552fd35a525d188",
+        "tibot/state.py": "2f104cb7a63b667d2af3c3a4eebe0775314fdafba072eb7fd78888d13b6852b5"
+      },
+      "cases": 40,
+      "exact_matches": 19,
+      "results": [
+        {
+          "id": "semantic_01",
+          "category": "current_allowance",
+          "text": "Every paid Codex account now has its full weekly allowance again. We have refilled the meters automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_02",
+          "category": "current_allowance",
+          "text": "The refill of Codex usage balances is underway; several account groups are still waiting for their turn.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_03",
+          "category": "current_allowance",
+          "text": "At 07:00 UTC tomorrow we will restore each Pro account's current Codex allowance to its full starting balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_04",
+          "category": "current_allowance",
+          "text": "The Codex quota reset has reached every eligible account. Their remaining usage is back at its initial amount.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_05",
+          "category": "current_allowance",
+          "text": "The used portion of everyone's weekly Codex allowance has been cleared. All those accounts can spend a full week's allowance again.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_06",
+          "category": "non_reset_product_change",
+          "text": "Codex sign-in access has been restored for all paid accounts.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_07",
+          "category": "non_reset_product_change",
+          "text": "We are raising the size of Plus usage allowances by 15% next week; consumed usage remains consumed.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_08",
+          "category": "current_allowance",
+          "text": "The refill job for everyone's Codex allowance is only halfway through; we have not finished it yet.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_09",
+          "category": "current_allowance",
+          "text": "We have replenished Plus accounts' Codex budgets; Pro accounts were not included in this operation.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_10",
+          "category": "non_reset_product_change",
+          "text": "The only limit change today is faster request throughput; nobody's allowance was replenished.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_11",
+          "category": "saved_grant",
+          "text": "A one-use Codex quota-reset voucher has been added to each eligible account. Leave it untouched until you decide to refill your allowance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_12",
+          "category": "saved_grant",
+          "text": "Next Friday we will place an extra usage-reset credit in your account; you can redeem it on any later day.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "next friday we will place an extra usage reset credit in your account;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_13",
+          "category": "saved_grant",
+          "text": "We are distributing optional reset passes to Codex accounts now. None are redeemable until that delivery finishes.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_14",
+          "category": "saved_grant",
+          "text": "A spare Codex allowance refill is now saved in your account. It stays there until you choose to activate it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_15",
+          "category": "saved_grant",
+          "text": "Starting Monday, every Pro user will receive one credit that restores a full week of Codex allowance whenever they choose to redeem it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_16",
+          "category": "explicit_label_control",
+          "text": "A banked reset is available in each paid account, ready for you to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "banked_grant_available",
+              "evidence": "a banked reset is available in each paid account"
+            }
+          ]
+        },
+        {
+          "id": "semantic_17",
+          "category": "redeemed_credit",
+          "text": "Nothing new was granted today. Last Saturday I redeemed a reset credit saved in my account; that replenished only my own allowance.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_18",
+          "category": "redeemed_credit",
+          "text": "To use an existing reset pass, open Usage and redeem it. This guide does not announce any new refill or credit.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_19",
+          "category": "redeemed_credit",
+          "text": "The dashboard lists a reset credit as already spent. That is an old redemption record, not an additional credit being issued.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_20",
+          "category": "unrelated_reset_object",
+          "text": "The password reset for Codex sign-in is complete. The new login credential is active.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_21",
+          "category": "unrelated_reset_object",
+          "text": "The factory reset of our demonstration tablet is finished, including removal of the local apps.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_22",
+          "category": "unrelated_reset_object",
+          "text": "We finished the reset of the staging database after a migration rehearsal. Its sample tables have been recreated.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "tibo_completion_default",
+              "evidence": "we finished the reset of the staging database after a migration rehearsal."
+            }
+          ]
+        },
+        {
+          "id": "semantic_23",
+          "category": "unrelated_reset_object",
+          "text": "The display-theme reset in the Codex editor is done. The app is using its default colors again.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_24",
+          "category": "unrelated_reset_object",
+          "text": "The router reset completed during office maintenance; the Wi-Fi connection is back.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "tibo_completion_default",
+              "evidence": "the router reset completed during office maintenance;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_25",
+          "category": "question_or_denial",
+          "text": "Could we get a Codex usage reset before the workshop begins?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_26",
+          "category": "question_or_denial",
+          "text": "We have not reset anyone's Codex allowance today, and no such job is running.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_27",
+          "category": "question_or_denial",
+          "text": "We will not issue another reset voucher this weekend.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_28",
+          "category": "question_or_denial",
+          "text": "If we offered Codex users an optional reset pass, would you keep it for an emergency?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_29",
+          "category": "question_or_denial",
+          "text": "This is a recap of last Tuesday's Codex quota reset; no new usage was added today.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_30",
+          "category": "multiple_events",
+          "text": "We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_31",
+          "category": "multiple_events",
+          "text": "One redeemable reset voucher is waiting in each Plus account. Separately, all current Codex usage meters will be refilled overnight.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_32",
+          "category": "multiple_events",
+          "text": "Current Codex allowances are being replenished across Pro accounts. Reset vouchers for next month are still only a proposal, with no commitment to issue them.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_33",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_34",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_35",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_36",
+          "category": "bounded_reference",
+          "text": "One part of that update went through.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_37",
+          "category": "explicit_label_control",
+          "text": "A global Codex usage reset is complete for the accounts covered by today's maintenance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_completion",
+              "evidence": "a global codex usage reset is complete for the accounts covered by today's maintenance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_38",
+          "category": "insufficient_evidence",
+          "text": "Codex account balances look different, but we have not established why.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_39",
+          "category": "non_reset_product_change",
+          "text": "Every eligible Codex user now has an extra 20% usage capacity; this is a larger ceiling, not a refill of what was spent.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_40",
+          "category": "bounded_object_scope",
+          "text": "The database reset finished yesterday. Today we have restored every eligible Codex usage allowance to its full weekly balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "tibo_completion_default",
+              "evidence": "the database reset finished yesterday."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "snapshot": "first_mechanism_candidate",
+      "evaluation_role": "first_independent_check",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "6b6a51a3a1c80f394c0ab9c943cdec74e290e87f866c8f6c15005b0fc921b2d3",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "0cd4f2bfb90a7cd7de46f476c283fc5e8d3fa323500b9ec597f410d83077d1ac",
+        "tibot/reset_mechanisms.py": "c361026cd09631ed8e13e3bca6f29fa0c4d00e846392c7318ccdbde8d40cbfc9",
+        "tibot/reset_context.py": "31f44f37963fef6422cf91b8063576959033c8c1904260be2fe761b384198232",
+        "tibot/state.py": "eb523de2c124e5ee1696c5c5c35bee6b207d62e7e9e372b6673794cc4cb969ea"
+      },
+      "cases": 40,
+      "exact_matches": 21,
+      "results": [
+        {
+          "id": "semantic_01",
+          "category": "current_allowance",
+          "text": "Every paid Codex account now has its full weekly allowance again. We have refilled the meters automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_02",
+          "category": "current_allowance",
+          "text": "The refill of Codex usage balances is underway; several account groups are still waiting for their turn.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_03",
+          "category": "current_allowance",
+          "text": "At 07:00 UTC tomorrow we will restore each Pro account's current Codex allowance to its full starting balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_04",
+          "category": "current_allowance",
+          "text": "The Codex quota reset has reached every eligible account. Their remaining usage is back at its initial amount.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_05",
+          "category": "current_allowance",
+          "text": "The used portion of everyone's weekly Codex allowance has been cleared. All those accounts can spend a full week's allowance again.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_06",
+          "category": "non_reset_product_change",
+          "text": "Codex sign-in access has been restored for all paid accounts.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_07",
+          "category": "non_reset_product_change",
+          "text": "We are raising the size of Plus usage allowances by 15% next week; consumed usage remains consumed.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_08",
+          "category": "current_allowance",
+          "text": "The refill job for everyone's Codex allowance is only halfway through; we have not finished it yet.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_09",
+          "category": "current_allowance",
+          "text": "We have replenished Plus accounts' Codex budgets; Pro accounts were not included in this operation.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_10",
+          "category": "non_reset_product_change",
+          "text": "The only limit change today is faster request throughput; nobody's allowance was replenished.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_11",
+          "category": "saved_grant",
+          "text": "A one-use Codex quota-reset voucher has been added to each eligible account. Leave it untouched until you decide to refill your allowance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_12",
+          "category": "saved_grant",
+          "text": "Next Friday we will place an extra usage-reset credit in your account; you can redeem it on any later day.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "next friday we will place an extra usage reset credit in your account;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_13",
+          "category": "saved_grant",
+          "text": "We are distributing optional reset passes to Codex accounts now. None are redeemable until that delivery finishes.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_14",
+          "category": "saved_grant",
+          "text": "A spare Codex allowance refill is now saved in your account. It stays there until you choose to activate it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "global",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "unknown",
+              "rule": "usage_replenishment",
+              "evidence": "a spare codex allowance refill is now saved in your account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_15",
+          "category": "saved_grant",
+          "text": "Starting Monday, every Pro user will receive one credit that restores a full week of Codex allowance whenever they choose to redeem it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_16",
+          "category": "explicit_label_control",
+          "text": "A banked reset is available in each paid account, ready for you to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a banked reset is available in each paid account"
+            }
+          ]
+        },
+        {
+          "id": "semantic_17",
+          "category": "redeemed_credit",
+          "text": "Nothing new was granted today. Last Saturday I redeemed a reset credit saved in my account; that replenished only my own allowance.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "completed",
+              "rule": "banked_redemption",
+              "evidence": "last saturday i redeemed a reset credit saved in my account;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_18",
+          "category": "redeemed_credit",
+          "text": "To use an existing reset pass, open Usage and redeem it. This guide does not announce any new refill or credit.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_19",
+          "category": "redeemed_credit",
+          "text": "The dashboard lists a reset credit as already spent. That is an old redemption record, not an additional credit being issued.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "unknown",
+              "rule": "type_only",
+              "evidence": "the dashboard lists a reset credit as already spent."
+            }
+          ]
+        },
+        {
+          "id": "semantic_20",
+          "category": "unrelated_reset_object",
+          "text": "The password reset for Codex sign-in is complete. The new login credential is active.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_21",
+          "category": "unrelated_reset_object",
+          "text": "The factory reset of our demonstration tablet is finished, including removal of the local apps.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_22",
+          "category": "unrelated_reset_object",
+          "text": "We finished the reset of the staging database after a migration rehearsal. Its sample tables have been recreated.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "tibo_completion_default",
+              "evidence": "we finished the reset of the staging database after a migration rehearsal."
+            }
+          ]
+        },
+        {
+          "id": "semantic_23",
+          "category": "unrelated_reset_object",
+          "text": "The display-theme reset in the Codex editor is done. The app is using its default colors again.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_24",
+          "category": "unrelated_reset_object",
+          "text": "The router reset completed during office maintenance; the Wi-Fi connection is back.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_25",
+          "category": "question_or_denial",
+          "text": "Could we get a Codex usage reset before the workshop begins?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_26",
+          "category": "question_or_denial",
+          "text": "We have not reset anyone's Codex allowance today, and no such job is running.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_27",
+          "category": "question_or_denial",
+          "text": "We will not issue another reset voucher this weekend.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_28",
+          "category": "question_or_denial",
+          "text": "If we offered Codex users an optional reset pass, would you keep it for an emergency?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_29",
+          "category": "question_or_denial",
+          "text": "This is a recap of last Tuesday's Codex quota reset; no new usage was added today.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_30",
+          "category": "multiple_events",
+          "text": "We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_31",
+          "category": "multiple_events",
+          "text": "One redeemable reset voucher is waiting in each Plus account. Separately, all current Codex usage meters will be refilled overnight.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "unknown",
+              "rule": "type_only",
+              "evidence": "one redeemable reset voucher is waiting in each plus account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_32",
+          "category": "multiple_events",
+          "text": "Current Codex allowances are being replenished across Pro accounts. Reset vouchers for next month are still only a proposal, with no commitment to issue them.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_replenishment",
+              "evidence": "current codex allowances are being replenished across pro accounts."
+            }
+          ]
+        },
+        {
+          "id": "semantic_33",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        },
+        {
+          "id": "semantic_34",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_35",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_36",
+          "category": "bounded_reference",
+          "text": "One part of that update went through.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_37",
+          "category": "explicit_label_control",
+          "text": "A global Codex usage reset is complete for the accounts covered by today's maintenance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_completion",
+              "evidence": "a global codex usage reset is complete for the accounts covered by today's maintenance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_38",
+          "category": "insufficient_evidence",
+          "text": "Codex account balances look different, but we have not established why.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_39",
+          "category": "non_reset_product_change",
+          "text": "Every eligible Codex user now has an extra 20% usage capacity; this is a larger ceiling, not a refill of what was spent.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_40",
+          "category": "bounded_object_scope",
+          "text": "The database reset finished yesterday. Today we have restored every eligible Codex usage allowance to its full weekly balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": []
+        }
+      ]
+    },
+    {
+      "snapshot": "revised_candidate",
+      "evaluation_role": "regression_after_disclosure",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "6b6a51a3a1c80f394c0ab9c943cdec74e290e87f866c8f6c15005b0fc921b2d3",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "7630fbbed012d64aa73b29f0fbb1bdcfd96d7eca6cc90c24c9e4b2d84093c108",
+        "tibot/reset_mechanisms.py": "2c64cb10487a4b7320b3b030b502db71b1fdcbfec1c6825fa246cea47a5ccff8",
+        "tibot/reset_context.py": "31f44f37963fef6422cf91b8063576959033c8c1904260be2fe761b384198232",
+        "tibot/state.py": "eb523de2c124e5ee1696c5c5c35bee6b207d62e7e9e372b6673794cc4cb969ea"
+      },
+      "cases": 40,
+      "exact_matches": 40,
+      "results": [
+        {
+          "id": "semantic_01",
+          "category": "current_allowance",
+          "text": "Every paid Codex account now has its full weekly allowance again. We have refilled the meters automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_balance_restored",
+              "evidence": "every paid codex account now has its full weekly allowance again."
+            }
+          ]
+        },
+        {
+          "id": "semantic_02",
+          "category": "current_allowance",
+          "text": "The refill of Codex usage balances is underway; several account groups are still waiting for their turn.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_refill_underway",
+              "evidence": "the refill of codex usage balances is underway;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_03",
+          "category": "current_allowance",
+          "text": "At 07:00 UTC tomorrow we will restore each Pro account's current Codex allowance to its full starting balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "at 07:00 utc tomorrow we will restore each pro account's current codex allowance to its full starting balance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_04",
+          "category": "current_allowance",
+          "text": "The Codex quota reset has reached every eligible account. Their remaining usage is back at its initial amount.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_delivery",
+              "evidence": "the codex quota reset has reached every eligible account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_05",
+          "category": "current_allowance",
+          "text": "The used portion of everyone's weekly Codex allowance has been cleared. All those accounts can spend a full week's allowance again.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_consumption_cleared",
+              "evidence": "the used portion of everyone's weekly codex allowance has been cleared."
+            }
+          ]
+        },
+        {
+          "id": "semantic_06",
+          "category": "non_reset_product_change",
+          "text": "Codex sign-in access has been restored for all paid accounts.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_07",
+          "category": "non_reset_product_change",
+          "text": "We are raising the size of Plus usage allowances by 15% next week; consumed usage remains consumed.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_08",
+          "category": "current_allowance",
+          "text": "The refill job for everyone's Codex allowance is only halfway through; we have not finished it yet.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_refill_underway",
+              "evidence": "the refill job for everyone's codex allowance is only halfway through;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_09",
+          "category": "current_allowance",
+          "text": "We have replenished Plus accounts' Codex budgets; Pro accounts were not included in this operation.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have replenished plus accounts' codex budgets;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_10",
+          "category": "non_reset_product_change",
+          "text": "The only limit change today is faster request throughput; nobody's allowance was replenished.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_11",
+          "category": "saved_grant",
+          "text": "A one-use Codex quota-reset voucher has been added to each eligible account. Leave it untouched until you decide to refill your allowance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a one use codex quota reset voucher has been added to each eligible account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_12",
+          "category": "saved_grant",
+          "text": "Next Friday we will place an extra usage-reset credit in your account; you can redeem it on any later day.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "next friday we will place an extra usage reset credit in your account;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_13",
+          "category": "saved_grant",
+          "text": "We are distributing optional reset passes to Codex accounts now. None are redeemable until that delivery finishes.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "in_progress",
+              "rule": "stored_reset_grant",
+              "evidence": "we are distributing optional reset passes to codex accounts now."
+            }
+          ]
+        },
+        {
+          "id": "semantic_14",
+          "category": "saved_grant",
+          "text": "A spare Codex allowance refill is now saved in your account. It stays there until you choose to activate it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a spare codex allowance refill is now saved in your account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_15",
+          "category": "saved_grant",
+          "text": "Starting Monday, every Pro user will receive one credit that restores a full week of Codex allowance whenever they choose to redeem it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "every pro user will receive one credit that restores a full week of codex allowance whenever they choose to redeem it."
+            }
+          ]
+        },
+        {
+          "id": "semantic_16",
+          "category": "explicit_label_control",
+          "text": "A banked reset is available in each paid account, ready for you to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a banked reset is available in each paid account"
+            }
+          ]
+        },
+        {
+          "id": "semantic_17",
+          "category": "redeemed_credit",
+          "text": "Nothing new was granted today. Last Saturday I redeemed a reset credit saved in my account; that replenished only my own allowance.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_18",
+          "category": "redeemed_credit",
+          "text": "To use an existing reset pass, open Usage and redeem it. This guide does not announce any new refill or credit.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_19",
+          "category": "redeemed_credit",
+          "text": "The dashboard lists a reset credit as already spent. That is an old redemption record, not an additional credit being issued.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_20",
+          "category": "unrelated_reset_object",
+          "text": "The password reset for Codex sign-in is complete. The new login credential is active.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_21",
+          "category": "unrelated_reset_object",
+          "text": "The factory reset of our demonstration tablet is finished, including removal of the local apps.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_22",
+          "category": "unrelated_reset_object",
+          "text": "We finished the reset of the staging database after a migration rehearsal. Its sample tables have been recreated.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_23",
+          "category": "unrelated_reset_object",
+          "text": "The display-theme reset in the Codex editor is done. The app is using its default colors again.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_24",
+          "category": "unrelated_reset_object",
+          "text": "The router reset completed during office maintenance; the Wi-Fi connection is back.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_25",
+          "category": "question_or_denial",
+          "text": "Could we get a Codex usage reset before the workshop begins?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_26",
+          "category": "question_or_denial",
+          "text": "We have not reset anyone's Codex allowance today, and no such job is running.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_27",
+          "category": "question_or_denial",
+          "text": "We will not issue another reset voucher this weekend.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_28",
+          "category": "question_or_denial",
+          "text": "If we offered Codex users an optional reset pass, would you keep it for an emergency?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_29",
+          "category": "question_or_denial",
+          "text": "This is a recap of last Tuesday's Codex quota reset; no new usage was added today.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_30",
+          "category": "multiple_events",
+          "text": "We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have restored all eligible codex allowances to their starting amount."
+            },
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "new_event_plan",
+              "evidence": "a separate reset voucher will be issued that you may keep until you need it."
+            }
+          ]
+        },
+        {
+          "id": "semantic_31",
+          "category": "multiple_events",
+          "text": "One redeemable reset voucher is waiting in each Plus account. Separately, all current Codex usage meters will be refilled overnight.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "one redeemable reset voucher is waiting in each plus account."
+            },
+            {
+              "type": "global",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "all current codex usage meters will be refilled overnight."
+            }
+          ]
+        },
+        {
+          "id": "semantic_32",
+          "category": "multiple_events",
+          "text": "Current Codex allowances are being replenished across Pro accounts. Reset vouchers for next month are still only a proposal, with no commitment to issue them.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_replenishment",
+              "evidence": "current codex allowances are being replenished across pro accounts."
+            }
+          ]
+        },
+        {
+          "id": "semantic_33",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "verified_parent_available",
+              "evidence": "it is now available to redeem."
+            }
+          ]
+        },
+        {
+          "id": "semantic_34",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_35",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_36",
+          "category": "bounded_reference",
+          "text": "One part of that update went through.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_37",
+          "category": "explicit_label_control",
+          "text": "A global Codex usage reset is complete for the accounts covered by today's maintenance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_completion",
+              "evidence": "a global codex usage reset is complete for the accounts covered by today's maintenance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_38",
+          "category": "insufficient_evidence",
+          "text": "Codex account balances look different, but we have not established why.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_39",
+          "category": "non_reset_product_change",
+          "text": "Every eligible Codex user now has an extra 20% usage capacity; this is a larger ceiling, not a refill of what was spent.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_40",
+          "category": "bounded_object_scope",
+          "text": "The database reset finished yesterday. Today we have restored every eligible Codex usage allowance to its full weekly balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "today we have restored every eligible codex usage allowance to its full weekly balance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "snapshot": "additional_contrasts_first_check",
+      "evaluation_role": "independent_inputs_not_used_for_implementation",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "109be89997170389f97222353282bede3f6786d562b831be8f0419d0e7a751da",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "7630fbbed012d64aa73b29f0fbb1bdcfd96d7eca6cc90c24c9e4b2d84093c108",
+        "tibot/reset_mechanisms.py": "2c64cb10487a4b7320b3b030b502db71b1fdcbfec1c6825fa246cea47a5ccff8",
+        "tibot/reset_context.py": "31f44f37963fef6422cf91b8063576959033c8c1904260be2fe761b384198232",
+        "tibot/state.py": "eb523de2c124e5ee1696c5c5c35bee6b207d62e7e9e372b6673794cc4cb969ea"
+      },
+      "cases": 5,
+      "exact_matches": 2,
+      "results": [
+        {
+          "id": "contrast_01",
+          "category": "restored_non_quota_object",
+          "text": "We restored the missing Codex conversation archive overnight. Current usage allowances remain exactly as before.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "contrast_02",
+          "category": "available_saved_grant_with_expiry",
+          "text": "An optional Codex quota-refill token has just been credited to every Plus account. You can activate it now; unused tokens expire on Sunday.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "global",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "unknown",
+              "rule": "usage_replenishment",
+              "evidence": "an optional codex quota refill token has just been credited to every plus account."
+            }
+          ]
+        },
+        {
+          "id": "contrast_03",
+          "category": "neutral_quota_denial_beside_unrelated_work",
+          "text": "We have not reset Codex usage allowances today. The completed maintenance only rebuilt a staging search index.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "contrast_04",
+          "category": "available_saved_grant_with_redemption_effect",
+          "text": "Every Pro account now has a spare Codex allowance refill to activate whenever needed. Using it restores the week's spending balance; we have not applied it automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "global",
+            "notification_eligible": false
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "unknown",
+              "rule": "usage_replenishment",
+              "evidence": "every pro account now has a spare codex allowance refill to activate whenever needed."
+            }
+          ]
+        },
+        {
+          "id": "contrast_05",
+          "category": "historical_saved_grant_beside_fresh_automatic_refill",
+          "text": "For context, June's reset vouchers were redeemed months ago. We have just replenished eligible accounts' current Codex usage allowances automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "completed"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "exact_match": false,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "completed",
+              "rule": "banked_redemption",
+              "evidence": "june's reset vouchers were redeemed months ago."
+            },
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have just replenished eligible accounts' current codex usage allowances automatically."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "snapshot": "final_main_scenarios",
+      "evaluation_role": "regression_after_disclosure",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "6b6a51a3a1c80f394c0ab9c943cdec74e290e87f866c8f6c15005b0fc921b2d3",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "80682026005595dfbfa4d7229d12a97e85d9856f22d3baa6783655492d0b53ae",
+        "tibot/reset_mechanisms.py": "9e873622b661c8c7dee85efe4eaa979972afe325d10ef9cf8a371d00c3a08d0a",
+        "tibot/reset_context.py": "31f44f37963fef6422cf91b8063576959033c8c1904260be2fe761b384198232",
+        "tibot/state.py": "eb523de2c124e5ee1696c5c5c35bee6b207d62e7e9e372b6673794cc4cb969ea"
+      },
+      "cases": 40,
+      "exact_matches": 40,
+      "results": [
+        {
+          "id": "semantic_01",
+          "category": "current_allowance",
+          "text": "Every paid Codex account now has its full weekly allowance again. We have refilled the meters automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_balance_restored",
+              "evidence": "every paid codex account now has its full weekly allowance again."
+            }
+          ]
+        },
+        {
+          "id": "semantic_02",
+          "category": "current_allowance",
+          "text": "The refill of Codex usage balances is underway; several account groups are still waiting for their turn.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_refill_underway",
+              "evidence": "the refill of codex usage balances is underway;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_03",
+          "category": "current_allowance",
+          "text": "At 07:00 UTC tomorrow we will restore each Pro account's current Codex allowance to its full starting balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "at 07:00 utc tomorrow we will restore each pro account's current codex allowance to its full starting balance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_04",
+          "category": "current_allowance",
+          "text": "The Codex quota reset has reached every eligible account. Their remaining usage is back at its initial amount.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_delivery",
+              "evidence": "the codex quota reset has reached every eligible account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_05",
+          "category": "current_allowance",
+          "text": "The used portion of everyone's weekly Codex allowance has been cleared. All those accounts can spend a full week's allowance again.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_consumption_cleared",
+              "evidence": "the used portion of everyone's weekly codex allowance has been cleared."
+            }
+          ]
+        },
+        {
+          "id": "semantic_06",
+          "category": "non_reset_product_change",
+          "text": "Codex sign-in access has been restored for all paid accounts.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_07",
+          "category": "non_reset_product_change",
+          "text": "We are raising the size of Plus usage allowances by 15% next week; consumed usage remains consumed.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_08",
+          "category": "current_allowance",
+          "text": "The refill job for everyone's Codex allowance is only halfway through; we have not finished it yet.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_refill_underway",
+              "evidence": "the refill job for everyone's codex allowance is only halfway through;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_09",
+          "category": "current_allowance",
+          "text": "We have replenished Plus accounts' Codex budgets; Pro accounts were not included in this operation.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have replenished plus accounts' codex budgets;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_10",
+          "category": "non_reset_product_change",
+          "text": "The only limit change today is faster request throughput; nobody's allowance was replenished.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_11",
+          "category": "saved_grant",
+          "text": "A one-use Codex quota-reset voucher has been added to each eligible account. Leave it untouched until you decide to refill your allowance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a one use codex quota reset voucher has been added to each eligible account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_12",
+          "category": "saved_grant",
+          "text": "Next Friday we will place an extra usage-reset credit in your account; you can redeem it on any later day.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "next friday we will place an extra usage reset credit in your account;"
+            }
+          ]
+        },
+        {
+          "id": "semantic_13",
+          "category": "saved_grant",
+          "text": "We are distributing optional reset passes to Codex accounts now. None are redeemable until that delivery finishes.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "in_progress",
+              "rule": "stored_reset_grant",
+              "evidence": "we are distributing optional reset passes to codex accounts now."
+            }
+          ]
+        },
+        {
+          "id": "semantic_14",
+          "category": "saved_grant",
+          "text": "A spare Codex allowance refill is now saved in your account. It stays there until you choose to activate it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a spare codex allowance refill is now saved in your account."
+            }
+          ]
+        },
+        {
+          "id": "semantic_15",
+          "category": "saved_grant",
+          "text": "Starting Monday, every Pro user will receive one credit that restores a full week of Codex allowance whenever they choose to redeem it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "every pro user will receive one credit that restores a full week of codex allowance whenever they choose to redeem it."
+            }
+          ]
+        },
+        {
+          "id": "semantic_16",
+          "category": "explicit_label_control",
+          "text": "A banked reset is available in each paid account, ready for you to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "a banked reset is available in each paid account"
+            }
+          ]
+        },
+        {
+          "id": "semantic_17",
+          "category": "redeemed_credit",
+          "text": "Nothing new was granted today. Last Saturday I redeemed a reset credit saved in my account; that replenished only my own allowance.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_18",
+          "category": "redeemed_credit",
+          "text": "To use an existing reset pass, open Usage and redeem it. This guide does not announce any new refill or credit.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_19",
+          "category": "redeemed_credit",
+          "text": "The dashboard lists a reset credit as already spent. That is an old redemption record, not an additional credit being issued.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_20",
+          "category": "unrelated_reset_object",
+          "text": "The password reset for Codex sign-in is complete. The new login credential is active.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_21",
+          "category": "unrelated_reset_object",
+          "text": "The factory reset of our demonstration tablet is finished, including removal of the local apps.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_22",
+          "category": "unrelated_reset_object",
+          "text": "We finished the reset of the staging database after a migration rehearsal. Its sample tables have been recreated.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_23",
+          "category": "unrelated_reset_object",
+          "text": "The display-theme reset in the Codex editor is done. The app is using its default colors again.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_24",
+          "category": "unrelated_reset_object",
+          "text": "The router reset completed during office maintenance; the Wi-Fi connection is back.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_25",
+          "category": "question_or_denial",
+          "text": "Could we get a Codex usage reset before the workshop begins?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_26",
+          "category": "question_or_denial",
+          "text": "We have not reset anyone's Codex allowance today, and no such job is running.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_27",
+          "category": "question_or_denial",
+          "text": "We will not issue another reset voucher this weekend.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_28",
+          "category": "question_or_denial",
+          "text": "If we offered Codex users an optional reset pass, would you keep it for an emergency?",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_29",
+          "category": "question_or_denial",
+          "text": "This is a recap of last Tuesday's Codex quota reset; no new usage was added today.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_30",
+          "category": "multiple_events",
+          "text": "We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "announced"
+              ],
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have restored all eligible codex allowances to their starting amount."
+            },
+            {
+              "type": "banked",
+              "phase": "announced",
+              "rule": "new_event_plan",
+              "evidence": "a separate reset voucher will be issued that you may keep until you need it."
+            }
+          ]
+        },
+        {
+          "id": "semantic_31",
+          "category": "multiple_events",
+          "text": "One redeemable reset voucher is waiting in each Plus account. Separately, all current Codex usage meters will be refilled overnight.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ],
+              [
+                "global",
+                "announced"
+              ]
+            ],
+            "aggregate_type": "mixed",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "one redeemable reset voucher is waiting in each plus account."
+            },
+            {
+              "type": "global",
+              "phase": "announced",
+              "rule": "explicit_plan",
+              "evidence": "all current codex usage meters will be refilled overnight."
+            }
+          ]
+        },
+        {
+          "id": "semantic_32",
+          "category": "multiple_events",
+          "text": "Current Codex allowances are being replenished across Pro accounts. Reset vouchers for next month are still only a proposal, with no commitment to issue them.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "in_progress"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "in_progress",
+              "rule": "usage_replenishment",
+              "evidence": "current codex allowances are being replenished across pro accounts."
+            }
+          ]
+        },
+        {
+          "id": "semantic_33",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "verified_parent_available",
+              "evidence": "it is now available to redeem."
+            }
+          ]
+        },
+        {
+          "id": "semantic_34",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_35",
+          "category": "bounded_reference",
+          "text": "It is now available to redeem.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_36",
+          "category": "bounded_reference",
+          "text": "One part of that update went through.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_37",
+          "category": "explicit_label_control",
+          "text": "A global Codex usage reset is complete for the accounts covered by today's maintenance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "explicit_completion",
+              "evidence": "a global codex usage reset is complete for the accounts covered by today's maintenance."
+            }
+          ]
+        },
+        {
+          "id": "semantic_38",
+          "category": "insufficient_evidence",
+          "text": "Codex account balances look different, but we have not established why.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_39",
+          "category": "non_reset_product_change",
+          "text": "Every eligible Codex user now has an extra 20% usage capacity; this is a larger ceiling, not a refill of what was spent.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "semantic_40",
+          "category": "bounded_object_scope",
+          "text": "The database reset finished yesterday. Today we have restored every eligible Codex usage allowance to its full weekly balance.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "today we have restored every eligible codex usage allowance to its full weekly balance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "snapshot": "final_additional_contrasts",
+      "evaluation_role": "regression_after_disclosure",
+      "scope": "Independently authored synthetic scenarios; not production accuracy or recall.",
+      "fixture_sha256": "109be89997170389f97222353282bede3f6786d562b831be8f0419d0e7a751da",
+      "implementation_sha256": {
+        "tibot/reset_types.py": "80682026005595dfbfa4d7229d12a97e85d9856f22d3baa6783655492d0b53ae",
+        "tibot/reset_mechanisms.py": "9e873622b661c8c7dee85efe4eaa979972afe325d10ef9cf8a371d00c3a08d0a",
+        "tibot/reset_context.py": "31f44f37963fef6422cf91b8063576959033c8c1904260be2fe761b384198232",
+        "tibot/state.py": "eb523de2c124e5ee1696c5c5c35bee6b207d62e7e9e372b6673794cc4cb969ea"
+      },
+      "cases": 5,
+      "exact_matches": 5,
+      "results": [
+        {
+          "id": "contrast_01",
+          "category": "restored_non_quota_object",
+          "text": "We restored the missing Codex conversation archive overnight. Current usage allowances remain exactly as before.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": false
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "contrast_02",
+          "category": "available_saved_grant_with_expiry",
+          "text": "An optional Codex quota-refill token has just been credited to every Plus account. You can activate it now; unused tokens expire on Sunday.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_grant",
+              "evidence": "an optional codex quota refill token has just been credited to every plus account."
+            }
+          ]
+        },
+        {
+          "id": "contrast_03",
+          "category": "neutral_quota_denial_beside_unrelated_work",
+          "text": "We have not reset Codex usage allowances today. The completed maintenance only rebuilt a staging search index.",
+          "expected": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [],
+            "aggregate_type": "unknown",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": []
+        },
+        {
+          "id": "contrast_04",
+          "category": "available_saved_grant_with_redemption_effect",
+          "text": "Every Pro account now has a spare Codex allowance refill to activate whenever needed. Using it restores the week's spending balance; we have not applied it automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "banked",
+                "available"
+              ]
+            ],
+            "aggregate_type": "banked",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "banked",
+              "phase": "available",
+              "rule": "stored_reset_available",
+              "evidence": "every pro account now has a spare codex allowance refill to activate whenever needed."
+            }
+          ]
+        },
+        {
+          "id": "contrast_05",
+          "category": "historical_saved_grant_beside_fresh_automatic_refill",
+          "text": "For context, June's reset vouchers were redeemed months ago. We have just replenished eligible accounts' current Codex usage allowances automatically.",
+          "expected": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "actual": {
+            "known_event_pairs": [
+              [
+                "global",
+                "completed"
+              ]
+            ],
+            "aggregate_type": "global",
+            "notification_eligible": true
+          },
+          "exact_match": true,
+          "signals": [
+            {
+              "type": "global",
+              "phase": "completed",
+              "rule": "usage_replenishment",
+              "evidence": "we have just replenished eligible accounts' current codex usage allowances automatically."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

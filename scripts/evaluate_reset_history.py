@@ -69,6 +69,12 @@ def evaluate(manifest: dict, captures: dict) -> dict:
         "classifier_sha256": hashlib.sha256(
             (Path(__file__).resolve().parents[1] / "tibot/reset_types.py").read_bytes()
         ).hexdigest(),
+        "classifier_files_sha256": {
+            name: hashlib.sha256(
+                (Path(__file__).resolve().parents[1] / name).read_bytes()
+            ).hexdigest()
+            for name in ("tibot/reset_types.py", "tibot/reset_mechanisms.py")
+        },
         "scope": "Known type/phase pairs in complete primary own text; no linked-context inference.",
         "interpretation": "Regression comparison, not production precision/recall. Review disagreements and annotation uncertainty.",
         "annotated_posts": len(manifest["records"]),

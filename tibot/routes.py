@@ -216,7 +216,11 @@ class Routes(State):
             posts = self.contextual_posts(source_key, batch.posts, now)
             if not initial:
                 for post in posts:
-                    if not matches_post(post, keywords) or post_epoch(post) <= baseline:
+                    if not matches_post(post, keywords):
+                        for route in routes:
+                            self.withdraw_pending_edit(route["channel_id"], post)
+                        continue
+                    if post_epoch(post) <= baseline:
                         continue
                     raw = json.dumps(asdict(post), ensure_ascii=False)
                     for route in routes:

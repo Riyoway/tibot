@@ -15,6 +15,7 @@ from typing import Any, cast
 
 from .models import Batch, PendingDeliveryRecord, Post, SourceStateRecord, Translation
 from .reset_context import CONTEXT_MAX_AGE, CONTEXT_MAX_POSTS, bind_reset_context, post_analysis
+from .reset_mechanisms import is_explicitly_unrelated_reset
 
 
 def matches(text: str, keywords: tuple[str, ...]) -> bool:
@@ -23,11 +24,16 @@ def matches(text: str, keywords: tuple[str, ...]) -> bool:
 
 
 def matches_post(post: Post, keywords: tuple[str, ...]) -> bool:
-    if matches(post.text, keywords):
+    custom_keywords = tuple(term for term in keywords if term.casefold() != "reset")
+    if matches(post.text, custom_keywords):
         return True
-    # Existing custom keywords remain literal. The default reset monitor can
-    # also recognize an unambiguous linked update or a short banked grant.
-    return any(term.casefold() == "reset" for term in keywords) and any(
+    if not any(term.casefold() == "reset" for term in keywords):
+        return False
+    if is_explicitly_unrelated_reset(post.text):
+        return False
+    # The default monitor follows usage-reset effects even without the literal
+    # word. Questions and uncertain reset posts still keep their neutral alert.
+    return matches(post.text, ("reset",)) or any(
         signal.phase != "unknown" for signal in post_analysis(post).signals
     )
 
@@ -168,7 +174,47 @@ class State:
                 "SELECT post_id, post_json FROM observed_posts WHERE source_key=?", (source_key,)
             )
         }
-        return [bind_reset_context(post, observed) for post in posts]
+        candidates = {post.id: post for post in posts}
+        pending_posts: dict[str, Post] = {}
+        for row in self.db.execute(
+            "SELECT post_key, post_json FROM deliveries WHERE status='pending'"
+        ):
+            queued = Post(**json.loads(row["post_json"]))
+            previous = pending_posts.get(row["post_key"])
+            if previous is None or int(queued.id) > int(previous.id):
+                pending_posts[row["post_key"]] = queued
+        for post in posts:
+            root = observed.get(post.reply_to_id)
+            if root is not None and root.key in pending_posts:
+                # A cursor-based source may return the explanation without the
+                # original. Refresh only an already queued report; do not turn
+                # old observations or sent messages into new deliveries.
+                queued = pending_posts[root.key]
+                if (
+                    queued.username.casefold() == root.username.casefold()
+                    and queued.source == root.source
+                ):
+                    candidates.setdefault(queued.id, observed.get(queued.id, queued))
+        return [bind_reset_context(post, observed) for post in candidates.values()]
+
+    def withdraw_pending_edit(self, channel_id: str, post: Post) -> None:
+        """A filtered newer edit must not leave its obsolete report deliverable."""
+        existing = self.db.execute(
+            "SELECT post_json FROM deliveries WHERE channel_id=? AND post_key=? AND status='pending'",
+            (channel_id, post.key),
+        ).fetchone()
+        if existing is None or int(post.id) <= int(Post(**json.loads(existing["post_json"])).id):
+            return
+        # Keep the canonical key observed, as with an initial baseline, so an
+        # old version reappearing in a feed cannot resurrect the withdrawn alert.
+        self.db.execute(
+            """
+            UPDATE deliveries SET status='baseline', post_json=?, translation_json=NULL,
+                attempts=0, retry_at=0, last_error=NULL
+            WHERE channel_id=? AND post_key=? AND status='pending'
+            """,
+            (json.dumps(asdict(post), ensure_ascii=False), channel_id, post.key),
+        )
 
     def refresh_pending_post(self, channel_id: str, post: Post, raw: str) -> None:
         """Refresh an edit or newly resolved context without replaying sent rows."""
@@ -215,6 +261,7 @@ class State:
             baseline = now if initial else cast(float, source["baseline_at"])
             for post in self.contextual_posts(source_key, batch.posts, now):
                 if not matches_post(post, keywords):
+                    self.withdraw_pending_edit(channel_id, post)
                     continue
                 # A curated feed can introduce an old item later. Do not turn
                 # that into a false "new post" alert following a cold start.

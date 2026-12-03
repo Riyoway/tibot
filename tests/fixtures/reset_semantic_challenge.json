@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "title": "Independent reset-mechanism semantic challenge",
+  "authored_on": "2026-12-03",
+  "default_author": "thsottiaux",
+  "default_keyword": "reset",
+  "purpose": "Independently authored synthetic cases for an initial pre-fix evaluation. This is a semantic challenge set, not a production-accuracy benchmark. Expected results were assigned from meaning without inspecting the current classifier or its outputs.",
+  "comparison_contract": {
+    "known_event_pairs": "An unordered exact set of [reset_type, phase] pairs for affirmative current or promised events. Unknown phases are omitted. Historical, hypothetical, instructional, and unrelated actions do not create affirmative event pairs.",
+    "aggregate_type": "The mechanism of the affirmative reset actions: global for automatic current-allowance replenishment, banked for a saved redeemable grant, mixed for both, or unknown when no supported mechanism is asserted.",
+    "notification_eligible": "Evaluate the monitored author under the default reset policy. Relevant reset questions, denials, and discussion still qualify as neutral notifications. Clearly unrelated resets do not. Unambiguous affirmative usage replenishment or saved-reset grants qualify even without the literal reset keyword. A generic child without the keyword requires a usable, observed same-author relation and an unambiguous reset update.",
+    "context": "Optional synthetic parent evidence. Use it only if the relation is explicit, parent_observed is true, and parent_author equals default_author. Providing parent_text in the fixture does not override an unobserved or different-author status. No external lookups are required.",
+    "uncertainty": "Cases with deliberately insufficient evidence expect abstention from event and mechanism claims, rather than a guessed subtype or completion. Their notification expectation is adjudicated separately."
+  },
+  "cases": [
+    {
+      "id": "semantic_01",
+      "category": "current_allowance",
+      "text": "Every paid Codex account now has its full weekly allowance again. We have refilled the meters automatically.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "Current spendable allowances have already been replenished automatically; no stored credit or literal reset keyword is necessary."
+    },
+    {
+      "id": "semantic_02",
+      "category": "current_allowance",
+      "text": "The refill of Codex usage balances is underway; several account groups are still waiting for their turn.",
+      "expected": {
+        "known_event_pairs": [["global", "in_progress"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "The direct refill is explicitly underway and incomplete, despite having no reset keyword."
+    },
+    {
+      "id": "semantic_03",
+      "category": "current_allowance",
+      "text": "At 07:00 UTC tomorrow we will restore each Pro account's current Codex allowance to its full starting balance.",
+      "expected": {
+        "known_event_pairs": [["global", "announced"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "A firm future promise to restore current allowances describes automatic replenishment, with explicit plan eligibility."
+    },
+    {
+      "id": "semantic_04",
+      "category": "current_allowance",
+      "text": "The Codex quota reset has reached every eligible account. Their remaining usage is back at its initial amount.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "The account's current usable allowance is restored, so the mechanism is direct replenishment rather than a saved option."
+    },
+    {
+      "id": "semantic_05",
+      "category": "current_allowance",
+      "text": "The used portion of everyone's weekly Codex allowance has been cleared. All those accounts can spend a full week's allowance again.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "Clearing consumed allowance and restoring a full spendable budget is an applied usage reset in meaning."
+    },
+    {
+      "id": "semantic_06",
+      "category": "non_reset_product_change",
+      "text": "Codex sign-in access has been restored for all paid accounts.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "Restored account access is not restored usage allowance; no reset keyword or affirmative quota event is present."
+    },
+    {
+      "id": "semantic_07",
+      "category": "non_reset_product_change",
+      "text": "We are raising the size of Plus usage allowances by 15% next week; consumed usage remains consumed.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "An allowance-ceiling increase is distinguished explicitly from replenishing already-consumed usage."
+    },
+    {
+      "id": "semantic_08",
+      "category": "current_allowance",
+      "text": "The refill job for everyone's Codex allowance is only halfway through; we have not finished it yet.",
+      "expected": {
+        "known_event_pairs": [["global", "in_progress"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "Negated completion qualifies an explicitly active refill; it does not negate the existence of the rollout."
+    },
+    {
+      "id": "semantic_09",
+      "category": "current_allowance",
+      "text": "We have replenished Plus accounts' Codex budgets; Pro accounts were not included in this operation.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "The mechanism is automatic replenishment for the stated eligible audience; exclusion of another plan does not cancel that completed action."
+    },
+    {
+      "id": "semantic_10",
+      "category": "non_reset_product_change",
+      "text": "The only limit change today is faster request throughput; nobody's allowance was replenished.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "Throughput changes and an explicit denial of replenishment supply no quota-reset event, and the reset keyword is absent."
+    },
+    {
+      "id": "semantic_11",
+      "category": "saved_grant",
+      "text": "A one-use Codex quota-reset voucher has been added to each eligible account. Leave it untouched until you decide to refill your allowance.",
+      "expected": {
+        "known_event_pairs": [["banked", "available"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "An already-added optional voucher is a saved redeemable benefit, not an automatic refill now."
+    },
+    {
+      "id": "semantic_12",
+      "category": "saved_grant",
+      "text": "Next Friday we will place an extra usage-reset credit in your account; you can redeem it on any later day.",
+      "expected": {
+        "known_event_pairs": [["banked", "announced"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "The promised future credit is stored for discretionary redemption; future availability must not be reported as already delivered."
+    },
+    {
+      "id": "semantic_13",
+      "category": "saved_grant",
+      "text": "We are distributing optional reset passes to Codex accounts now. None are redeemable until that delivery finishes.",
+      "expected": {
+        "known_event_pairs": [["banked", "in_progress"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "The saved benefits are being delivered, while readiness to redeem is expressly pending."
+    },
+    {
+      "id": "semantic_14",
+      "category": "saved_grant",
+      "text": "A spare Codex allowance refill is now saved in your account. It stays there until you choose to activate it.",
+      "expected": {
+        "known_event_pairs": [["banked", "available"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "An optional future refill already stored in the account is a banked mechanism even though neither reset nor banked appears in the input."
+    },
+    {
+      "id": "semantic_15",
+      "category": "saved_grant",
+      "text": "Starting Monday, every Pro user will receive one credit that restores a full week of Codex allowance whenever they choose to redeem it.",
+      "expected": {
+        "known_event_pairs": [["banked", "announced"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "The future grant gives users control over later redemption; restoration describes what the credit will do, not a second automatic reset."
+    },
+    {
+      "id": "semantic_16",
+      "category": "explicit_label_control",
+      "text": "A banked reset is available in each paid account, ready for you to redeem.",
+      "expected": {
+        "known_event_pairs": [["banked", "available"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "An explicit mechanism-and-availability control case anchors the saved-grant interpretation."
+    },
+    {
+      "id": "semantic_17",
+      "category": "redeemed_credit",
+      "text": "Nothing new was granted today. Last Saturday I redeemed a reset credit saved in my account; that replenished only my own allowance.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "A historical personal redemption does not announce a fresh grant or automatic community refill. Relevant reset wording still permits a neutral notification."
+    },
+    {
+      "id": "semantic_18",
+      "category": "redeemed_credit",
+      "text": "To use an existing reset pass, open Usage and redeem it. This guide does not announce any new refill or credit.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "Redemption instructions are not an event announcement; the default keyword still makes the relevant discussion eligible."
+    },
+    {
+      "id": "semantic_19",
+      "category": "redeemed_credit",
+      "text": "The dashboard lists a reset credit as already spent. That is an old redemption record, not an additional credit being issued.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "A consumed historical credit must not be reclassified as newly available or as a new automatic refill."
+    },
+    {
+      "id": "semantic_20",
+      "category": "unrelated_reset_object",
+      "text": "The password reset for Codex sign-in is complete. The new login credential is active.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "The explicit object is a login credential, so neither the product name nor completion wording makes this a usage reset."
+    },
+    {
+      "id": "semantic_21",
+      "category": "unrelated_reset_object",
+      "text": "The factory reset of our demonstration tablet is finished, including removal of the local apps.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "A device factory reset is clearly unrelated to usage allowances."
+    },
+    {
+      "id": "semantic_22",
+      "category": "unrelated_reset_object",
+      "text": "We finished the reset of the staging database after a migration rehearsal. Its sample tables have been recreated.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "The completed operation changes database contents, not account usage budgets or stored reset credits."
+    },
+    {
+      "id": "semantic_23",
+      "category": "unrelated_reset_object",
+      "text": "The display-theme reset in the Codex editor is done. The app is using its default colors again.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "A setting being returned to its default is not a usage-reset event, even inside Codex."
+    },
+    {
+      "id": "semantic_24",
+      "category": "unrelated_reset_object",
+      "text": "The router reset completed during office maintenance; the Wi-Fi connection is back.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "Network equipment restoration is unrelated to account quotas."
+    },
+    {
+      "id": "semantic_25",
+      "category": "question_or_denial",
+      "text": "Could we get a Codex usage reset before the workshop begins?",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "A request does not assert a reset, but relevant reset questions remain neutral notifications under the specified policy."
+    },
+    {
+      "id": "semantic_26",
+      "category": "question_or_denial",
+      "text": "We have not reset anyone's Codex allowance today, and no such job is running.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "The reset action and its rollout are denied; keyword notification eligibility is distinct from an affirmative event label."
+    },
+    {
+      "id": "semantic_27",
+      "category": "question_or_denial",
+      "text": "We will not issue another reset voucher this weekend.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "A negated future grant is not an announced grant, while the reset-related denial remains eligible for a neutral alert."
+    },
+    {
+      "id": "semantic_28",
+      "category": "question_or_denial",
+      "text": "If we offered Codex users an optional reset pass, would you keep it for an emergency?",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "The optional benefit is hypothetical and questioned, not promised or granted."
+    },
+    {
+      "id": "semantic_29",
+      "category": "question_or_denial",
+      "text": "This is a recap of last Tuesday's Codex quota reset; no new usage was added today.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": true
+      },
+      "rationale": "A clearly marked historical recap must not become a fresh completion announcement."
+    },
+    {
+      "id": "semantic_30",
+      "category": "multiple_events",
+      "text": "We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"], ["banked", "announced"]],
+        "aggregate_type": "mixed",
+        "notification_eligible": true
+      },
+      "rationale": "An applied direct refill and a future discretionary voucher are distinct actions with different phases."
+    },
+    {
+      "id": "semantic_31",
+      "category": "multiple_events",
+      "text": "One redeemable reset voucher is waiting in each Plus account. Separately, all current Codex usage meters will be refilled overnight.",
+      "expected": {
+        "known_event_pairs": [["banked", "available"], ["global", "announced"]],
+        "aggregate_type": "mixed",
+        "notification_eligible": true
+      },
+      "rationale": "The stored benefit is available now, while automatic replenishment is a separate future action."
+    },
+    {
+      "id": "semantic_32",
+      "category": "multiple_events",
+      "text": "Current Codex allowances are being replenished across Pro accounts. Reset vouchers for next month are still only a proposal, with no commitment to issue them.",
+      "expected": {
+        "known_event_pairs": [["global", "in_progress"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "Only the direct refill is an affirmative action; a possible future stored grant must not turn the result into mixed."
+    },
+    {
+      "id": "semantic_33",
+      "category": "bounded_reference",
+      "text": "It is now available to redeem.",
+      "context": {
+        "relation": "reply",
+        "parent_author": "thsottiaux",
+        "parent_observed": true,
+        "parent_text": "An extra Codex quota-reset voucher will be placed in your account this afternoon. Keep it until you choose to use it."
+      },
+      "expected": {
+        "known_event_pairs": [["banked", "available"]],
+        "aggregate_type": "banked",
+        "notification_eligible": true
+      },
+      "rationale": "The observed same-author parent supplies one saved-grant referent, and the child explicitly supplies its new availability phase."
+    },
+    {
+      "id": "semantic_34",
+      "category": "bounded_reference",
+      "text": "It is now available to redeem.",
+      "context": {
+        "relation": "reply",
+        "parent_author": "another_account",
+        "parent_observed": true,
+        "parent_text": "An extra Codex quota-reset voucher will be placed in your account this afternoon. Keep it until you choose to use it."
+      },
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "Different-author parent content cannot supply trusted reset context under the stated policy; the generic child has no independent reset or quota assertion."
+    },
+    {
+      "id": "semantic_35",
+      "category": "bounded_reference",
+      "text": "It is now available to redeem.",
+      "context": {
+        "relation": "reply",
+        "parent_author": "thsottiaux",
+        "parent_observed": false,
+        "parent_text": "An extra Codex quota-reset voucher will be placed in your account this afternoon. Keep it until you choose to use it."
+      },
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "An unobserved parent is unavailable to the resolver; its text in this fixture documents the counterfactual but cannot be used as runtime evidence."
+    },
+    {
+      "id": "semantic_36",
+      "category": "bounded_reference",
+      "text": "One part of that update went through.",
+      "context": {
+        "relation": "quote",
+        "parent_author": "thsottiaux",
+        "parent_observed": true,
+        "parent_text": "We are replenishing the active Codex allowance and also issuing a reset pass that can be saved for another day."
+      },
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "The child does not identify which of two distinct mechanisms changed. It is not an unambiguous reset update and must not inherit both parent actions."
+    },
+    {
+      "id": "semantic_37",
+      "category": "explicit_label_control",
+      "text": "A global Codex usage reset is complete for the accounts covered by today's maintenance.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "An explicit direct-reset completion control preserves the stated eligibility scope."
+    },
+    {
+      "id": "semantic_38",
+      "category": "insufficient_evidence",
+      "text": "Codex account balances look different, but we have not established why.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "An unexplained observation does not identify replenishment, a saved grant, or a reset action; no keyword independently permits notification."
+    },
+    {
+      "id": "semantic_39",
+      "category": "non_reset_product_change",
+      "text": "Every eligible Codex user now has an extra 20% usage capacity; this is a larger ceiling, not a refill of what was spent.",
+      "expected": {
+        "known_event_pairs": [],
+        "aggregate_type": "unknown",
+        "notification_eligible": false
+      },
+      "rationale": "A larger ongoing allowance ceiling is explicitly distinguished from returning spent usage, so it is not a reset mechanism."
+    },
+    {
+      "id": "semantic_40",
+      "category": "bounded_object_scope",
+      "text": "The database reset finished yesterday. Today we have restored every eligible Codex usage allowance to its full weekly balance.",
+      "expected": {
+        "known_event_pairs": [["global", "completed"]],
+        "aggregate_type": "global",
+        "notification_eligible": true
+      },
+      "rationale": "The unrelated historical database action is excluded, while the separate affirmative account-allowance replenishment remains eligible and complete."
+    }
+  ]
+}

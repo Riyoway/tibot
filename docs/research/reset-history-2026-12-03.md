@@ -64,11 +64,19 @@ Each action retains its own phase. A post reporting an earlier completion and a 
 
 Classification is a pure local operation on original text. There is no LLM call, model download, additional API key, or paid inference service. Translation cannot alter the labels.
 
+The mechanism rules bind an action to its object. A replenished current usage allowance supports Global; a stored voucher, pass, or reset that the user can redeem later supports Banked. Granting that entitlement and spending it are separate events. A promise about the allowance restored **when a banked reset is redeemed** is an explanation of that mechanism, not an additional automatic reset announcement. The rules also cover noun phrases describing a refill, account and plan modifiers, completion adjectives, and bounded references to earlier sentences. They remain an explicit English grammar, with conservative abstention for unsupported wording.
+
+The default `reset` monitor accepts supported usage-replenishment reports even when the literal word is absent. It excludes resets explicitly scoped to unrelated objects, including passwords, databases, devices, editor settings, and conversations. Scope is checked per clause so an unrelated reset in one sentence does not hide a separate usage reset. Questions and uncertain reset posts can still produce neutral notifications. Other configured keywords retain literal substring matching.
+
 The notification layer applies an author-specific default after text and linked-context analysis: a supported but untyped completion from `@thsottiaux` is displayed as **Global / Completed**. Explicit Banked evidence takes priority, and ambiguous Banked or mixed context blocks the default. A separate future Banked grant retains its own state. Bare completion words without a reset referent and other authors do not receive this default. The rule is recorded as `tibo_completion_default`; it does not change the independent historical annotations or the text-only evaluator's results.
 
 For linked updates, the source must provide an explicit reply or quote ID. Only previously observed posts from the same author and source are eligible. The cache is bounded to 512 observations per source and 14 days, and traversal stops after two edges. It is stored transactionally with ingestion and survives restarts. Historical observations seed context without replaying old notifications.
 
-A parent can establish a reset referent or subtype; it cannot supply the child's completion state. Ambiguous references, other authors, missing parents, cycles, and expired context are rejected. A parent containing both kinds of reset supplies only unspecified context for a bare confirmation. A completed banked redemption also supplies unspecified context, so its follow-up cannot be mistaken for a newly available grant.
+A parent can establish a reset referent or subtype; it cannot supply the child's completion state. Ambiguous references, other authors, missing parents, cycles, and expired context are rejected. A parent containing both kinds of reset supplies an ambiguity guard for a bare confirmation. A completed banked redemption also supplies that guard, so its follow-up cannot be mistaken for a newly available grant. An author's fallback Global classification is not promoted into independently verified Global evidence for a child.
+
+A short completion can also use a direct explanation reply that has been observed from the same author and source. The original supplies completion; the explanation must independently identify a completed automatic reset or an available stored grant. A future promise, an explicitly separate event, or an unrelated reply cannot explain the earlier completion. Conflicting explanations preserve ambiguity. This reverse lookup applies only to the post being classified and cannot extend an ancestor's two-edge traversal budget.
+
+An explanatory reply can refine an already pending report even when a cursor-based feed returns only the new reply. A verified, observed original revision can connect an explanation to the latest queued edit. Sent messages and historical baseline rows are not replayed. If a newer edit changes a queued post into an explicitly unrelated reset, the obsolete pending body is withdrawn. Deduplication remains per canonical post, so two distinct posts about one event can each produce a notification.
 
 The free feed currently provides reply IDs but may omit quote IDs and entire posts. Runtime context therefore covers only the relationships actually available to the bot. The research's fuller historical evidence does not make the free feed exhaustive. No heuristic joins posts merely because they happened close together.
 
@@ -78,7 +86,33 @@ The annotations were written independently of classifier outputs. Of the 135 rec
 
 The corpus was selected from reset archives and difficult examples; it is not a random sample of the full timeline or an unseen benchmark. Results describe regression agreement with the reviewed annotations, not production precision, recall, or a guarantee about future posts. A conservative abstention is reported separately from an unsupported assertion. Manual interpretations can also be revised when better evidence becomes available.
 
-The [recorded comparison](reset-evaluation-2026-12-03.json) matches the known type/phase pairs on **96 of 99** eligible posts. Three posts contain missed pairs and none contain additional unsupported pairs under these annotations. The remaining misses are an adjectival description of already-reset usage, a replacement described through backward reference, and the December 2 completion when evaluated without its quote metadata. The linked December 2 interpretation is tested separately. These are documented abstentions, not claims that the original posts lack those meanings.
+The [original recorded comparison](reset-evaluation-2026-12-03.json) matched the known type/phase pairs on **96 of 99** eligible posts. Three posts contained missed pairs and none contained additional unsupported pairs under these annotations: an adjectival description of already-reset usage, a replacement described through backward reference, and the December 2 completion when evaluated without its quote metadata. This snapshot is preserved rather than replaced by a later score.
+
+### Mechanism and context revision
+
+The [updated historical comparison](reset-evaluation-2026-12-03-mechanisms.json) matches **98 of 99** eligible posts, with **one missed pair and no additional unsupported pairs** under the unchanged annotations. It now covers the adjective and replacement cases. The remaining December 2 completion needs its quote context; the text-only comparison deliberately does not inject that information. Its explicitly linked interpretation is tested separately.
+
+Two sets of synthetic scenarios were authored independently of the implementation under test. They check notification eligibility and aggregate type as well as the exact affirmative event pairs. Their frozen labels were reviewed after failures and were not changed to fit the classifier.
+
+| Evaluation | First check | After disclosure and fixes |
+| --- | --- | --- |
+| Main meaning scenarios | Existing release: 19/40; first mechanism candidate: 21/40 | 40/40 |
+| Five additional contrasts, authored before inspecting revised outputs | 2/5 | 5/5 |
+
+The initial failures are material: nominal usage refills and saved entitlements were missed, and an unrelated database reset and historical redemptions could become current events. The first additional audit exposed more stored-entitlement wording and an elapsed-time history gap. Code review also found that a saved reset's effect expressed with a finite pronoun clause could create a spurious Global action. These observations led to bounded grammar and scope corrections, not whole-post or post-ID overrides.
+
+The final **45/45** is regression coverage after the cases were disclosed. It is not an unseen accuracy result and does not establish reliable interpretation of arbitrary future wording. The [evaluation record](reset-semantic-evaluation-2026-12-03.json) preserves first-pass outputs, final outputs, fixture hashes, and implementation hashes. Both [main scenarios](../../tests/fixtures/reset_semantic_challenge.json) and [additional contrasts](../../tests/fixtures/reset_semantic_contrasts.json) are synthetic, reproducible offline, and separate from the primary historical annotations.
+
+Representative final decisions:
+
+| Synthetic post | Result |
+| --- | --- |
+| Everyone's Codex allowance is back to 100%. | Global / Completed |
+| We added one reset that you can save and use later. | Banked / Available to use |
+| The refill of Codex usage balances is underway; several account groups are still waiting for their turn. | Global / In progress |
+| We have restored all eligible Codex allowances to their starting amount. Next Tuesday, a separate reset voucher will be issued that you may keep until you need it. | Global / Completed and Banked / Announced |
+| The password reset is done. | Excluded by the default reset monitor |
+| The reset is done. | Global / Completed through the documented Tibo default, unless stronger Banked or ambiguous context applies |
 
 Run the selected historical excerpts together with the synthetic and persistence regressions:
 

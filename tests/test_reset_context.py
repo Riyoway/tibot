@@ -242,6 +242,268 @@ class ResetContextTests(unittest.TestCase):
         )
 
 
+class FollowupResetContextTests(unittest.TestCase):
+    def test_later_self_reply_explains_a_bare_completion(self):
+        original = post("100", 0, "Hi.\n\nIt is done.", quoted_post_id="90")
+        explanation = post(
+            "200", 60, "Usage limits have been reset for all paid accounts.", reply_to_id="100"
+        )
+        linked = bind_reset_context(original, {explanation.id: explanation})
+        self.assertEqual(linked.text, original.text)
+        self.assertEqual(linked.reset_context_id, explanation.id)
+        self.assertEqual(linked.reset_context_type, "global")
+        self.assertEqual(post_analysis(linked).phase, "completed")
+        self.assertTrue(matches_post(linked, ("reset",)))
+        self.assertFalse(matches_post(original, ("reset",)))
+
+    def test_later_banked_grant_can_refine_a_default_without_changing_completion(self):
+        explanation = post(
+            "200", 60, "A banked reset has been added to everyone's account.", reply_to_id="100"
+        )
+        for body in ("Hi. It is done.", "The reset is done."):
+            with self.subTest(body=body):
+                original = post("100", 0, body)
+                linked = bind_reset_context(original, {explanation.id: explanation})
+                self.assertEqual(linked.reset_context_id, explanation.id)
+                self.assertEqual(post_analysis(linked).reset_type, "banked")
+                self.assertEqual(post_analysis(linked).phase, "available")
+
+    def test_current_replacement_grant_is_not_rejected_for_saying_another(self):
+        original = post("100", 0, "Done.")
+        explanation = post(
+            "200", 60, "We credited another reset to your reset bank.", reply_to_id="100"
+        )
+        linked = bind_reset_context(original, {explanation.id: explanation})
+        self.assertEqual(linked.reset_context_type, "banked")
+        self.assertEqual(post_analysis(linked).phase, "available")
+
+    def test_edited_completion_can_use_a_reply_to_an_observed_original_revision(self):
+        original = post("100", 0, "Done.")
+        edited = post("150", 30, "Hi. It is done.", canonical_id="100")
+        explanation = post("200", 60, "A banked reset is available.", reply_to_id="100")
+        linked = bind_reset_context(edited, {p.id: p for p in (original, explanation)})
+        self.assertEqual(linked.id, edited.id)
+        self.assertEqual(linked.key, original.key)
+        self.assertEqual(linked.text, edited.text)
+        self.assertEqual(linked.reset_context_id, explanation.id)
+        self.assertEqual(post_analysis(linked).reset_type, "banked")
+        self.assertEqual(post_analysis(linked).phase, "available")
+        planned_edit = replace(edited, text="Reset tomorrow.")
+        self.assertEqual(
+            bind_reset_context(
+                planned_edit, {p.id: p for p in (original, explanation)}
+            ).reset_context_id,
+            "",
+        )
+
+    def test_unobserved_wrong_author_or_wrong_source_revisions_are_not_aliases(self):
+        original = post("100", 0, "Done.")
+        edited = post("150", 30, "Hi. It is done.", canonical_id="100")
+        explanation = post("200", 60, "A banked reset is available.", reply_to_id="100")
+        cases = (
+            {},
+            {"100": replace(original, username="someone_else")},
+            {"100": replace(original, source="tracker")},
+            {"100": replace(original, canonical_id="90")},
+            {"100": replace(original, id="90")},
+        )
+        for aliases in cases:
+            with self.subTest(aliases=aliases):
+                observed = {**aliases, explanation.id: explanation}
+                self.assertEqual(bind_reset_context(edited, observed).reset_context_id, "")
+
+    def test_revision_aliases_preserve_total_age_chronology_and_cycle_guards(self):
+        original = post("100", 0, "Done.")
+        edited = post("150", 30, "Hi. It is done.", canonical_id="100")
+        explanation = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        for alias, reply in (
+            (post("100", -CONTEXT_MAX_AGE, "Done."), explanation),
+            (post("100", -CONTEXT_MAX_AGE + 45, "Done."), explanation),
+            (post("100", 45, "Done."), explanation),
+            (original, post("200", 15, explanation.text, reply_to_id="100")),
+            (replace(original, quoted_post_id="200"), explanation),
+            (original, replace(explanation, canonical_id="100")),
+        ):
+            with self.subTest(alias=alias, reply=reply):
+                observed = {p.id: p for p in (alias, reply)}
+                self.assertEqual(bind_reset_context(edited, observed).reset_context_id, "")
+
+    def test_root_must_assert_completion_itself(self):
+        explanation = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        for body in (
+            "Hello everyone.",
+            "Reset tomorrow.",
+            "The reset is propagating.",
+            "Is it done?",
+            "It is not done.",
+            "It is almost done.",
+            "The migration is done.",
+            "Done. Another reset tomorrow.",
+            "The reset is done. Correction: it is not done yet.",
+            "Hi. " * 70 + "Done.",
+        ):
+            with self.subTest(body=body):
+                original = post("100", 0, body)
+                self.assertEqual(
+                    bind_reset_context(original, {explanation.id: explanation}).reset_context_id,
+                    "",
+                )
+
+    def test_explanation_requires_a_direct_same_author_and_source_reply(self):
+        original = post("100", 0, "Done.")
+        explanation = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        for value in (
+            replace(explanation, reply_to_id=""),
+            replace(explanation, reply_to_id="90"),
+            replace(explanation, reply_to_id="", quoted_post_id="100"),
+            replace(explanation, quoted_post_id="90"),
+            replace(explanation, username="someone_else"),
+            replace(explanation, source="tracker"),
+            replace(explanation, id="100"),
+            post("200", -1, explanation.text, reply_to_id="100"),
+            post("200", CONTEXT_MAX_AGE + 1, explanation.text, reply_to_id="100"),
+            replace(explanation, created_at="2026-12-02T00:01:00"),
+            replace(explanation, created_at="unparseable"),
+        ):
+            with self.subTest(explanation=value):
+                linked = bind_reset_context(original, {value.id: value})
+                self.assertEqual(linked.reset_context_id, "")
+                self.assertFalse(matches_post(linked, ("reset",)))
+        same_second = replace(explanation, created_at=original.created_at, username="THSOTTIAUX")
+        self.assertEqual(
+            bind_reset_context(original, {same_second.id: same_second}).reset_context_type,
+            "global",
+        )
+
+    def test_unrelated_planned_and_separate_actions_do_not_explain_completion(self):
+        original = post("100", 0, "Done.")
+        for body in (
+            "By midnight PST.",
+            "Global reset tomorrow.",
+            "We are resetting usage limits.",
+            "Maybe usage limits have been reset.",
+            "The migration is done.",
+            "Usage limits have been reset. Another reset tomorrow.",
+            "Separately, usage limits have been reset.",
+            "A different global reset is done.",
+            "Another global reset is done.",
+            "We also completed a global reset.",
+            "A separate banked reset is available.",
+        ):
+            with self.subTest(body=body):
+                explanation = post("200", 60, body, reply_to_id="100")
+                linked = bind_reset_context(original, {explanation.id: explanation})
+                self.assertEqual(linked.reset_context_id, "")
+                self.assertFalse(matches_post(linked, ("reset",)))
+
+    def test_direct_and_verified_parent_types_take_priority(self):
+        explanation = post("300", 120, "A banked reset is available.", reply_to_id="200")
+        explicit = post("200", 60, "Usage limits have been reset.")
+        linked = bind_reset_context(explicit, {explanation.id: explanation})
+        self.assertEqual(linked.reset_context_id, "")
+        self.assertEqual(post_analysis(linked).reset_type, "global")
+        parent = post("100", 0, "Global reset tomorrow.")
+        original = post("200", 60, "Done.", reply_to_id="100")
+        linked = bind_reset_context(original, {p.id: p for p in (parent, explanation)})
+        self.assertEqual(linked.reset_context_id, parent.id)
+        self.assertEqual(linked.reset_context_type, "global")
+
+    def test_mixed_and_redeemed_parent_guards_cannot_be_bypassed(self):
+        explanation = post("300", 120, "Usage limits have been reset.", reply_to_id="200")
+        for body in ("Global and banked resets tomorrow.", "I applied a banked reset."):
+            with self.subTest(body=body):
+                parent = post("100", 0, body)
+                original = post("200", 60, "Done.", reply_to_id="100")
+                linked = bind_reset_context(original, {p.id: p for p in (parent, explanation)})
+                self.assertEqual(linked.reset_context_id, parent.id)
+                self.assertEqual(linked.reset_context_type, "unknown")
+                self.assertEqual(post_analysis(linked).reset_type, "unknown")
+
+    def test_untyped_parent_can_be_refined_by_an_independent_explanation(self):
+        parent = post("100", 0, "Reset tomorrow.")
+        original = post("200", 60, "Done.", reply_to_id="100")
+        explanation = post("300", 120, "A banked reset is available.", reply_to_id="200")
+        linked = bind_reset_context(original, {p.id: p for p in (parent, explanation)})
+        self.assertEqual(linked.reset_context_id, explanation.id)
+        self.assertEqual(linked.reset_context_type, "banked")
+
+    def test_parent_author_default_does_not_become_explicit_type_evidence(self):
+        parent = post("100", 0, "The reset is done.")
+        original = post("200", 60, "Done.", reply_to_id="100")
+        linked = bind_reset_context(original, {parent.id: parent})
+        self.assertEqual(linked.reset_context_type, "unspecified")
+        self.assertEqual(post_analysis(linked).reset_type, "global")
+        self.assertEqual(post_analysis(linked).signals[0].rule, "tibo_completion_default")
+        explanation = post("300", 120, "A banked reset is available.", reply_to_id="200")
+        refined = bind_reset_context(original, {p.id: p for p in (parent, explanation)})
+        self.assertEqual(refined.reset_context_id, explanation.id)
+        self.assertEqual(refined.reset_context_type, "banked")
+
+    def test_conflicting_current_explanations_block_the_global_default(self):
+        original = post("100", 0, "The reset is done.")
+        global_reply = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        banked_reply = post("300", 120, "A banked reset is available.", reply_to_id="100")
+        for replies in ((global_reply, banked_reply), (banked_reply, global_reply)):
+            with self.subTest(order=[p.id for p in replies]):
+                linked = bind_reset_context(original, {p.id: p for p in replies})
+                self.assertEqual(linked.reset_context_id, global_reply.id)
+                self.assertEqual(linked.reset_context_type, "unknown")
+                self.assertEqual(post_analysis(linked).reset_type, "unknown")
+                self.assertEqual(post_analysis(linked).phase, "completed")
+
+    def test_mixed_and_redemption_explanations_preserve_unknown_mechanism(self):
+        original = post("100", 0, "The reset is done.")
+        for body in (
+            "The global reset is done. A banked reset is available.",
+            "I applied a banked reset.",
+        ):
+            with self.subTest(body=body):
+                explanation = post("200", 60, body, reply_to_id="100")
+                linked = bind_reset_context(original, {explanation.id: explanation})
+                self.assertEqual(linked.reset_context_type, "unknown")
+                self.assertEqual(post_analysis(linked).reset_type, "unknown")
+                self.assertEqual(post_analysis(linked).phase, "completed")
+
+    def test_reverse_edges_never_enrich_ancestors_or_follow_reply_chains(self):
+        original = post("100", 0, "Done.")
+        middle = post("200", 60, "Here is the explanation.", reply_to_id="100")
+        explanation = post("300", 120, "Usage limits have been reset.", reply_to_id="200")
+        self.assertEqual(
+            bind_reset_context(original, {p.id: p for p in (middle, explanation)}).reset_context_id,
+            "",
+        )
+        explanation = replace(explanation, reply_to_id="100")
+        enriched = bind_reset_context(original, {explanation.id: explanation})
+        child = post("400", 180, "All done.", reply_to_id="100")
+        observed = {p.id: p for p in (enriched, explanation)}
+        self.assertEqual(bind_reset_context(child, observed).reset_context_id, "")
+
+    def test_cycles_and_forged_explanation_context_do_not_supply_evidence(self):
+        original = post("100", 0, "Done.", quoted_post_id="200")
+        explanation = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        self.assertEqual(
+            bind_reset_context(original, {explanation.id: explanation}).reset_context_id, ""
+        )
+        original = replace(original, quoted_post_id="")
+        forged = replace(
+            explanation, text="All done.", reset_context_id="90", reset_context_type="global"
+        )
+        self.assertEqual(bind_reset_context(original, {forged.id: forged}).reset_context_id, "")
+
+    def test_explanation_selection_is_bounded_and_deterministic(self):
+        original = post("100", 0, "Done.")
+        first = post("200", 60, "Usage limits have been reset.", reply_to_id="100")
+        second = post("300", 120, "The global reset is done.", reply_to_id="100")
+        for replies in ((first, second), (second, first)):
+            with self.subTest(order=[p.id for p in replies]):
+                linked = bind_reset_context(original, {p.id: p for p in replies})
+                self.assertEqual(linked.reset_context_id, first.id)
+                self.assertEqual(linked.reset_context_type, "global")
+        excess = {str(i + 1000): post(str(i + 1000), 1, "Hi.") for i in range(CONTEXT_MAX_POSTS)}
+        excess[first.id] = first
+        self.assertEqual(bind_reset_context(original, excess).reset_context_id, "")
+
+
 class PersistedResetContextTests(unittest.TestCase):
     def test_late_parent_refreshes_pending_context_and_preserves_translation(self):
         cases = (

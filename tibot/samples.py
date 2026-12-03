@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 
 from .i18n import normalize_locale, text
 from .models import Post, Translation
+from .reset_context import bind_reset_context
 from .sources import SourceError, TrackerSource, XSource
 from .state import post_epoch
 
@@ -32,4 +33,5 @@ def latest_post(source: TrackerSource | XSource, metadata: dict[str, str]) -> Po
     batch = source.fetch(None, metadata, initial=True)
     if not batch.posts:
         raise SourceError("No recent post is available.")
-    return max(batch.posts, key=lambda item: (post_epoch(item), int(item.id)))
+    latest = max(batch.posts, key=lambda item: (post_epoch(item), int(item.id)))
+    return bind_reset_context(latest, {post.id: post for post in batch.posts})

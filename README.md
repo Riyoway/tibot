@@ -16,7 +16,7 @@ The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes se
 
 - English, Japanese, Korean, Simplified Chinese, and Traditional Chinese interface messages, notification labels, and command descriptions. Each channel and user can choose a language independently.
 - Original post text, source link, post timestamp, and detection timestamp in Discord embeds. Discord renders absolute and relative times in each viewer's local format.
-- Global and Banked reset labels derived from the original post, including combined announcements and posts whose reset type is unspecified.
+- Global and Banked reset labels with separate announcement, rollout, completion, and banked-availability states, derived from the original post.
 - Optional post translation into the selected non-English language through the free MyMemory service. Translation errors fall back to the original text. English destinations use the original text without calling a translation service.
 - Native embeds for alerts, command replies, status and help. Open the original post or translate it privately with the buttons below each alert.
 - Slash commands for channel subscriptions, personal DMs, individual mentions, and language settings.
@@ -144,7 +144,7 @@ The **View on X** button opens the source post. **Translate** opens a private la
 
 Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Channel mentions support up to 50 individual users. Only registered users appear in the spoiler text; roles, `@everyone`, and `@here` are excluded.
 
-## Reset types and completion
+## Reset types and progress
 
 Notifications show a reset type based on the original English post:
 
@@ -155,11 +155,26 @@ Notifications show a reset type based on the original English post:
 | **Global + Banked reset** | The post describes both an automatic reset and a separate banked reset. |
 | **Not specified** | The post does not provide enough information to distinguish the types. |
 
-The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. The bot does not infer the type from the timing of other posts or the feed's `scope` label. All keyword-matching posts still qualify for notification.
+The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. It does not use a feed's editorial event labels, `scope`, or a nearby post's timing as classification evidence. All keyword-matching posts still qualify for notification.
 
-Reset type and completion are evaluated separately. An explicit report such as “the reset is done” shows **Status: Completed**. When the type is unspecified, the title is **Reset complete** and **Reset type** remains **Not specified**. Posts with a known type retain their Global/Banked title and show the completion status when stated.
+Each reset action retains its own type and state:
+
+| State | Meaning in the post |
+| --- | --- |
+| **Announced** | A future reset or grant is promised. |
+| **In progress** | The reset or grant is being applied or is still propagating. |
+| **Completed** | A direct or unspecified reset is reported complete. |
+| **Available to use** | A banked grant is reported delivered for later redemption. |
+
+A Global completion and a Banked promise in the same post appear as separate **Reset updates**. Historical banked balances do not establish a new grant. An explicit generic completion still shows **Reset complete** with **Reset type: Not specified** when its subtype cannot be established. Questions, hints, and uncertain wording can remain unclassified while their original text is retained.
+
+Short updates can use explicit reply or quote links to observed posts by the same author. The bot follows at most two links, keeps up to 512 observations per source for 14 days, and shows a **Context** link when that evidence changes the classification. It never copies a parent's completion state. A parent mentioning both types cannot make a bare confirmation mean that both completed. The default `reset` keyword also permits unambiguous short reset updates; other configured keywords keep literal substring matching.
+
+Context requires the source to supply the relationship and the parent to have been observed. The free feed may omit quoted-post IDs or entire posts, so some short confirmations remain unknown or are not delivered. Context is cached during the initial baseline without replaying historical notifications.
 
 Completion reflects what the post reports; tibot does not verify an individual account's usage. “Global” refers to the accounts and allowances covered by the offer. See OpenAI's [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) for the official definitions.
+
+The [historical-post research](docs/research/reset-history-2026-12-03.md) records the collection method, source-quality problems, per-post interpretations, regression coverage, and remaining limits.
 
 ## Configuration
 
@@ -173,7 +188,7 @@ Only `DISCORD_BOT_TOKEN` is required for the default setup. Add optional variabl
 | `DEFAULT_LANGUAGE` | `en` | Language for destinations and users without a saved choice; `en`, `ja`, `ko`, `zh-CN`, or `zh-TW`. |
 | `TRANSLATION_PROVIDER` | `mymemory` | Post translation for non-English destinations: `mymemory`, `none`, `deepl`, or `ollama`. |
 | `POLL_SECONDS` | `60` | Source polling interval; minimum 60 seconds. |
-| `KEYWORDS` | `reset` | Comma-separated, case-insensitive substring matches. |
+| `KEYWORDS` | `reset` | Comma-separated, case-insensitive substring matches; `reset` also enables explicit short reset updates. |
 | `DATA_DIR` | `./data` | Persistent SQLite data directory. |
 
 For optional provider overrides, set `SOURCE=x` with `X_BEARER_TOKEN` (the official X API may incur charges). The X user ID is looked up automatically unless `X_USER_ID` is explicitly supplied. For translation, set `TRANSLATION_PROVIDER=deepl` with `DEEPL_API_KEY` or `TRANSLATION_PROVIDER=ollama` with `OLLAMA_MODEL` (and `OLLAMA_URL` if not local). The DeepL API endpoint is inferred from the key unless `DEEPL_API_URL` is supplied.

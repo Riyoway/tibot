@@ -72,6 +72,38 @@ def tracker_post(post_id, **changes):
 
 
 class XSourceTests(unittest.TestCase):
+    def test_explicit_references_are_retained_without_quoted_text_merging(self):
+        client = FakeClient(
+            page(
+                [
+                    post(
+                        "200",
+                        "Done",
+                        referenced_posts=[
+                            {"type": "replied_to", "id": "100"},
+                            {"type": "quoted", "id": "101"},
+                        ],
+                    )
+                ]
+            )
+        )
+        result = XSource(config(), client).fetch(None, {})
+        self.assertEqual(result.posts[0].reply_to_id, "100")
+        self.assertEqual(result.posts[0].quoted_post_id, "101")
+        self.assertEqual(result.posts[0].text, "Done")
+        query = parse_qs(urlsplit(client.requests[0][1]).query)
+        self.assertIn("referenced_posts", query["expansions"][0])
+
+    def test_ambiguous_or_invalid_reference_ids_do_not_advance(self):
+        for references in (
+            [{"type": "replied_to", "id": "not-an-id"}],
+            [{"type": "quoted", "id": "100"}, {"type": "quoted", "id": "101"}],
+        ):
+            with self.subTest(references=references), self.assertRaises(SourceError):
+                XSource(
+                    config(), FakeClient(page([post("200", referenced_tweets=references)]))
+                ).fetch(None, {})
+
     def test_pagination_collects_every_page_before_advancing_cursor(self):
         client = FakeClient(
             page([post("103")], next_token="next"), page([post("102"), post("101")])
@@ -229,6 +261,27 @@ class XSourceTests(unittest.TestCase):
 
 
 class TrackerSourceTests(unittest.TestCase):
+    def test_parent_id_is_preserved_but_editorial_labels_do_not_change_text(self):
+        item = tracker_post(
+            "200",
+            text="Done.",
+            is_reply=True,
+            in_reply_to_tweet_id="100",
+            scope="global",
+            kind="banked",
+            explicit_reset_claim=True,
+        )
+        result = TrackerSource(config(), FakeClient(tracker_payload(item))).fetch(None, {})
+        self.assertEqual(result.posts[0].reply_to_id, "100")
+        self.assertEqual(result.posts[0].quoted_post_id, "")
+        self.assertEqual(result.posts[0].text, "Done.")
+        self.assertEqual(result.posts[0].reset_context_type, "")
+
+    def test_invalid_parent_id_rejects_the_batch(self):
+        item = tracker_post("200", in_reply_to_tweet_id="100?fake")
+        with self.assertRaises(SourceError):
+            TrackerSource(config(), FakeClient(tracker_payload(item))).fetch(None, {})
+
     def test_late_older_posts_are_returned_and_scope_is_explicit(self):
         client = FakeClient(
             tracker_payload(tracker_post("103"), tracker_post("101", is_reply=True))

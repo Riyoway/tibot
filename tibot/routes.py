@@ -11,7 +11,7 @@ from typing import Literal, cast
 from .config import Config
 from .i18n import SUPPORTED_LANGUAGES, normalize_locale, resolve_locale, text
 from .models import Batch, Post, RouteRecord, Translation
-from .state import State, matches, post_epoch
+from .state import State, matches_post, post_epoch
 
 MAX_MENTIONS = 50
 
@@ -213,9 +213,10 @@ class Routes(State):
             initial = not previous["initialized"]
             baseline = now if initial else cast(float, previous["baseline_at"])
             routes = self.all_routes()
+            posts = self.contextual_posts(source_key, batch.posts, now)
             if not initial:
-                for post in batch.posts:
-                    if not matches(post.text, keywords) or post_epoch(post) <= baseline:
+                for post in posts:
+                    if not matches_post(post, keywords) or post_epoch(post) <= baseline:
                         continue
                     raw = json.dumps(asdict(post), ensure_ascii=False)
                     for route in routes:
@@ -232,23 +233,7 @@ class Routes(State):
                         )
                         count += result.rowcount
                         if not result.rowcount:
-                            old = self.db.execute(
-                                """
-                                SELECT post_json, status FROM deliveries
-                                WHERE channel_id=? AND post_key=?
-                                """,
-                                (channel_id, post.key),
-                            ).fetchone()
-                            if old["status"] == "pending" and int(post.id) > int(
-                                json.loads(old["post_json"])["id"]
-                            ):
-                                self.db.execute(
-                                    """
-                                    UPDATE deliveries SET post_json=?, translation_json=NULL
-                                    WHERE channel_id=? AND post_key=?
-                                    """,
-                                    (raw, channel_id, post.key),
-                                )
+                            self.refresh_pending_post(channel_id, post, raw)
             self.db.execute(
                 """
                 INSERT INTO sources

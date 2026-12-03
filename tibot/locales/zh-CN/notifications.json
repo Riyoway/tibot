@@ -31,5 +31,12 @@
   "embed.status_completed": "已完成",
   "embed.translate_button": "翻译",
   "embed.sample_title": "最新帖子示例",
-  "embed.sampled_time": "获取时间"
+  "embed.sampled_time": "获取时间",
+  "embed.status_announced": "已预告",
+  "embed.status_in_progress": "正在生效",
+  "embed.status_available": "已发放 · 可使用",
+  "embed.status_unknown": "未确认",
+  "embed.reset_updates": "重置进展",
+  "embed.reset_context": "上下文",
+  "embed.linked_announcement": "相关公告"
 }

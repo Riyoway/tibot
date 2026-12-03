@@ -31,5 +31,12 @@
   "embed.status_completed": "Completed",
   "embed.translate_button": "Translate",
   "embed.sample_title": "Latest post sample",
-  "embed.sampled_time": "Sampled"
+  "embed.sampled_time": "Sampled",
+  "embed.status_announced": "Announced",
+  "embed.status_in_progress": "In progress",
+  "embed.status_available": "Available to use",
+  "embed.status_unknown": "Not confirmed",
+  "embed.reset_updates": "Reset updates",
+  "embed.reset_context": "Context",
+  "embed.linked_announcement": "Linked announcement"
 }

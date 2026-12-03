@@ -13,7 +13,8 @@ from .http import HttpClient
 from .i18n import normalize_locale, resolve_locale
 from .i18n import text as localize
 from .models import Post, Translation
-from .reset_types import ResetStatus, ResetType, classify_reset_status, classify_reset_type
+from .reset_context import post_analysis
+from .reset_types import ResetAnalysis, ResetType
 
 
 class DeliveryError(RuntimeError):
@@ -91,8 +92,7 @@ def _notification_fields(
     language: str,
     detected_at: float | None,
     *,
-    reset_type: ResetType,
-    reset_status: ResetStatus,
+    analysis: ResetAnalysis,
     sample: bool = False,
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Build source and time metadata in its established display order."""
@@ -121,16 +121,35 @@ def _notification_fields(
     fields.append(
         {
             "name": message("reset_type"),
-            "value": message("reset_" + reset_type),
+            "value": message("reset_" + analysis.reset_type),
             "inline": True,
         }
     )
-    if reset_status == "completed":
+    updates = list(dict.fromkeys((signal.reset_type, signal.phase) for signal in analysis.signals))
+    if len(updates) == 1 and updates[0][1] != "unknown":
         fields.append(
             {
                 "name": message("reset_status"),
-                "value": message("status_completed"),
+                "value": message("status_" + updates[0][1]),
                 "inline": True,
+            }
+        )
+    elif len(updates) > 1:
+        fields.append(
+            {
+                "name": message("reset_updates"),
+                "value": "\n".join(
+                    f"{message('reset_' + kind)}｜{message('status_' + phase)}"
+                    for kind, phase in updates
+                ),
+            }
+        )
+    if post.reset_context_id:
+        fields.append(
+            {
+                "name": message("reset_context"),
+                "value": f"[{message('linked_announcement')}]"
+                f"(https://x.com/{post.username}/status/{post.reset_context_id})",
             }
         )
     if post.is_reply:
@@ -241,6 +260,8 @@ class DiscordNotifier:
         is_demo = post.source == "demo"
         if not _USERNAME.fullmatch(post.username) or not _SNOWFLAKE.fullmatch(post.id):
             raise DeliveryError("Post identity is invalid; refusing to create a misleading link.")
+        if post.reset_context_id and not _SNOWFLAKE.fullmatch(post.reset_context_id):
+            raise DeliveryError("Post context identity is invalid.")
 
         user_ids = list(dict.fromkeys(self.config.mention_user_ids)) if ping else []
         role_ids = list(dict.fromkeys(self.config.mention_role_ids)) if ping else []
@@ -259,8 +280,8 @@ class DiscordNotifier:
             raise DeliveryError("Too many Discord mentions for one notification.")
 
         # Classification uses the original text, never translation or feed labels.
-        reset_type = classify_reset_type(post.text)
-        reset_status = classify_reset_status(post.text)
+        analysis = post_analysis(post)
+        reset_type = analysis.reset_type
         color = SAMPLE_COLOR if is_demo or sample else RESET_COLORS[reset_type]
         if sample:
             title_key = "sample_title"
@@ -268,7 +289,7 @@ class DiscordNotifier:
             title_key = "test_title"
         elif reset_type != "unknown":
             title_key = reset_type + "_title"
-        elif reset_status == "completed":
+        elif {signal.phase for signal in analysis.signals} == {"completed"}:
             title_key = "completed_title"
         else:
             title_key = "post_title"
@@ -276,8 +297,7 @@ class DiscordNotifier:
             post,
             language,
             detected_at,
-            reset_type=reset_type,
-            reset_status=reset_status,
+            analysis=analysis,
             sample=sample,
         )
         description, original = _notification_text(post, translation, language, detected_at)
@@ -302,7 +322,17 @@ class DiscordNotifier:
         embeds = [primary]
         if translation.provider != "none" or translation.failed:
             embeds.append({"title": message("original"), "description": original, "color": color})
-        # Both excerpts plus metadata stay below the total 6000-unit budget.
+        # Preserve event/context metadata and shorten excerpts when a post
+        # contains several distinct reset actions. Count emoji as UTF-16 units.
+        excess = _embed_units(embeds) - MAX_EMBED_UNITS
+        for embed in reversed(embeds):
+            if excess <= 0:
+                break
+            units = utf16_length(embed["description"])
+            reduction = min(excess, max(0, units - 200))
+            if reduction:
+                embed["description"] = _truncate(embed["description"], units - reduction, language)
+                excess = _embed_units(embeds) - MAX_EMBED_UNITS
         if _embed_units(embeds) > MAX_EMBED_UNITS:
             raise DeliveryError("Notification exceeds Discord's embed budget.")
 

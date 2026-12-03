@@ -1,0 +1,3778 @@
+{
+  "annotated_at": "2026-12-03T09:06:20.298845+00:00",
+  "method": "Independent qualitative reading of visible own text before running a classifier baseline; no provider event labels used as ground truth.",
+  "phase_definitions": {
+    "announced": "Firm future commitment; not proof of execution.",
+    "in_progress": "Action explicitly underway or triggered with delivery still pending.",
+    "completed": "Direct reset or unspecified reset explicitly asserted complete; not account-level verification.",
+    "available": "A banked grant explicitly stated added, arrived, online, or redeemable.",
+    "unknown": "The relevant type or lifecycle is not entailed by visible own text."
+  },
+  "type_definitions": {
+    "global": "Automatic replenishment of current usage budget; audience may be restricted to paid users or a particular plan.",
+    "banked": "A redeemable credit or grant that users apply themselves.",
+    "unknown": "Own text does not resolve direct versus banked delivery."
+  },
+  "notice": "Manual annotations are fallible research judgments. Full originals remain in private source files. Possible or conditional discussion, historical references, generic completion replies, and provider editorial labels are not independent reset events.",
+  "schema_version": 1,
+  "exported_at": "2026-12-03T09:06:20.714828+00:00",
+  "copyright_notice": "Metadata and independently written paraphrases only. No original post text, quoted post text, lyrics, or excerpts are included.",
+  "evaluation_scope": "Per-post semantic annotations of visible own text in a curated development corpus. This is not a held-out or representative production-accuracy benchmark. It does not measure real account impact, prove complete historical coverage, or validate a provider's event labels.",
+  "source_credit": [
+    "Data: codex-reset.com (https://codex-reset.com/)",
+    "Additional discovery: resets.today (https://resets.today/en/)",
+    "Additional discovery: codexresets.net (https://codexresets.net/api/)",
+    "Original evidence where available: X public oEmbed and syndication responses, with per-record URLs."
+  ],
+  "counts": {
+    "annotated_post_ids": 135,
+    "evidence_kinds": {
+      "primary_syndication": 135
+    },
+    "relevance": {
+      "affirmative": 92,
+      "unknown": 22,
+      "wish": 4,
+      "discussion": 16,
+      "history": 1
+    },
+    "eligible_complete_primary_posts": 99,
+    "with_verified_relations": 79,
+    "with_multiple_text_only_event_signals": 5
+  },
+  "quality_rules": [
+    "Provider event labels are not ground truth.",
+    "A primary preview does not verify an omitted mirror tail.",
+    "Quote and reply bodies retain their own authorship; another author's request is not Tibo's assertion.",
+    "Direct replenishment may have restricted plan eligibility; the type label does not imply every account is affected.",
+    "Banked availability is distinct from automatic usage replenishment.",
+    "Separate earlier completion, future promises, and historical context within a single post.",
+    "A source post's creation time must remain distinct from curator observation or effective time.",
+    "Bare references to completion or deadlines need an explicit verified reset antecedent.",
+    "Independent annotations can be uncertain or wrong and should be reviewed when evidence improves."
+  ],
+  "records": [
+    {
+      "id": "1968163721034994139",
+      "url": "https://x.com/thsottiaux/status/1968163721034994139",
+      "at": "2025-09-17T04:02:52.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied GPT-5-Codex budget replenishment for everyone after service slowdowns.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "b9914a4846004f32d8c8fe171572e13e12ca48231e070ba999cad8bbfc5421e7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1968163721034994139&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "1986166501435711936",
+      "url": "https://x.com/thsottiaux/status/1986166501435711936",
+      "at": "2025-11-05T20:19:29.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports a direct rate-limit reset after outage recovery. The worldwide-outage adjective is not evidence of reset subtype.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "cc7b403381b33b0e9d304e9b774231b649a6b23b99cae0ab8d5007e20824d0c5",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1986166501435711936&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "1986157620303176048",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/1986157620303176048",
+          "target_visible_text_sha256": "1e0fe3a2be297b92743ddf0ed48c6459209e097dd3d22b02ddc4e8230ebf0744",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1986166501435711936&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "1992370994028388670",
+      "url": "https://x.com/thsottiaux/status/1992370994028388670",
+      "at": "2025-11-22T23:13:56.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment for all Codex users after elevated latency.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "0a0a0d9504abc35b78f7f029939d97050e492aa2a4533edf50e4ee05d617e0b6",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1992370994028388670&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "1992365535636656624",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/1992365535636656624",
+          "target_visible_text_sha256": "ef2764b654d3ac3f6f3cc5843dfac11be26a0f04c781e5cdaa9b99bb3f919a13",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1992370994028388670&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "1995988609896513743",
+      "url": "https://x.com/thsottiaux/status/1995988609896513743",
+      "at": "2025-12-02T22:49:02.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reset was initiated, but delivery to all users is explicitly still expected over the following ten minutes; do not claim universal completion yet.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "0b599da3d2645b449b1c43cb8da75042b1a0c68bf5ef2ded2e2076e4efcb21c0",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1995988609896513743&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "1995982616538087875",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/1995982616538087875",
+          "target_visible_text_sha256": "58ff33dc7bb8867120ed1d7d9f86a962062e6b9f2fa7fe3ea800bfc2bae16e78",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=1995988609896513743&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2001114683047317723",
+      "url": "https://x.com/thsottiaux/status/2001114683047317723",
+      "at": "2025-12-17T02:18:14.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment of everyone's usage allowance after disruption.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "419f4f0590153b4a61a78b3c7dbd73a82cdad5b3efa02b3f34dc3f6f347028c1",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2001114683047317723&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2001041465720582325",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2001041465720582325",
+          "target_visible_text_sha256": "a8de01191d63adf82da097c6dfa47202ba2d78be1fe3af8e9684f1c59514dccf",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2001114683047317723&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2002137269134819610",
+      "url": "https://x.com/thsottiaux/status/2002137269134819610",
+      "at": "2025-12-19T22:01:37.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports direct usage replenishment performed during a billing-system rewrite.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "6dce57960c933f2568ca1bd092a94ba04c754ebb13fd79e76a394f7477d0c73b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2002137269134819610&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2002110337563361492",
+          "target_author": "embirico",
+          "target_url": "https://x.com/embirico/status/2002110337563361492",
+          "target_visible_text_sha256": "4c687fcd650d1f43f523b5763aff520e89e82ca8889ede5c73009e094230ede2",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2002137269134819610&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2004100061933064395",
+      "url": "https://x.com/thsottiaux/status/2004100061933064395",
+      "at": "2025-12-25T08:01:03.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports an applied rate-limit reset plus a separate temporary allowance increase; the increase is not another reset.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "9a18e051230234e3cd0b9fea24e1dca6211613d53bf83fa7cc3dc77b58ce7347",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2004100061933064395&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2004083097432973784",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2004083097432973784",
+          "target_visible_text_sha256": "f2e5b036038ead2fd7c899767f29eb238eca1dbeeadbbe02f6ab72015d674971",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2004100061933064395&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2028649088594436225",
+      "url": "https://x.com/thsottiaux/status/2028649088594436225",
+      "at": "2026-03-03T01:50:07.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Service recovery is complete, but the reset itself is a future action promised by the team.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "efeac9093f4eaf2fad31bcadd24736c8261826174c5d19c56702c3ed5482ae4b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2028649088594436225&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2029308599835738218",
+      "url": "https://x.com/thsottiaux/status/2029308599835738218",
+      "at": "2026-03-04T21:30:47.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Direct replenishment is underway for all Plus and Pro users; the single-t spelling of resetting must still be recognized.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d2d2554c09ece9dd39e550a333ed0f0046881240eb360d815730059cea1c1254",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2029308599835738218&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2030474136024400173",
+      "url": "https://x.com/thsottiaux/status/2030474136024400173",
+      "at": "2026-03-08T02:42:13.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment for Plus and Pro. The denial concerns evidence of a widespread fault, not the reset action.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d0a541679226c7bc0cfafaffcc544b84e9e358e8fa6bc3c4a438b53ea160488e",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2030474136024400173&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2030146003249307740",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2030146003249307740",
+          "target_visible_text_sha256": "58ef2fd38e2810078d333b8449098302345f14f91ced4f8e79c67d35cd3ab5f7",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2030474136024400173&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2031216405266481489",
+      "url": "https://x.com/thsottiaux/status/2031216405266481489",
+      "at": "2026-03-10T03:51:43.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Incident recovery is complete, while rate-limit replenishment is promised shortly afterward; spelling is nonstandard.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "971da112efe9d948a462fdf005e3b2a364bc53c9af0f5ca3b6b77fa6a1a72ed4",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2031216405266481489&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2031032618716959014",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2031032618716959014",
+          "target_visible_text_sha256": "b60b9e1ce96fd2697fb01008eee209d97f876cfc8f5135813d6c1b4956f4a1ff",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2031216405266481489&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2031605592352313567",
+      "url": "https://x.com/thsottiaux/status/2031605592352313567",
+      "at": "2026-03-11T05:38:13.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "A reset action was triggered, with user-visible delivery still pending. The body does not explicitly identify direct versus banked subtype.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "bc6b062b32b085307ce98c351f49693feb91a39d68cf2a194f29613f1b5e13d8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2031605592352313567&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2031601392344035592",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2031601392344035592",
+          "target_visible_text_sha256": "9c038f379d420a34a7d3c19db6df80a4e262d44a6019f99c01b70097844311e5",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2031605592352313567&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2037346989244096581",
+      "url": "https://x.com/thsottiaux/status/2037346989244096581",
+      "at": "2026-03-27T01:52:28.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied Codex usage replenishment across all plans for a product launch.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "9eaf0d11e048c5e0ede86149f055209db022f04d13014f724fcf9118c354ffe8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2037346989244096581&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2039248564967424483",
+      "url": "https://x.com/thsottiaux/status/2039248564967424483",
+      "at": "2026-04-01T07:48:39.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "current"
+        }
+      ],
+      "note": "A decision to replenish all plans is explicit, but the wording alone does not verify that execution has finished.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "b9e358880d18ef9b9a6ca91cfb9c27a134c587eb4ba6d86afbc0624b752ad817",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2039248564967424483&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2041655710346572085",
+      "url": "https://x.com/thsottiaux/status/2041655710346572085",
+      "at": "2026-04-07T23:13:48.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        },
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "The visible primary text describes replenishment underway and begins a further reset promise. Specific user-count conditions appear only in the unverified longer tail.",
+      "annotation_confidence": "high",
+      "mirror_supplement": {
+        "condition": "additional_user_count_milestones",
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "89f1b7b8408f57ff429d75c952fefb25e13ccfde9681d205e84e65960467da41",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2041655710346572085&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2042299371602264319",
+      "url": "https://x.com/thsottiaux/status/2042299371602264319",
+      "at": "2026-04-09T17:51:28.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Present-progress wording reports direct usage replenishment underway during the plan launch.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "a2e4a67f785825e59a529a4528c6e0b9b9da175c8d50583160ce1c7cc8f25714",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2042299371602264319&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2042295688323875316",
+          "target_author": "OpenAI",
+          "target_url": "https://x.com/OpenAI/status/2042295688323875316",
+          "target_visible_text_sha256": "cf7b9e22e84490ddfd8294a954773520d2b96df1e7c93f8f79828f5ba6a3598d",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2042299371602264319&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2044943514832871564",
+      "url": "https://x.com/thsottiaux/status/2044943514832871564",
+      "at": "2026-04-17T00:58:21.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Codex was authorized to replenish its own limits across plans; permission is explicit, but completed execution is not independently stated.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "d876d594ea82072c577e223b7fcc9ea72d63468f4defeec585448a9c5724f8bf",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2044943514832871564&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2046367145588916687",
+      "url": "https://x.com/thsottiaux/status/2046367145588916687",
+      "at": "2026-04-20T23:15:21.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "A direct rate-limit reset is incoming after an incident; incident recovery must not supply the reset's completion status.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "71046b15a53943e9c6f351a79799d65488f412a7dfc2b4101093e3fdc7a0f025",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2046367145588916687&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2046364656789532739",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2046364656789532739",
+          "target_visible_text_sha256": "3f52f3d6659c8ae39f67b8b60656aed34ef3f730ccc0673f904d5eea6acfb09c",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2046367145588916687&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2048997818673537399",
+      "url": "https://x.com/thsottiaux/status/2048997818673537399",
+      "at": "2026-04-28T05:28:43.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "The final affirmative clause reports applied replenishment for all paid plans despite earlier joking prohibitions.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "bb4ead38db8e45fc013c6f8a161f60e0f8ae9b479b092f3147ff7466eeea713c",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2048997818673537399&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2055446089957036402",
+      "url": "https://x.com/thsottiaux/status/2055446089957036402",
+      "at": "2026-05-16T00:31:50.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promised evening replenishment follows investigation and fixes; those fixes being complete does not complete the reset.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "cc70ff273d35fc5ffc4451e469979be00c96fe79617364d055a9d563a5463438",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2055446089957036402&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2055316274394300829",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2055316274394300829",
+          "target_visible_text_sha256": "e395004ce2182136a390c49c7f7ff520f22a5d2e753a1682043d68cfa7a074f5",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2055446089957036402&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2055707616605835333",
+      "url": "https://x.com/thsottiaux/status/2055707616605835333",
+      "at": "2026-05-16T17:51:03.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly reports applied Codex replenishment across all paid plans.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d67d95d59cc2ceb6f4e730023dc6b851ab397c76e01f0b7c0235effaeb6d1f22",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2055707616605835333&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2055446089957036402",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2055446089957036402",
+          "target_visible_text_sha256": "cc70ff273d35fc5ffc4451e469979be00c96fe79617364d055a9d563a5463438",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2055707616605835333&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2056851041132696025",
+      "url": "https://x.com/thsottiaux/status/2056851041132696025",
+      "at": "2026-05-19T21:34:37.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A vague completed action and usable Codex allowance are mentioned, but the body never identifies that action as a reset; explicit context is required.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "12234da5d8b834e0673a74ab920b20d12c387f75bda9116d55d1dc4000047cbe",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2056851041132696025&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2056804900017947046",
+          "target_author": "sama",
+          "target_url": "https://x.com/sama/status/2056804900017947046",
+          "target_visible_text_sha256": "4465444348f74cd021636adac5039f7ff4b8f41d21301f8282da971ab09b57cc",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2056851041132696025&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2058280452851638313",
+      "url": "https://x.com/thsottiaux/status/2058280452851638313",
+      "at": "2026-05-23T20:14:35.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment for all accounts after rolling back a usage-drain defect.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "76ff5570cf8819f67583395f54dd959d7315e06bb119a4e97f2ebbe6778e34cd",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2058280452851638313&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2058183334744711364",
+          "target_author": "Kappaemmedev",
+          "target_url": "https://x.com/Kappaemmedev/status/2058183334744711364",
+          "target_visible_text_sha256": "d2fb56df4254bf9d55515e647dd013c7e41ebdd2bbd9dea6b37d5b86ec4bc4a7",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2058280452851638313&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2061106703446450392",
+      "url": "https://x.com/thsottiaux/status/2061106703446450392",
+      "at": "2026-05-31T15:25:06.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment to full weekly and hourly allowances for paid ChatGPT subscriptions.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "6f93508b48185a8fcb87e7ec9008a415e2c996fc022e7ffac2886a0fb811d236",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2061106703446450392&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2060964284117782996",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2060964284117782996",
+          "target_visible_text_sha256": "84c64cfcfe3496597a5a33a43de893d72920f2dc0c44069b4744d7f54a5f52c2",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2061106703446450392&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2062329981548802523",
+      "url": "https://x.com/thsottiaux/status/2062329981548802523",
+      "at": "2026-06-04T00:25:58.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied Codex replenishment across all paid plans after reliability incidents.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "e7dcca275b8da9138c9f0653433caa36438fb2d95631376addced63c836c59f7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2062329981548802523&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2067399435009622521",
+      "url": "https://x.com/thsottiaux/status/2067399435009622521",
+      "at": "2026-06-18T00:10:10.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        },
+        {
+          "reset_type": "banked",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Two distinct benefits are described: an applied direct reset and a banked grant being provided. The banked clause does not explicitly confirm readiness to redeem.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "0f8e74eff091fa21f337cf008a4953fff277e38d701313c93cddfb1eb2a58043",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2067399435009622521&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2067364445593170007",
+          "target_author": "argofowl",
+          "target_url": "https://x.com/argofowl/status/2067364445593170007",
+          "target_visible_text_sha256": "f51c9af8092dd097f62f8d587271b756109792054b1902280ebfe6ca5e50c10f",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2067399435009622521&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2070653282440405046",
+      "url": "https://x.com/thsottiaux/status/2070653282440405046",
+      "at": "2026-06-26T23:39:48.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Direct replenishment is being delivered to all Codex users, with account visibility expected over several hours.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "82c52e5ca19285651778ca2c5a5939e5198cf264e61b5c8bcb7083e1d73d1163",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2070653282440405046&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2070553131503776175",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2070553131503776175",
+          "target_visible_text_sha256": "09192a8425d22ff9c5c688e616e4af0d920d4cd8ac3d8de47b81a917699d729c",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2070653282440405046&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2071381664853319742",
+      "url": "https://x.com/thsottiaux/status/2071381664853319742",
+      "at": "2026-06-28T23:54:07.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "A direct reset is reported now. Previously accumulated banked credits are explanatory history and do not announce a new banked grant.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "760f2ee0cd29042805f8013077801c4b043ffbfe945ad78848ec41f9a6eca0db",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2071381664853319742&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2071357473659707441",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2071357473659707441",
+          "target_visible_text_sha256": "2112073f6e504983b4416a704b9d4c09be4714b28fae9f7a102abd94b1412b31",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2071381664853319742&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2071740419030053227",
+      "url": "https://x.com/thsottiaux/status/2071740419030053227",
+      "at": "2026-06-29T23:39:41.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        },
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "The primary opening separately promises another direct reset and a new banked credit. Earlier mitigation resets mentioned only in the mirror's longer tail are not primary-verified assertions here.",
+      "annotation_confidence": "high",
+      "mirror_supplement": {
+        "reset_type": "global",
+        "phase": "completed",
+        "event_role": "retrospective",
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "887cb4275e3ab193aee4dcb793c17b78d914cf0a67206e77a7c4e4b9b2cbe9a1",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2071740419030053227&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2071357473659707441",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2071357473659707441",
+          "target_visible_text_sha256": "2112073f6e504983b4416a704b9d4c09be4714b28fae9f7a102abd94b1412b31",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2071740419030053227&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2075330198887940337",
+      "url": "https://x.com/thsottiaux/status/2075330198887940337",
+      "at": "2026-07-09T21:24:11.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Direct replenishment has been triggered and is propagating; complete delivery is still expected within an hour.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "3efc3f40b1737495fc1bfabd368c51d659618b912e16053108811b6e9f32f748",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2075330198887940337&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2075641131002700120",
+      "url": "https://x.com/thsottiaux/status/2075641131002700120",
+      "at": "2026-07-10T17:59:43.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        },
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Reports one applied direct reset and separately promises another later the same day.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "7a9fcd0f43e2a47ab719284c684133468dba0f188e3e42415e4a2cfa353ab9ef",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2075641131002700120&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2075820987833274448",
+      "url": "https://x.com/thsottiaux/status/2075820987833274448",
+      "at": "2026-07-11T05:54:25.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "current"
+        }
+      ],
+      "note": "Announces a direct usage reset with delivery expected within thirty minutes; the body does not clearly say propagation has begun.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "48f4b15a4f4378dd08819b6a31248ad4d81e1631cf242f7f8b5c1a9ec221c0a5",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2075820987833274448&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2075641131002700120",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2075641131002700120",
+          "target_visible_text_sha256": "7a9fcd0f43e2a47ab719284c684133468dba0f188e3e42415e4a2cfa353ab9ef",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2075820987833274448&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2076418567143408112",
+      "url": "https://x.com/thsottiaux/status/2076418567143408112",
+      "at": "2026-07-12T21:28:59.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "available",
+          "event_role": "current"
+        }
+      ],
+      "note": "The primary opening reports a banked credit already granted to about 500,000 users. Detailed affected-window eligibility and a next-day wider grant occur only in the unverified mirror tail.",
+      "annotation_confidence": "high",
+      "mirror_supplement": {
+        "reset_type": "banked",
+        "phase": "announced",
+        "event_role": "future",
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "09bb9e4910665a9cd88fa551f2a650658fae8d591247c3c3b80b2b39ef4f274d",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2076418567143408112&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2076735790567338203",
+      "url": "https://x.com/thsottiaux/status/2076735790567338203",
+      "at": "2026-07-13T18:29:31.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "available",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports a banked credit already added to accounts, which users can redeem themselves for weekly allowance.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "f638ffa6e99f648e95a6b2cc1e3f345a846aa19f7eba1738f175625a8c83ed9c",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2076735790567338203&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2077114635308986427",
+      "url": "https://x.com/thsottiaux/status/2077114635308986427",
+      "at": "2026-07-14T19:34:54.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Present-progress wording reports direct replenishment for all users; a separate temporary absence of the five-hour limit is background.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "f9be7b106da6c78078637c418025112dfcbdc5d65b27e15777998e54a6100cc6",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2077114635308986427&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2077106587307798989",
+          "target_author": "sama",
+          "target_url": "https://x.com/sama/status/2077106587307798989",
+          "target_visible_text_sha256": "962904eb901875ce7ec4984219002ba695a3bc70577cd74cd0eeb499bae0f620",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2077114635308986427&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2077607697487188198",
+      "url": "https://x.com/thsottiaux/status/2077607697487188198",
+      "at": "2026-07-16T04:14:09.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "current"
+        }
+      ],
+      "note": "Announces a direct weekly-allowance refill expected within minutes, without an explicit completion claim.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "72cddd8e203cf29e0b95bc23e91ab65bb970337d0f7e5ec25a0b765e9fe92ac3",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2077607697487188198&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2078320950488297917",
+      "url": "https://x.com/thsottiaux/status/2078320950488297917",
+      "at": "2026-07-18T03:28:22.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports replenished usage allowances for all paid Codex and ChatGPT Work users.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "3a50f66fda66ab9c1031080f85e4dab7fc91533e4492093a29a09b19c06f736f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2078320950488297917&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2078310751878647932",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2078310751878647932",
+          "target_visible_text_sha256": "17575b98845123de53862198cfa07657040f125d74c49adeb08700695bb81820",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2078320950488297917&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2079609157934886975",
+      "url": "https://x.com/thsottiaux/status/2079609157934886975",
+      "at": "2026-07-21T16:47:15.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "current"
+        }
+      ],
+      "note": "Announces a direct usage reset for paid users with delivery expected within an hour.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "627dec7ce84a4695f0ea01e59c4d5ac12ce28e587b662ef7203590f35ef50430",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2079609157934886975&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2081096447718723984",
+      "url": "https://x.com/thsottiaux/status/2081096447718723984",
+      "at": "2026-07-25T19:17:12.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment for all Codex and ChatGPT Work users after an outage; the outage's geographic adjective is irrelevant to subtype.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "269fafa34d141af75aa19595bf2ff82f34e32bc000aa0392a73a86463f7387a8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2081096447718723984&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2080956723297198218",
+          "target_author": "blueemi99",
+          "target_url": "https://x.com/blueemi99/status/2080956723297198218",
+          "target_visible_text_sha256": "e779d19decd32642a70480ef0e0044e6d450378c5f68e22df720c0f8c99c1e4d",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2081096447718723984&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2081899343091843463",
+      "url": "https://x.com/thsottiaux/status/2081899343091843463",
+      "at": "2026-07-28T00:27:37.000Z",
+      "relevance": "wish",
+      "text_only_event_signals": [],
+      "note": "Expresses interest in a possible later reset and returning to the laptop, rather than clearly committing that a reset has happened or started.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "b1c6024dbdbf017c7ba574181987ff3d3d41a6daa8143c556726d972164fafb9",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2081899343091843463&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2081940052154933696",
+      "url": "https://x.com/thsottiaux/status/2081940052154933696",
+      "at": "2026-07-28T03:09:23.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly reports applied replenishment for all paid Codex and ChatGPT Work users.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "f15b297661247b9cbaec26a0555df807fe12770bb67b9eb1bbcf1efb619c94d6",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2081940052154933696&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2081899343091843463",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2081899343091843463",
+          "target_visible_text_sha256": "b1c6024dbdbf017c7ba574181987ff3d3d41a6daa8143c556726d972164fafb9",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2081940052154933696&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2082317452755751098",
+      "url": "https://x.com/thsottiaux/status/2082317452755751098",
+      "at": "2026-07-29T04:09:02.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "The visible opening explicitly reports direct usage replenishment. Longer explanatory tail is not needed to establish that action.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "026b85cce71008b8d9831330a3fbd8531abd46475697c9464bd8b83f9594be1f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2082317452755751098&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2083378916203343920",
+      "url": "https://x.com/thsottiaux/status/2083378916203343920",
+      "at": "2026-08-01T02:26:55.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Discusses the absence of a reset control in an interface, not a reset event.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "8d64313f7ea22a6c51aa687c6df81b8a1257bda0c2db432d63ba6a49ee7d0d34",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2083378916203343920&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2083373529081291076",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2083373529081291076",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2083378916203343920&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2083395449814229287",
+      "url": "https://x.com/thsottiaux/status/2083395449814229287",
+      "at": "2026-08-01T03:32:37.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied usage replenishment for Codex and ChatGPT Work.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "9c3a36b44acd0b5133c732aa6ff7272b1ed1d97d2d8b5604e3049ed3a7c8d655",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2083395449814229287&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2086188036493344823",
+      "url": "https://x.com/thsottiaux/status/2086188036493344823",
+      "at": "2026-08-08T20:29:22.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied usage replenishment for paid Codex and ChatGPT Work users; unrelated personal negation must not suppress it.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d33d607bb1e2738d1935bceda6add9c3990a272a5a6c4937b275ffa98a086def",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086188036493344823&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2086173812253729118",
+          "target_author": "bcherny",
+          "target_url": "https://x.com/bcherny/status/2086173812253729118",
+          "target_visible_text_sha256": "923be7100551065cc40b301ee52aca93399d5e6943f6c7b2619eb0f9cabb4568",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086188036493344823&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2086189414292865249",
+      "url": "https://x.com/thsottiaux/status/2086189414292865249",
+      "at": "2026-08-08T20:34:50.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Commits to another reset on Monday but does not state its subtype.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "635e1e448b0f6db6911912ea65d5086342c4c208bf8dc48259940fd9a417c386",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086189414292865249&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2086188425691140496",
+          "target_author": "rxmphai",
+          "target_url": "https://x.com/rxmphai/status/2086188425691140496",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086189414292865249&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2086972802457063486",
+      "url": "https://x.com/thsottiaux/status/2086972802457063486",
+      "at": "2026-08-11T00:27:44.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A generic completion phrase has no explicit reset object in the author's own text. A quoted request and later explicit self-reply must remain separate evidence.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "c0eb3254511e441361b5170a8e8b1701cb3123cec407bf0881d3e4396edffdee",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086972802457063486&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2086902321108205926",
+          "target_author": "blueemi99",
+          "target_url": "https://x.com/blueemi99/status/2086902321108205926",
+          "target_visible_text_sha256": "3166d7e9d1b487daafdf05c12f2e8aff8465ade58cee9878f16ec3191049a149",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086972802457063486&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2086972933566857393",
+      "url": "https://x.com/thsottiaux/status/2086972933566857393",
+      "at": "2026-08-11T00:28:16.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly reports applied usage replenishment for all paid users, clarifying a preceding vague completion post.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "6d453401d3180b09b3410b543f6a789c5abf0f33aa5584367dd3acdfb4b91e58",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086972933566857393&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2086972802457063486",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2086972802457063486",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2086972933566857393&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2087706104814023111",
+      "url": "https://x.com/thsottiaux/status/2087706104814023111",
+      "at": "2026-08-13T01:01:37.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "current"
+        }
+      ],
+      "note": "A reset is expected within an hour; the old-news reference concerns an earlier user milestone, not necessarily the announced reset.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "7a3bbf66906a27e2e0ced230d9c19141c98854626831f3b5ff6acb5fbd283df8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2087706104814023111&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2087423996115681767",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2087423996115681767",
+          "target_visible_text_sha256": "3ffa2acd560e32b644866a47827a9a29754fa4c53e107c450dee2762c249c1b4",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2087706104814023111&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2090766694897619318",
+      "url": "https://x.com/thsottiaux/status/2090766694897619318",
+      "at": "2026-08-21T11:43:19.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promises a banked credit for all Codex and ChatGPT Work users later in the day; no automatic refill is claimed.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "87f78914e5cf93e37592d598fbf8efc851ed25578ccb4a21dc64e24d24897a4d",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2090766694897619318&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2090675027670978569",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2090675027670978569",
+          "target_visible_text_sha256": "cce7db7abf4b56c2fda709147cd4fdc993f45451d22118afcfdece624cb5d2d0",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2090766694897619318&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2090964822422949999",
+      "url": "https://x.com/thsottiaux/status/2090964822422949999",
+      "at": "2026-08-22T00:50:36.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "available",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly confirms a banked credit has arrived and is available.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "636e1b7fdf3bc6d12f6be2a3d5045fc74f0dd72d8a9083212564a13beddd3963",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2090964822422949999&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2090947196107764189",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2090947196107764189",
+          "target_visible_text_sha256": "bb096269784324eb8601d368c4c0502b06b85abbe20acba51dba760b7120e989",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2090964822422949999&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2091407991736332689",
+      "url": "https://x.com/thsottiaux/status/2091407991736332689",
+      "at": "2026-08-23T06:11:36.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "Primary preview discusses usage defects and ends before any reset assertion. The mirror's next-day direct-reset promise is unverified tail evidence.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "mirror_supplement": {
+        "reset_type": "global",
+        "phase": "announced",
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "02396e52e00ec096c0f4a8aaec9b0aceb84237a19463526500ec53ab4ebfa8a8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091407991736332689&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2091033630147854385",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2091033630147854385",
+          "target_visible_text_sha256": "444ec2712c823a1d4e61ed67f3571f0ff9c35894eb45859b39d266b232dd483b",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091407991736332689&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2091412393368945027",
+      "url": "https://x.com/thsottiaux/status/2091412393368945027",
+      "at": "2026-08-23T06:29:05.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Gives a future reset deadline without identifying subtype. The unconventional hour notation should not be silently corrected without context.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "99ace32f753901e1e4426638fbfda864930ed946288703a123a02e1b127bb09b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091412393368945027&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2091407991736332689",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2091407991736332689",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091412393368945027&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2091688655828246890",
+      "url": "https://x.com/thsottiaux/status/2091688655828246890",
+      "at": "2026-08-24T00:46:51.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly confirms reset propagation to accounts, but direct versus banked subtype is absent from the body.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "e762e59d4d65749236f2afb27f29f2aebe41f9bf5d4fe4cb0fe9ddb3726be853",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091688655828246890&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2091407991736332689",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2091407991736332689",
+          "target_visible_text_sha256": "02396e52e00ec096c0f4a8aaec9b0aceb84237a19463526500ec53ab4ebfa8a8",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091688655828246890&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2091709346371838240",
+      "url": "https://x.com/thsottiaux/status/2091709346371838240",
+      "at": "2026-08-24T02:09:04.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "Business accounts are still receiving an unspecified rollout; the parent is required to establish that the object is a reset.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "in_progress",
+      "annotated_text_sha256": "6f0c9ec5f203d58120b108682a9cd4d3e4b6bbeddf503dc9400833142748aebc",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091709346371838240&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2091691767267774755",
+          "target_author": "hooftly",
+          "target_url": "https://x.com/hooftly/status/2091691767267774755",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2091709346371838240&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2092311059197808936",
+      "url": "https://x.com/thsottiaux/status/2092311059197808936",
+      "at": "2026-08-25T18:00:04.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A short acknowledgement has no independent reset claim. The original question must be retained as external context.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "annotated_text_sha256": "d248df45bb2087b2c23111cb88fa25f9a6bdac7a48a0cc1c2ac197fa6887528c",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2092311059197808936&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2092265390948909194",
+          "target_author": "dtzy_88",
+          "target_url": "https://x.com/dtzy_88/status/2092265390948909194",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2092311059197808936&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2093014447833116908",
+      "url": "https://x.com/thsottiaux/status/2093014447833116908",
+      "at": "2026-08-27T16:35:05.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "A personal-rest joke is paired with a concrete claim of renewed usage for all Codex and ChatGPT Work users.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "f774af5a44590decdcf3356fb1d25f94fea47644d5f76f965f8091a407645ac0",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2093014447833116908&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2093551005711679557",
+      "url": "https://x.com/thsottiaux/status/2093551005711679557",
+      "at": "2026-08-29T04:07:10.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Rules out a reset today and makes only a vague later suggestion; it does not report a new completed grant.",
+      "annotation_confidence": "medium",
+      "negated_current_event": true,
+      "annotated_text_sha256": "b62a6c617c3b9077160d7c782e8b8b8afd355bba7a44128df3b81cd007f957f0",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2093551005711679557&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2093527116814192994",
+          "target_author": "growing_daniel",
+          "target_url": "https://x.com/growing_daniel/status/2093527116814192994",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2093551005711679557&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2093801758665715784",
+      "url": "https://x.com/thsottiaux/status/2093801758665715784",
+      "at": "2026-08-29T20:43:34.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "The visible opening reports direct usage replenishment underway for all paid users; subsequent fixes are separate claims.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "db6f01f22f55a0d1e33c912a1df0d12cc61b0ac033117d76a387863623926372",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2093801758665715784&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2094144275957350900",
+      "url": "https://x.com/thsottiaux/status/2094144275957350900",
+      "at": "2026-08-30T19:24:37.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promises a reset at a specified evening time, without identifying direct versus banked subtype.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "47448e06e699724d204fb84b99af7ec6690f8372ab9584b500c0ed4bd906e110",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2094144275957350900&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2094251180121854309",
+      "url": "https://x.com/thsottiaux/status/2094251180121854309",
+      "at": "2026-08-31T02:29:25.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports applied replenishment for paid Codex and ChatGPT Work subscriptions; the reference to yesterday concerns the postponed announcement.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "634edb58318a7aceca6aa91d5c6c7f38b2f84de6b98a60e77504475be04727aa",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2094251180121854309&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2093811840258293947",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2093811840258293947",
+          "target_visible_text_sha256": "c6aeacb867744d0da3286ea32f91895d81397c84437eaf6e990e7c72233f4633",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2094251180121854309&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2094252447271366730",
+      "url": "https://x.com/thsottiaux/status/2094252447271366730",
+      "at": "2026-08-31T02:34:27.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Reports the same replenishment claim with corrected copy a few minutes later; avoid assuming a second independent reset from wording alone.",
+      "annotation_confidence": "high",
+      "possible_duplicate_claim_of": "2094251180121854309",
+      "annotated_text_sha256": "70db1e86effb9820d2b87cb72aae6ec4d606586ce711bfc575612c6fa09d67e8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2094252447271366730&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2093811840258293947",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2093811840258293947",
+          "target_visible_text_sha256": "c6aeacb867744d0da3286ea32f91895d81397c84437eaf6e990e7c72233f4633",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2094252447271366730&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2095370639892955269",
+      "url": "https://x.com/thsottiaux/status/2095370639892955269",
+      "at": "2026-09-03T04:37:45.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Asks which reset is meant; a question is not an affirmative announcement.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "4c9db8d891e14bd42e0b65b98812eb179b30934eb1567f2ce39cba6c71e2f4fd",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2095370639892955269&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2095174316531077355",
+          "target_author": "melvindvivas",
+          "target_url": "https://x.com/melvindvivas/status/2095174316531077355",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2095370639892955269&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2095651088502591861",
+      "url": "https://x.com/thsottiaux/status/2095651088502591861",
+      "at": "2026-09-03T23:12:09.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "conditional_future"
+        }
+      ],
+      "note": "Promises daily banked credits for paid users lacking Astra access; eligibility and repeated future credits are conditional.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "62d2d08fd94e8f7c644614e1f92053a8b0f8d610ee6348542a435d360a50fac5",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2095651088502591861&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2095979536043401428",
+      "url": "https://x.com/thsottiaux/status/2095979536043401428",
+      "at": "2026-09-04T20:57:17.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promises a banked credit by day's end for affected Plus and Business users, including eligible new signups before the cutoff.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "84b24fb8b31798ea157ca9b1553ad97fc0f4e8bb83a91522acc379cc3d6721e3",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2095979536043401428&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2096035437299237298",
+      "url": "https://x.com/thsottiaux/status/2096035437299237298",
+      "at": "2026-09-05T00:39:25.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "The visible primary text promises an end-of-day banked credit for Plus, Pro, and Business; further eligibility details in the tail remain unverified.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "ce394a9992afb9dd7d72f76cd161af7ef7bf7434b9a11273d108169fbdc318c7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2096035437299237298&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2097043464538264003",
+      "url": "https://x.com/thsottiaux/status/2097043464538264003",
+      "at": "2026-09-07T19:24:57.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "The visible non-lyrical closing clause promises a direct usage reset for paid subscriptions. Lyrics are omitted from public research outputs.",
+      "annotation_confidence": "high",
+      "contains_lyrics": true,
+      "annotated_text_sha256": "995db9c84f3169a049fcccce804a49bbca2e91c0fc7d186e686b8c95ad78da3a",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097043464538264003&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2097174560412246215",
+      "url": "https://x.com/thsottiaux/status/2097174560412246215",
+      "at": "2026-09-08T04:05:53.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Confirms a reset is complete for everyone, but the body does not explicitly distinguish direct replenishment from a banked grant.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "a7b576705246ef1d4e3c09602bdb460de0168014c34ffac206d3f599c5055554",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097174560412246215&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2097043464538264003",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2097043464538264003",
+          "target_visible_text_sha256": "995db9c84f3169a049fcccce804a49bbca2e91c0fc7d186e686b8c95ad78da3a",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097174560412246215&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2097183639356489952",
+      "url": "https://x.com/thsottiaux/status/2097183639356489952",
+      "at": "2026-09-08T04:41:58.000Z",
+      "relevance": "history",
+      "text_only_event_signals": [],
+      "note": "Recounts two previous resets in a prior sequence; does not report a new reset now.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "c46907e560172c9eaf106582e20eb1093f69d3878836eaa634ac6a83ac0db840",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097183639356489952&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2097087104534888698",
+          "target_author": "0x0SojalSec",
+          "target_url": "https://x.com/0x0SojalSec/status/2097087104534888698",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097183639356489952&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2097752790177370535",
+      "url": "https://x.com/thsottiaux/status/2097752790177370535",
+      "at": "2026-09-09T18:23:34.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "The full primary body explicitly identifies failed banked redemptions and a replacement credit being provided only to people who redeemed within the affected window. The mirror omitted the decisive first sentence.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "fa88a472616b58d0d0e335054ef8730ae895e63d2c5bd73c99169771765395a7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2097752790177370535&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2098612714704891959",
+      "url": "https://x.com/thsottiaux/status/2098612714704891959",
+      "at": "2026-09-12T03:20:36.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "The primary preview introduces a reset but ends within unrelated quality fixes, before any subtype or lifecycle claim can be verified.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "annotated_text_sha256": "bdcf0cc9c528443dcbdf8d505f91c6ee01f3c63cef36cb2b06e5f559870820c7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2098612714704891959&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2098685367058612394",
+      "url": "https://x.com/thsottiaux/status/2098685367058612394",
+      "at": "2026-09-12T08:09:17.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly confirms reset propagation, with subtype absent from the body.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "95cd808e297fb42a1b3fd251123155d17ab2d46b59bf7b840257441d5fc1dc89",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2098685367058612394&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2098612714704891959",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2098612714704891959",
+          "target_visible_text_sha256": "bdcf0cc9c528443dcbdf8d505f91c6ee01f3c63cef36cb2b06e5f559870820c7",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2098685367058612394&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2100121084817502216",
+      "url": "https://x.com/thsottiaux/status/2100121084817502216",
+      "at": "2026-09-16T07:14:19.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Late-night work commentary contains no reset promise or completion claim.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "46d016bc8c92f95a8af3e2dd08ce80903c1510ce78256b82d4bd405451066d18",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2100121084817502216&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2101920928070562029",
+      "url": "https://x.com/thsottiaux/status/2101920928070562029",
+      "at": "2026-09-21T06:26:15.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "A terse weekday-and-time reply supplies no independent reset assertion.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "65dbc8af7c6009b78714553e9189400853f330e510a33918da95bb264f2f4d0a",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2101920928070562029&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2101792478747906307",
+          "target_author": "My_Ai_Bi",
+          "target_url": "https://x.com/My_Ai_Bi/status/2101792478747906307",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2101920928070562029&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2102254445082116335",
+      "url": "https://x.com/thsottiaux/status/2102254445082116335",
+      "at": "2026-09-22T04:31:32.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Reaffirms a promised Tuesday reset, without identifying its subtype or claiming it is done.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "257267bf18cc9ddf7eeab3ca09b1880eba19b49fc4ec103b75e787735218e767",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2102254445082116335&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2102463847714247142",
+      "url": "https://x.com/thsottiaux/status/2102463847714247142",
+      "at": "2026-09-22T18:23:37.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "Primary preview covers model releases and API pricing but ends before the mirror's reset paragraph. It cannot substantiate the mirror's banked-grant label.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "mirror_supplement": {
+        "reset_type": "banked",
+        "phase": "in_progress",
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "63d0f89fd404c245b70b1adb657a3571f73aeaa9cf04c7bc6bd2b3c4311b13be",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2102463847714247142&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2102440619616682120",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2102440619616682120",
+          "target_visible_text_sha256": "030a07c6a4e3287a9db566eb6f369f1398cd52944f76548a9243fab5875e7ade",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2102463847714247142&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2103375711797211460",
+      "url": "https://x.com/thsottiaux/status/2103375711797211460",
+      "at": "2026-09-25T06:47:03.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Development-event chatter contains no reset claim; scraped login and metrics text must be discarded.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "4db3f87a4dfeb4ce416eaf7d949f52f0150428466cb9a11b8eb4b8438cf0035e",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103375711797211460&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2103637477760311522",
+      "url": "https://x.com/thsottiaux/status/2103637477760311522",
+      "at": "2026-09-26T00:07:13.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promises direct replenishment for all paid users after recovery; service recovery is not reset completion.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d7b13796da3548f665c218f835a73359a2fb05a5167149b3fdedd9506ae9fc0e",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103637477760311522&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2103622639386574979",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2103622639386574979",
+          "target_visible_text_sha256": "781c0e1646f690af3d7ef79ac73fdf6e5221ee92c4d842120ee301242ef0178d",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103637477760311522&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2103911959544610829",
+      "url": "https://x.com/thsottiaux/status/2103911959544610829",
+      "at": "2026-09-26T18:17:54.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Confirms reset propagation, with no subtype stated in the body.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "33028b1e3dc42196e305d27b627c725522162a0f1d4ac3ca79638d09a5d7790b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103911959544610829&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2103963215885701493",
+      "url": "https://x.com/thsottiaux/status/2103963215885701493",
+      "at": "2026-09-26T21:41:35.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Promises more resets in the following week, without announcing a completed reset today.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "22f44ea510671227439a9482c1ac3b7ab8cf9d70c5c8c9378a1f9df393772b62",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103963215885701493&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2103919273353830410",
+          "target_author": "giadotai",
+          "target_url": "https://x.com/giadotai/status/2103919273353830410",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2103963215885701493&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2105672058269212820",
+      "url": "https://x.com/thsottiaux/status/2105672058269212820",
+      "at": "2026-10-01T14:51:54.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Explicitly says a reset cannot meaningfully be provided for the already-unlimited primary-dot allowance.",
+      "annotation_confidence": "high",
+      "negated_current_event": true,
+      "annotated_text_sha256": "eda9cd3a79289fdd639e4e0f9553b723264ade9e142bec5518d60ac95625a251",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2105672058269212820&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2105843926221660585",
+      "url": "https://x.com/thsottiaux/status/2105843926221660585",
+      "at": "2026-10-02T02:14:51.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Explicitly announces a next-day global reset for all paid ChatGPT accounts.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "6ff4b7ace879159dc59556ace703ca9a4246ab012d3cfc8e552758efd3364e86",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2105843926221660585&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2106131810921136451",
+      "url": "https://x.com/thsottiaux/status/2106131810921136451",
+      "at": "2026-10-02T21:18:48.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Confirms reset propagation but leaves subtype to context.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "8c1e94dab450ab1074427e389293bb9e0a2e67b5edcb39af4fdc7fba3ab17521",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106131810921136451&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2105843926221660585",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2105843926221660585",
+          "target_visible_text_sha256": "6ff4b7ace879159dc59556ace703ca9a4246ab012d3cfc8e552758efd3364e86",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106131810921136451&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2106233145163141249",
+      "url": "https://x.com/thsottiaux/status/2106233145163141249",
+      "at": "2026-10-03T04:01:28.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Reports that Pro 500 users missed an earlier reset and promises investigation or compensation, without committing to a fresh reset action.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "e832cf4c7e349477e4f78fe017b5914055cdd80ef00e227516af190f5847c03a",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106233145163141249&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2106239435461579088",
+      "url": "https://x.com/thsottiaux/status/2106239435461579088",
+      "at": "2026-10-03T04:26:28.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A generic fix confirmation concerns Pro 500 users; only a verified quote can establish the earlier failed-reset issue, and a fix is not automatically a new reset.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "32f9d21499562b9c4b1a079c1fbd0325164715eb22609a54b328781aba790f9a",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106239435461579088&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2106233145163141249",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2106233145163141249",
+          "target_visible_text_sha256": "e832cf4c7e349477e4f78fe017b5914055cdd80ef00e227516af190f5847c03a",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106239435461579088&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2106845241357824205",
+      "url": "https://x.com/thsottiaux/status/2106845241357824205",
+      "at": "2026-10-04T20:33:43.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Describes a conditional policy of product improvements or resets; it does not guarantee a reset on each day or announce a specific completed event.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "475366fe53d83fa6571e6ed1a9369448b13a6b88b4b4ea71c17b2e27f3cbb7fc",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106845241357824205&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2106610099720720811",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2106610099720720811",
+          "target_visible_text_sha256": "539e630c50781a63bd3c133ee7f88218ca189af009f2ad81524e90624c6539f9",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2106845241357824205&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2107578625419866469",
+      "url": "https://x.com/thsottiaux/status/2107578625419866469",
+      "at": "2026-10-06T21:07:55.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Poses alternatives and asks for a reaction; it does not affirm that a reset occurred.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "579c20371c959dc07eaa3b61164667f14682b4ca2488c9b2e7096c84cfc2fdd3",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107578625419866469&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2107576143285219799",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2107576143285219799",
+          "target_visible_text_sha256": "cd5588db6fc6fb44dd76b006202f9efa2ba5d715272a1ae06fb3c805e6a25289",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107578625419866469&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2107676072871600470",
+      "url": "https://x.com/thsottiaux/status/2107676072871600470",
+      "at": "2026-10-07T03:35:09.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "The primary preview discusses reset demands and stops before the decisive completion verb; the mirror's completed ending cannot be treated as primary evidence.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "annotated_text_sha256": "ab5000c2614b1bc818df1d8924c8ff79785732626cf04ec22b8bf76bb3853926",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107676072871600470&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2107575657014468879",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2107575657014468879",
+          "target_visible_text_sha256": "e5c4556825c57756f8f47b7391044b113b869e662d13f3643c1c650c975eb4f7",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107676072871600470&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2107913674593644711",
+      "url": "https://x.com/thsottiaux/status/2107913674593644711",
+      "at": "2026-10-07T19:19:17.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly says banked credits are being loaded into paid accounts; availability has not yet been confirmed.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "38ed184e49e4ecc06b346bb520c03ab99c2f259daefc162170bc582a8f11d3d8",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107913674593644711&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2107575657014468879",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2107575657014468879",
+          "target_visible_text_sha256": "e5c4556825c57756f8f47b7391044b113b869e662d13f3643c1c650c975eb4f7",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107913674593644711&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2107913738791596286",
+      "url": "https://x.com/thsottiaux/status/2107913738791596286",
+      "at": "2026-10-07T19:19:33.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A deadline for an unstated object requires the verified self-reply parent; do not infer a reset from time proximity.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "8641eec7bb5cb7ad94e46f81d485b8af387696a2d8631ce8d1020848e5910283",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107913738791596286&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2107913674593644711",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2107913674593644711",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2107913738791596286&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2108040921044639779",
+      "url": "https://x.com/thsottiaux/status/2108040921044639779",
+      "at": "2026-10-08T03:44:55.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "Confirms delivery across accounts without naming the object in its own body. Its verified quote supplies a banked-grant antecedent.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "10da2baa37f59d9498a822b75553561659deb7228ea360c2290e4671ad65fc64",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2108040921044639779&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2107913674593644711",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2107913674593644711",
+          "target_visible_text_sha256": "38ed184e49e4ecc06b346bb520c03ab99c2f259daefc162170bc582a8f11d3d8",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2108040921044639779&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2108084615349170480",
+      "url": "https://x.com/thsottiaux/status/2108084615349170480",
+      "at": "2026-10-08T06:38:33.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Reports a Codex Cloud product release, not a usage reset.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "eccc3aeb9e22c1958462cef1d2a4c41628b8b8eb34f8c237fafbfbe86a064a3d",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2108084615349170480&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2107836671605551217",
+          "target_author": "Tailscale",
+          "target_url": "https://x.com/Tailscale/status/2107836671605551217",
+          "target_visible_text_sha256": "f9fc7e13ecd7fb606d3fb1e76fc5de948f4abeff46bada2571a599c92e95044c",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2108084615349170480&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109045220411351517",
+      "url": "https://x.com/thsottiaux/status/2109045220411351517",
+      "at": "2026-10-10T22:15:39.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A numbered reset announcement has no subtype or explicit execution status in its own text.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "12c8da8032adfa1c00ee63642248456d90b5d41a591797e98f98b5ab23dad84c",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109045220411351517&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2109045392684032299",
+      "url": "https://x.com/thsottiaux/status/2109045392684032299",
+      "at": "2026-10-10T22:16:20.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Explicitly promises a global reset by the end of the day.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "ffc17aa008c3eb1b166eaac808dd44a5c203e6035fae3f42d71ac685ba1458cd",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109045392684032299&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2109045220411351517",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2109045220411351517",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109045392684032299&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109090080497508356",
+      "url": "https://x.com/thsottiaux/status/2109090080497508356",
+      "at": "2026-10-11T01:13:54.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "A hypothetical perfection scenario is a broad joke, not a dated reset commitment.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "cbe3fcd3a5e0418f988876df4510cb672a627f2e26bc00061714163d3a72e2bc",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109090080497508356&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2109045220411351517",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2109045220411351517",
+          "target_visible_text_sha256": "12c8da8032adfa1c00ee63642248456d90b5d41a591797e98f98b5ab23dad84c",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109090080497508356&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109132167112782291",
+      "url": "https://x.com/thsottiaux/status/2109132167112782291",
+      "at": "2026-10-11T04:01:09.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Local reset reference and a propagation-complete clause jointly confirm completion; subtype requires context.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "dc80e3a7abbf06f3471a9b05ab48b47f68de755a2d9d74c286a72a2f2b0c7d94",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109132167112782291&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2109045392684032299",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2109045392684032299",
+          "target_visible_text_sha256": "ffc17aa008c3eb1b166eaac808dd44a5c203e6035fae3f42d71ac685ba1458cd",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109132167112782291&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109812216212099456",
+      "url": "https://x.com/thsottiaux/status/2109812216212099456",
+      "at": "2026-10-13T01:03:25.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A numbered reset announcement does not establish subtype or completion by itself.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "8164749d90ecd96301d2918bf1737d0c70308d4822448565319da533cae9775b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109812216212099456&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2109812360596865224",
+      "url": "https://x.com/thsottiaux/status/2109812360596865224",
+      "at": "2026-10-13T01:03:59.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Explicitly promises a global reset by a future end-of-day deadline.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "b91707f3032cf867bff652256672ebdf2845b99bf09cf0e2898cdac65d23bb7b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109812360596865224&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2109812216212099456",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2109812216212099456",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109812360596865224&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109873287853707513",
+      "url": "https://x.com/thsottiaux/status/2109873287853707513",
+      "at": "2026-10-13T05:06:06.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "The rhetorical question introduces the reset referent, and the following affirmative sentence confirms it is done; do not discard the whole post as a question.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "6bda9e585c088fe70dc525514f648224f529946104f63ec3106bf66933c8b326",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109873287853707513&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2109812360596865224",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2109812360596865224",
+          "target_visible_text_sha256": "b91707f3032cf867bff652256672ebdf2845b99bf09cf0e2898cdac65d23bb7b",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109873287853707513&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2109892247580000595",
+      "url": "https://x.com/thsottiaux/status/2109892247580000595",
+      "at": "2026-10-13T06:21:26.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Describes a plan for more usage, which could be an allowance increase or efficiency improvement; no reset action is specified.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "87c87fef2e852f84a5df79c4292137c39a3f3d7f62faa2996fa8955ae908412f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2109892247580000595&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2110595484180214059",
+      "url": "https://x.com/thsottiaux/status/2110595484180214059",
+      "at": "2026-10-15T04:55:51.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A joke about a missing control ends with a numbered reset announcement; no execution status or subtype is explicit.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "587d6b5239545a6a8413672d01bea6d5f87f9dbebbdd2b7a5716dc67da939d6f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110595484180214059&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2110595554036400151",
+      "url": "https://x.com/thsottiaux/status/2110595554036400151",
+      "at": "2026-10-15T04:56:07.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A delivery horizon names no object; verified parent context is required.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "8516c339fed841a33c4834a2d43ead6a08ddbcf42508579c8144b6eabec9f634",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110595554036400151&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2110595484180214059",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2110595484180214059",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110595554036400151&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2110618732666257557",
+      "url": "https://x.com/thsottiaux/status/2110618732666257557",
+      "at": "2026-10-15T06:28:13.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A generic completion idiom needs a verified reset antecedent.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "4e68971b3a0de09a3fad966bc99a5c3322e6881369d6ba534c81b4e19cf81db7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110618732666257557&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2110595554036400151",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2110595554036400151",
+          "target_visible_text_sha256": "8516c339fed841a33c4834a2d43ead6a08ddbcf42508579c8144b6eabec9f634",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110618732666257557&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2110971985417441512",
+      "url": "https://x.com/thsottiaux/status/2110971985417441512",
+      "at": "2026-10-16T05:51:55.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "General development teasing contains no reset assertion.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "7aa41e502a70f9b91960a758b2ed5283c7728ef47cd669605c2837450eab7127",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2110971985417441512&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2111492673890824348",
+      "url": "https://x.com/thsottiaux/status/2111492673890824348",
+      "at": "2026-10-17T16:20:57.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A short limit-reset label announces a topic but does not explicitly establish direct versus banked delivery or completion.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "3dbde3f4c75a3aa60819fba7927d40eb9d4945aa9546a7cd421344c12a91021f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2111492673890824348&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2111492738025959922",
+      "url": "https://x.com/thsottiaux/status/2111492738025959922",
+      "at": "2026-10-17T16:21:13.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "An arrival window omits the object; attach only through an explicit verified relation.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "9837b3215374cbc4cec1a8c935be6306989e23d772120affb8141fe26dffb6c0",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2111492738025959922&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2111492673890824348",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2111492673890824348",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2111492738025959922&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2111566005684289735",
+      "url": "https://x.com/thsottiaux/status/2111566005684289735",
+      "at": "2026-10-17T21:12:21.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A one-word completion reply has no independent reset assertion.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2111566005684289735&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2111918768733753664",
+      "url": "https://x.com/thsottiaux/status/2111918768733753664",
+      "at": "2026-10-18T20:34:06.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "Reports other people's requests for resets and jokes about response cards; no grant is promised or reported.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "b3f5592c3030c700f43aa7fd19233ac905177581e986914bdef31fb3f6fd676c",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2111918768733753664&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2112432076767289678",
+      "url": "https://x.com/thsottiaux/status/2112432076767289678",
+      "at": "2026-10-20T06:33:48.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A brief numbered announcement mentions a reset, but its lifecycle and subtype are not explicit.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "93d4d446646976412da89af6e724c3df52d182e0e22ba7dd1aa99f950d81f043",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2112432076767289678&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2112268918681485431",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2112268918681485431",
+          "target_visible_text_sha256": "85baa7522bf092b3f4317fd3df0dfe0387b42abeb8d6f3c185af3c0ab81c531e",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2112432076767289678&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2113162277688070445",
+      "url": "https://x.com/thsottiaux/status/2113162277688070445",
+      "at": "2026-10-22T06:55:22.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Declares a reset day without asserting execution or subtype; the product-access reminder is unrelated.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "efa16c17fcd4b8360865c4ec482dfd1beb973ab7464278ea34705fcf94bc9553",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113162277688070445&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2113162413008884099",
+      "url": "https://x.com/thsottiaux/status/2113162413008884099",
+      "at": "2026-10-22T06:55:54.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A next-day deadline needs its explicit parent to identify the event.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "0beceaa7c3ce63896d4626c32c332474d996a495d857a90fe9797ef6587cfdd3",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113162413008884099&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2113162277688070445",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2113162277688070445",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113162413008884099&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2113492187770175603",
+      "url": "https://x.com/thsottiaux/status/2113492187770175603",
+      "at": "2026-10-23T04:46:19.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Product news ends with an affirmative reset announcement, without a completed-execution claim or subtype.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "5593aaee6d8346c8cb2fef79e291c1cc15e1076d37e963707159765e64ea3aa2",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113492187770175603&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2113492502355562875",
+      "url": "https://x.com/thsottiaux/status/2113492502355562875",
+      "at": "2026-10-23T04:47:34.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A future arrival sentence refers to an unstated event and requires verified parent context.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "2a0136bee4f91125a61036478c0008f20a84d9dbf19ecb75ea1646b8305d6965",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113492502355562875&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2113492187770175603",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2113492187770175603",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2113492502355562875&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2114200152701575656",
+      "url": "https://x.com/thsottiaux/status/2114200152701575656",
+      "at": "2026-10-25T03:39:31.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "A numbered rest-and-reset announcement does not explicitly identify subtype or status.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "dddab42cb13a0a06365e3e8a7ad96f1bdc4a22f170feb6ed71aa57d0050aaafd",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114200152701575656&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2114200291319124163",
+      "url": "https://x.com/thsottiaux/status/2114200291319124163",
+      "at": "2026-10-25T03:40:04.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A bare deadline has no independent event object.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "a7094de21c518d36d89afaf1272dd1426334e40421c4844d3fa4e44251a8b7ad",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114200291319124163&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2114200152701575656",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2114200152701575656",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114200291319124163&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2114237083652882932",
+      "url": "https://x.com/thsottiaux/status/2114237083652882932",
+      "at": "2026-10-25T06:06:16.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "An unspecified rollout is said to be fully propagated; a verified quote is necessary to connect it to a reset.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "46c051701f0aeedfef5d8c97416ce22adb705c3b117708bc1342af74740c13ec",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114237083652882932&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2114200291319124163",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2114200291319124163",
+          "target_visible_text_sha256": "a7094de21c518d36d89afaf1272dd1426334e40421c4844d3fa4e44251a8b7ad",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114237083652882932&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2114588174249071102",
+      "url": "https://x.com/thsottiaux/status/2114588174249071102",
+      "at": "2026-10-26T05:21:22.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Affirms that the day's item is a reset, but execution status and subtype remain unstated.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "00bea276356bdb1bdf10a9a8d4d1e6a9c833a5a2e04bf2c686914319568846c1",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2114588174249071102&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2115273064481218829",
+      "url": "https://x.com/thsottiaux/status/2115273064481218829",
+      "at": "2026-10-28T02:42:53.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "The author corrects a product joke to a reset announcement; the joke must not obscure the affirmative reset clause.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d6d30e80e2d3f58efa77da0570fdfac01803da65903e07bdd14b7a72bcda7d04",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115273064481218829&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2115139248458191070",
+          "target_author": "ChatGPT",
+          "target_url": "https://x.com/ChatGPT/status/2115139248458191070",
+          "target_visible_text_sha256": "7c638cefe4292e7d8ea8b35d6ec6e94f1e67e740245fb3a5d8dcd700a817dc4a",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115273064481218829&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2115273253711409208",
+      "url": "https://x.com/thsottiaux/status/2115273253711409208",
+      "at": "2026-10-28T02:43:38.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "An arrival deadline omits its object and must be linked by verified reply metadata.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "announced",
+      "annotated_text_sha256": "4916e8646f299899706e1b921b5b28523d6ad3d22872621e15f82694f167a38a",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115273253711409208&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2115273064481218829",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2115273064481218829",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115273253711409208&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2115330127886463244",
+      "url": "https://x.com/thsottiaux/status/2115330127886463244",
+      "at": "2026-10-28T06:29:38.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "A generic completion confirmation needs its verified reset antecedent.",
+      "annotation_confidence": "high",
+      "context_needed": true,
+      "context_phase_hint": "completed",
+      "annotated_text_sha256": "a8878b2661f048c20ceaf62ce11db80c14431d1249ce975e406001821ac1eae5",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115330127886463244&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2115273253711409208",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2115273253711409208",
+          "target_visible_text_sha256": "4916e8646f299899706e1b921b5b28523d6ad3d22872621e15f82694f167a38a",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115330127886463244&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2115588390414581916",
+      "url": "https://x.com/thsottiaux/status/2115588390414581916",
+      "at": "2026-10-28T23:35:52.000Z",
+      "relevance": "discussion",
+      "text_only_event_signals": [],
+      "note": "A delayed combination of Chat and Work capabilities concerns a product rollout, not a reset.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "822017f6a8cb587645e2970ca92785f8eb13ae7d6a8cf44cf144053f669a7fa7",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115588390414581916&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2115565560603824452",
+          "target_author": "Angaisb_",
+          "target_url": "https://x.com/Angaisb_/status/2115565560603824452",
+          "target_visible_text_sha256": "be2374fde93f3d1b0de288eb304ca52ef71ca66e898e53aca5fb0fd80eeb1fb1",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115588390414581916&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2115850175868727621",
+      "url": "https://x.com/thsottiaux/status/2115850175868727621",
+      "at": "2026-10-29T16:56:07.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "Visible text announces larger usage allowances rather than replenishment. The truncated tail prevents a whole-post negative judgment.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "annotated_text_sha256": "e672d4808719ef5753789cce798cea0bb331f0f7dc68236013aa87bed25ffdd6",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2115850175868727621&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2116405414921384099",
+      "url": "https://x.com/thsottiaux/status/2116405414921384099",
+      "at": "2026-10-31T05:42:26.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Explicitly promises banked resets on the next two days; one post describes multiple future occurrences, not two separately authored posts.",
+      "annotation_confidence": "high",
+      "announced_occurrence_count": 2,
+      "annotated_text_sha256": "cad880732943fccf826f493b4f676944d60a37797e46e3137ad8cd69790c4608",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2116405414921384099&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2116692529970311254",
+      "url": "https://x.com/thsottiaux/status/2116692529970311254",
+      "at": "2026-11-01T00:43:20.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Names the first of two banked events but does not explicitly say the credit is ready to redeem.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "5915a6e0f9c1c184eb0caed04eecc59fbe1f2da78ff5a27d7c826b55be5b9c06",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2116692529970311254&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2116942192497533418",
+      "url": "https://x.com/thsottiaux/status/2116942192497533418",
+      "at": "2026-11-01T17:15:24.000Z",
+      "relevance": "wish",
+      "text_only_event_signals": [],
+      "note": "The author requests a banked reset from another user; a demand is not a grant, activation, or availability report.",
+      "annotation_confidence": "high",
+      "mentioned_reset_type": "banked",
+      "annotated_text_sha256": "18d32573374ee1b5291cb300fde14c9edb2485dfdd2dd4495793ad9654f7060b",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2116942192497533418&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2116820985873571993",
+          "target_author": "TokenGremlin",
+          "target_url": "https://x.com/TokenGremlin/status/2116820985873571993",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2116942192497533418&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2117035794678546764",
+      "url": "https://x.com/thsottiaux/status/2117035794678546764",
+      "at": "2026-11-01T23:27:20.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Names the second banked event in a numbered series, without an explicit availability predicate.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "2ce701372e9688500219169fcf0bb23c23b07bcf9c8ade9a05cd5b6b3179b96f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2117035794678546764&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2120410006273380750",
+      "url": "https://x.com/thsottiaux/status/2120410006273380750",
+      "at": "2026-11-11T06:55:15.000Z",
+      "relevance": "wish",
+      "text_only_event_signals": [],
+      "note": "Remarks on the lack of recent resets and considers returning; this is a tentative tease rather than a concrete grant.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "6d135919c0c85c4f9857f3b29ed39c1fd20d1022a105231659e53d6644f22303",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2120410006273380750&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2120410480204525936",
+      "url": "https://x.com/thsottiaux/status/2120410480204525936",
+      "at": "2026-11-11T06:57:08.000Z",
+      "relevance": "wish",
+      "text_only_event_signals": [],
+      "note": "Tentatively suggests a banked reset on Thursday; possibility language does not commit that it is announced, active, or available.",
+      "annotation_confidence": "high",
+      "mentioned_reset_type": "banked",
+      "annotated_text_sha256": "34396f550d7d1ad921fed48ceaba451d5a7fa02fe79042947e73880805bce6e5",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2120410480204525936&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "reply",
+          "target_id": "2120410006273380750",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2120410006273380750",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2120410480204525936&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2120999993079451919",
+      "url": "https://x.com/thsottiaux/status/2120999993079451919",
+      "at": "2026-11-12T21:59:39.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "in_progress",
+          "event_role": "current"
+        }
+      ],
+      "note": "The banked grant has been activated, but account delivery is explicitly still forthcoming.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "b56e57c3cc846a217eeadf04a1316443c6f2fba996dc3e060f86e209426605e3",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2120999993079451919&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2120970988796170275",
+          "target_author": "ChatGPT",
+          "target_url": "https://x.com/ChatGPT/status/2120970988796170275",
+          "target_visible_text_sha256": "5235ff062deecd5900258dda3a9833b787c551c96ca24706b946d6ca006449fb",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2120999993079451919&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2125299248782778588",
+      "url": "https://x.com/thsottiaux/status/2125299248782778588",
+      "at": "2026-11-24T18:43:21.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "unknown",
+          "event_role": "current"
+        }
+      ],
+      "note": "Offers a banked benefit to ChatGPT Business teams; the body does not explicitly confirm that every credit has arrived.",
+      "annotation_confidence": "medium",
+      "annotated_text_sha256": "bcb8ce248b321738ed05b130c0e20af2c6faf9dc9856e6e9d1b0638bec1a563e",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2125299248782778588&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [
+        "semantic_ambiguity_needs_review"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2125784147889393806",
+      "url": "https://x.com/thsottiaux/status/2125784147889393806",
+      "at": "2026-11-26T02:50:10.000Z",
+      "relevance": "unknown",
+      "text_only_event_signals": [],
+      "note": "The primary preview verifies a billing correction but ends before the mirror's banked-credit promise. That grant and its Go, Plus, Pro, and Business eligibility remain unverified tail evidence here.",
+      "annotation_confidence": "high",
+      "requires_full_text": true,
+      "mirror_supplement": {
+        "reset_type": "banked",
+        "phase": "announced",
+        "eligibility": [
+          "Go",
+          "Plus",
+          "Pro",
+          "Business"
+        ],
+        "evidence": "mirror_only_unverified_tail"
+      },
+      "annotated_text_sha256": "e08febb085e2aa81ad87b925448a5993fbdaad40bc0e18d216a63d7bb73f8940",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2125784147889393806&lang=en&token=0",
+      "source_quality_flags": [
+        "note_tweet_preview_full_tail_unverified"
+      ],
+      "evaluation_exclusion_reasons": [
+        "label_needs_missing_text",
+        "long_form_tail_not_verified"
+      ],
+      "gold_eligible_without_further_review": false,
+      "verified_relations": []
+    },
+    {
+      "id": "2125853628250599730",
+      "url": "https://x.com/thsottiaux/status/2125853628250599730",
+      "at": "2026-11-26T07:26:16.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "banked",
+          "phase": "available",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly states that the banked reset is online, indicating availability rather than automatic replenishment.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2125853628250599730&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2127647342405054646",
+      "url": "https://x.com/thsottiaux/status/2127647342405054646",
+      "at": "2026-12-01T06:13:50.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "global",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Explicitly announces a global reset for the following day at an approximate time.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "d9425fa3943bbad5b13749d6027ddd0e004d283522e93b173970d8bf04dcba48",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2127647342405054646&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    },
+    {
+      "id": "2127987172976529572",
+      "url": "https://x.com/thsottiaux/status/2127987172976529572",
+      "at": "2026-12-02T04:44:12.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "previous_event"
+        },
+        {
+          "reset_type": "unknown",
+          "phase": "announced",
+          "event_role": "future"
+        }
+      ],
+      "note": "Concludes a prior propagation and separately promises another reset tomorrow. Preserve both events and do not overwrite the past completion with the new schedule.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "0d6db50f7534c9037ad24e038f428d7a1ca9b8d745ec2b0b8dc88f119f5c202f",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2127987172976529572&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": [
+        {
+          "relation": "quote",
+          "target_id": "2127647342405054646",
+          "target_author": "thsottiaux",
+          "target_url": "https://x.com/thsottiaux/status/2127647342405054646",
+          "target_visible_text_sha256": "d9425fa3943bbad5b13749d6027ddd0e004d283522e93b173970d8bf04dcba48",
+          "verification": "official_syndication_metadata",
+          "evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2127987172976529572&lang=en&token=0"
+        }
+      ]
+    },
+    {
+      "id": "2128395632465576043",
+      "url": "https://x.com/thsottiaux/status/2128395632465576043",
+      "at": "2026-12-03T07:47:17.000Z",
+      "relevance": "affirmative",
+      "text_only_event_signals": [
+        {
+          "reset_type": "unknown",
+          "phase": "completed",
+          "event_role": "current"
+        }
+      ],
+      "note": "Explicitly reports reset completion through a dot, but the text alone does not identify direct versus banked subtype or prove impact on every account.",
+      "annotation_confidence": "high",
+      "annotated_text_sha256": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
+      "annotation_evidence_kind": "primary_syndication",
+      "annotation_evidence_url": "https://cdn.syndication.twimg.com/tweet-result?id=2128395632465576043&lang=en&token=0",
+      "source_quality_flags": [],
+      "evaluation_exclusion_reasons": [],
+      "gold_eligible_without_further_review": true,
+      "verified_relations": []
+    }
+  ]
+}

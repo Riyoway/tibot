@@ -31,5 +31,12 @@
   "embed.status_completed": "完了",
   "embed.translate_button": "翻訳",
   "embed.sample_title": "最新投稿のサンプル",
-  "embed.sampled_time": "取得日時"
+  "embed.sampled_time": "取得日時",
+  "embed.status_announced": "予告",
+  "embed.status_in_progress": "反映中",
+  "embed.status_available": "配布済み・使用可能",
+  "embed.status_unknown": "未確認",
+  "embed.reset_updates": "リセット状況",
+  "embed.reset_context": "文脈",
+  "embed.linked_announcement": "関連する告知"
 }

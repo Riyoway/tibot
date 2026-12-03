@@ -15,6 +15,12 @@ class Post:
     canonical_id: str = ""
     is_reply: bool = False
     source: str = "x"
+    reply_to_id: str = ""
+    quoted_post_id: str = ""
+    # Derived only from observed same-author references, never time proximity.
+    # Scalar defaults keep old outbox JSON and translation-cache keys compatible.
+    reset_context_id: str = ""
+    reset_context_type: str = ""
 
     @property
     def key(self) -> str:

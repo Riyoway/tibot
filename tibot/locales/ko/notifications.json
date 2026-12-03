@@ -31,5 +31,12 @@
   "embed.status_completed": "완료",
   "embed.translate_button": "번역",
   "embed.sample_title": "최신 게시물 샘플",
-  "embed.sampled_time": "조회 시간"
+  "embed.sampled_time": "조회 시간",
+  "embed.status_announced": "예고",
+  "embed.status_in_progress": "반영 중",
+  "embed.status_available": "지급됨 · 사용 가능",
+  "embed.status_unknown": "미확인",
+  "embed.reset_updates": "리셋 현황",
+  "embed.reset_context": "관련 게시물",
+  "embed.linked_announcement": "관련 공지"
 }

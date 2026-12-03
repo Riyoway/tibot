@@ -64,6 +64,15 @@ def _chronological(posts: list[Post]) -> list[Post]:
     )
 
 
+def _reference_id(references: list[dict[str, Any]], kind: str) -> str:
+    ids = {
+        _id(ref.get("id"), "referenced post ID") for ref in references if ref.get("type") == kind
+    }
+    if len(ids) > 1:
+        raise SourceError("X returned ambiguous post references.")
+    return next(iter(ids), "")
+
+
 class XSource:
     """Monitor the author's timeline, including replies and quote commentary."""
 
@@ -108,6 +117,7 @@ class XSource:
             # Generated current API schemas use these names. The integration
             # guide still uses legacy names, supported by the fallback below.
             query["post.fields"] = "created_at,lang,note_post"
+            query["expansions"] = "author_id,referenced_posts,edit_history_post_ids"
         else:
             query["tweet.fields"] = (
                 "author_id,created_at,lang,note_tweet,referenced_tweets,edit_history_tweet_ids"
@@ -162,6 +172,8 @@ class XSource:
             is_reply=any(ref.get("type") == "replied_to" for ref in references)
             or bool(item.get("in_reply_to_user_id")),
             source=self.name,
+            reply_to_id=_reference_id(references, "replied_to"),
+            quoted_post_id=_reference_id(references, "quoted"),
         )
 
     def fetch(
@@ -322,6 +334,11 @@ class TrackerSource:
                 canonical_id=post_id,
                 is_reply=reply,
                 source=self.name,
+                reply_to_id=(
+                    _id(item["in_reply_to_tweet_id"], "tracker parent post ID")
+                    if item.get("in_reply_to_tweet_id") is not None
+                    else ""
+                ),
             )
         state = dict(metadata)
         state.update(

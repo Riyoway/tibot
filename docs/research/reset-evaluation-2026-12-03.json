@@ -1,0 +1,1618 @@
+{
+  "classifier_sha256": "f3c7258f9155117a462ed553d1a80709747c1a8c364227eb1f70a8ed753d4427",
+  "scope": "Known type/phase pairs in complete primary own text; no linked-context inference.",
+  "interpretation": "Regression comparison, not production precision/recall. Review disagreements and annotation uncertainty.",
+  "annotated_posts": 135,
+  "evaluated_posts": 99,
+  "exact_event_sets": 96,
+  "posts_with_missed_pairs": 3,
+  "posts_with_unexpected_pairs": 0,
+  "skipped": [
+    {
+      "id": "2029308599835738218",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2031605592352313567",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2039248564967424483",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2041655710346572085",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2044943514832871564",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2055446089957036402",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2067399435009622521",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2071381664853319742",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2071740419030053227",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2075641131002700120",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2075820987833274448",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2076418567143408112",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2077114635308986427",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2077607697487188198",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2079609157934886975",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2081899343091843463",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2082317452755751098",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2087706104814023111",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2090766694897619318",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2091407991736332689",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2093014447833116908",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2093551005711679557",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2093801758665715784",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2096035437299237298",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2097043464538264003",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2098612714704891959",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2102463847714247142",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2107676072871600470",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2111492673890824348",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2112432076767289678",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2115850175868727621",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2116692529970311254",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2117035794678546764",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2120410006273380750",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2125299248782778588",
+      "reason": "provisional_annotation"
+    },
+    {
+      "id": "2125784147889393806",
+      "reason": "provisional_annotation"
+    }
+  ],
+  "results": [
+    {
+      "id": "1968163721034994139",
+      "url": "https://x.com/thsottiaux/status/1968163721034994139",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "1986166501435711936",
+      "url": "https://x.com/thsottiaux/status/1986166501435711936",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "1992370994028388670",
+      "url": "https://x.com/thsottiaux/status/1992370994028388670",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "1995988609896513743",
+      "url": "https://x.com/thsottiaux/status/1995988609896513743",
+      "expected": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2001114683047317723",
+      "url": "https://x.com/thsottiaux/status/2001114683047317723",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2002137269134819610",
+      "url": "https://x.com/thsottiaux/status/2002137269134819610",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2004100061933064395",
+      "url": "https://x.com/thsottiaux/status/2004100061933064395",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2028649088594436225",
+      "url": "https://x.com/thsottiaux/status/2028649088594436225",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2030474136024400173",
+      "url": "https://x.com/thsottiaux/status/2030474136024400173",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2031216405266481489",
+      "url": "https://x.com/thsottiaux/status/2031216405266481489",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2037346989244096581",
+      "url": "https://x.com/thsottiaux/status/2037346989244096581",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2042299371602264319",
+      "url": "https://x.com/thsottiaux/status/2042299371602264319",
+      "expected": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2046367145588916687",
+      "url": "https://x.com/thsottiaux/status/2046367145588916687",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2048997818673537399",
+      "url": "https://x.com/thsottiaux/status/2048997818673537399",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2055707616605835333",
+      "url": "https://x.com/thsottiaux/status/2055707616605835333",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2056851041132696025",
+      "url": "https://x.com/thsottiaux/status/2056851041132696025",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2058280452851638313",
+      "url": "https://x.com/thsottiaux/status/2058280452851638313",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2061106703446450392",
+      "url": "https://x.com/thsottiaux/status/2061106703446450392",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2062329981548802523",
+      "url": "https://x.com/thsottiaux/status/2062329981548802523",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2070653282440405046",
+      "url": "https://x.com/thsottiaux/status/2070653282440405046",
+      "expected": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2075330198887940337",
+      "url": "https://x.com/thsottiaux/status/2075330198887940337",
+      "expected": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2076735790567338203",
+      "url": "https://x.com/thsottiaux/status/2076735790567338203",
+      "expected": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2078320950488297917",
+      "url": "https://x.com/thsottiaux/status/2078320950488297917",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [],
+      "exact_match": false,
+      "missed": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "unexpected": []
+    },
+    {
+      "id": "2081096447718723984",
+      "url": "https://x.com/thsottiaux/status/2081096447718723984",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2081940052154933696",
+      "url": "https://x.com/thsottiaux/status/2081940052154933696",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2083378916203343920",
+      "url": "https://x.com/thsottiaux/status/2083378916203343920",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2083395449814229287",
+      "url": "https://x.com/thsottiaux/status/2083395449814229287",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2086188036493344823",
+      "url": "https://x.com/thsottiaux/status/2086188036493344823",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2086189414292865249",
+      "url": "https://x.com/thsottiaux/status/2086189414292865249",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2086972802457063486",
+      "url": "https://x.com/thsottiaux/status/2086972802457063486",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2086972933566857393",
+      "url": "https://x.com/thsottiaux/status/2086972933566857393",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2090964822422949999",
+      "url": "https://x.com/thsottiaux/status/2090964822422949999",
+      "expected": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2091412393368945027",
+      "url": "https://x.com/thsottiaux/status/2091412393368945027",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2091688655828246890",
+      "url": "https://x.com/thsottiaux/status/2091688655828246890",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2091709346371838240",
+      "url": "https://x.com/thsottiaux/status/2091709346371838240",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2092311059197808936",
+      "url": "https://x.com/thsottiaux/status/2092311059197808936",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2094144275957350900",
+      "url": "https://x.com/thsottiaux/status/2094144275957350900",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2094251180121854309",
+      "url": "https://x.com/thsottiaux/status/2094251180121854309",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2094252447271366730",
+      "url": "https://x.com/thsottiaux/status/2094252447271366730",
+      "expected": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2095370639892955269",
+      "url": "https://x.com/thsottiaux/status/2095370639892955269",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2095651088502591861",
+      "url": "https://x.com/thsottiaux/status/2095651088502591861",
+      "expected": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2095979536043401428",
+      "url": "https://x.com/thsottiaux/status/2095979536043401428",
+      "expected": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2097174560412246215",
+      "url": "https://x.com/thsottiaux/status/2097174560412246215",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2097183639356489952",
+      "url": "https://x.com/thsottiaux/status/2097183639356489952",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2097752790177370535",
+      "url": "https://x.com/thsottiaux/status/2097752790177370535",
+      "expected": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "actual": [],
+      "exact_match": false,
+      "missed": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "unexpected": []
+    },
+    {
+      "id": "2098685367058612394",
+      "url": "https://x.com/thsottiaux/status/2098685367058612394",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2100121084817502216",
+      "url": "https://x.com/thsottiaux/status/2100121084817502216",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2101920928070562029",
+      "url": "https://x.com/thsottiaux/status/2101920928070562029",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2102254445082116335",
+      "url": "https://x.com/thsottiaux/status/2102254445082116335",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2103375711797211460",
+      "url": "https://x.com/thsottiaux/status/2103375711797211460",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2103637477760311522",
+      "url": "https://x.com/thsottiaux/status/2103637477760311522",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2103911959544610829",
+      "url": "https://x.com/thsottiaux/status/2103911959544610829",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2103963215885701493",
+      "url": "https://x.com/thsottiaux/status/2103963215885701493",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2105672058269212820",
+      "url": "https://x.com/thsottiaux/status/2105672058269212820",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2105843926221660585",
+      "url": "https://x.com/thsottiaux/status/2105843926221660585",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2106131810921136451",
+      "url": "https://x.com/thsottiaux/status/2106131810921136451",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2106233145163141249",
+      "url": "https://x.com/thsottiaux/status/2106233145163141249",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2106239435461579088",
+      "url": "https://x.com/thsottiaux/status/2106239435461579088",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2106845241357824205",
+      "url": "https://x.com/thsottiaux/status/2106845241357824205",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2107578625419866469",
+      "url": "https://x.com/thsottiaux/status/2107578625419866469",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2107913674593644711",
+      "url": "https://x.com/thsottiaux/status/2107913674593644711",
+      "expected": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2107913738791596286",
+      "url": "https://x.com/thsottiaux/status/2107913738791596286",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2108040921044639779",
+      "url": "https://x.com/thsottiaux/status/2108040921044639779",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2108084615349170480",
+      "url": "https://x.com/thsottiaux/status/2108084615349170480",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109045220411351517",
+      "url": "https://x.com/thsottiaux/status/2109045220411351517",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109045392684032299",
+      "url": "https://x.com/thsottiaux/status/2109045392684032299",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109090080497508356",
+      "url": "https://x.com/thsottiaux/status/2109090080497508356",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109132167112782291",
+      "url": "https://x.com/thsottiaux/status/2109132167112782291",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109812216212099456",
+      "url": "https://x.com/thsottiaux/status/2109812216212099456",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109812360596865224",
+      "url": "https://x.com/thsottiaux/status/2109812360596865224",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109873287853707513",
+      "url": "https://x.com/thsottiaux/status/2109873287853707513",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2109892247580000595",
+      "url": "https://x.com/thsottiaux/status/2109892247580000595",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2110595484180214059",
+      "url": "https://x.com/thsottiaux/status/2110595484180214059",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2110595554036400151",
+      "url": "https://x.com/thsottiaux/status/2110595554036400151",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2110618732666257557",
+      "url": "https://x.com/thsottiaux/status/2110618732666257557",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2110971985417441512",
+      "url": "https://x.com/thsottiaux/status/2110971985417441512",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2111492738025959922",
+      "url": "https://x.com/thsottiaux/status/2111492738025959922",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2111566005684289735",
+      "url": "https://x.com/thsottiaux/status/2111566005684289735",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2111918768733753664",
+      "url": "https://x.com/thsottiaux/status/2111918768733753664",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2113162277688070445",
+      "url": "https://x.com/thsottiaux/status/2113162277688070445",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2113162413008884099",
+      "url": "https://x.com/thsottiaux/status/2113162413008884099",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2113492187770175603",
+      "url": "https://x.com/thsottiaux/status/2113492187770175603",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2113492502355562875",
+      "url": "https://x.com/thsottiaux/status/2113492502355562875",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2114200152701575656",
+      "url": "https://x.com/thsottiaux/status/2114200152701575656",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2114200291319124163",
+      "url": "https://x.com/thsottiaux/status/2114200291319124163",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2114237083652882932",
+      "url": "https://x.com/thsottiaux/status/2114237083652882932",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2114588174249071102",
+      "url": "https://x.com/thsottiaux/status/2114588174249071102",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2115273064481218829",
+      "url": "https://x.com/thsottiaux/status/2115273064481218829",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2115273253711409208",
+      "url": "https://x.com/thsottiaux/status/2115273253711409208",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2115330127886463244",
+      "url": "https://x.com/thsottiaux/status/2115330127886463244",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2115588390414581916",
+      "url": "https://x.com/thsottiaux/status/2115588390414581916",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2116405414921384099",
+      "url": "https://x.com/thsottiaux/status/2116405414921384099",
+      "expected": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2116942192497533418",
+      "url": "https://x.com/thsottiaux/status/2116942192497533418",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2120410480204525936",
+      "url": "https://x.com/thsottiaux/status/2120410480204525936",
+      "expected": [],
+      "actual": [],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2120999993079451919",
+      "url": "https://x.com/thsottiaux/status/2120999993079451919",
+      "expected": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2125853628250599730",
+      "url": "https://x.com/thsottiaux/status/2125853628250599730",
+      "expected": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "actual": [
+        [
+          "banked",
+          "available"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2127647342405054646",
+      "url": "https://x.com/thsottiaux/status/2127647342405054646",
+      "expected": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "actual": [
+        [
+          "global",
+          "announced"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    },
+    {
+      "id": "2127987172976529572",
+      "url": "https://x.com/thsottiaux/status/2127987172976529572",
+      "expected": [
+        [
+          "unknown",
+          "announced"
+        ],
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "announced"
+        ]
+      ],
+      "exact_match": false,
+      "missed": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "unexpected": []
+    },
+    {
+      "id": "2128395632465576043",
+      "url": "https://x.com/thsottiaux/status/2128395632465576043",
+      "expected": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "actual": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ],
+      "exact_match": true,
+      "missed": [],
+      "unexpected": []
+    }
+  ]
+}

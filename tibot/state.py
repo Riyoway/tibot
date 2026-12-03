@@ -8,17 +8,28 @@ import sqlite3
 import time
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
 from .models import Batch, PendingDeliveryRecord, Post, SourceStateRecord, Translation
+from .reset_context import CONTEXT_MAX_AGE, CONTEXT_MAX_POSTS, bind_reset_context, post_analysis
 
 
 def matches(text: str, keywords: tuple[str, ...]) -> bool:
     folded = text.casefold()
     return any(term.casefold() in folded for term in keywords if term)
+
+
+def matches_post(post: Post, keywords: tuple[str, ...]) -> bool:
+    if matches(post.text, keywords):
+        return True
+    # Existing custom keywords remain literal. The default reset monitor can
+    # also recognize an unambiguous linked update or a short banked grant.
+    return any(term.casefold() == "reset" for term in keywords) and any(
+        signal.phase != "unknown" for signal in post_analysis(post).signals
+    )
 
 
 def post_epoch(post: Post) -> float:
@@ -93,6 +104,13 @@ class State:
                 PRIMARY KEY(channel_id, post_key)
             );
             CREATE INDEX IF NOT EXISTS pending_delivery ON deliveries(channel_id, status, retry_at);
+            CREATE TABLE IF NOT EXISTS observed_posts (
+                source_key TEXT NOT NULL,
+                post_id TEXT NOT NULL,
+                post_json TEXT NOT NULL,
+                posted_at REAL NOT NULL,
+                PRIMARY KEY(source_key, post_id)
+            );
             CREATE TABLE IF NOT EXISTS delivery_limits (
                 channel_id TEXT PRIMARY KEY,
                 not_before REAL NOT NULL
@@ -114,6 +132,72 @@ class State:
             return {"initialized": False, "cursor": None, "metadata": {}, "baseline_at": None}
         return cast(SourceStateRecord, {**dict(row), "metadata": json.loads(row["metadata"])})
 
+    def contextual_posts(self, source_key: str, posts: list[Post], now: float) -> list[Post]:
+        """Cache source observations inside the caller's ingestion transaction."""
+        for post in posts:
+            raw_post = replace(post, reset_context_id="", reset_context_type="")
+            self.db.execute(
+                """
+                INSERT INTO observed_posts VALUES (?, ?, ?, ?)
+                ON CONFLICT(source_key, post_id) DO UPDATE SET
+                    post_json=excluded.post_json, posted_at=excluded.posted_at
+                """,
+                (
+                    source_key,
+                    post.id,
+                    json.dumps(asdict(raw_post), ensure_ascii=False),
+                    post_epoch(post),
+                ),
+            )
+        self.db.execute(
+            "DELETE FROM observed_posts WHERE source_key=? AND posted_at<?",
+            (source_key, now - CONTEXT_MAX_AGE),
+        )
+        self.db.execute(
+            """
+            DELETE FROM observed_posts WHERE source_key=? AND post_id NOT IN (
+                SELECT post_id FROM observed_posts WHERE source_key=?
+                ORDER BY posted_at DESC, post_id DESC LIMIT ?
+            )
+            """,
+            (source_key, source_key, CONTEXT_MAX_POSTS),
+        )
+        observed = {
+            row["post_id"]: Post(**json.loads(row["post_json"]))
+            for row in self.db.execute(
+                "SELECT post_id, post_json FROM observed_posts WHERE source_key=?", (source_key,)
+            )
+        }
+        return [bind_reset_context(post, observed) for post in posts]
+
+    def refresh_pending_post(self, channel_id: str, post: Post, raw: str) -> None:
+        """Refresh an edit or newly resolved context without replaying sent rows."""
+        existing = self.db.execute(
+            "SELECT post_json, status FROM deliveries WHERE channel_id=? AND post_key=?",
+            (channel_id, post.key),
+        ).fetchone()
+        if existing is None or existing["status"] != "pending":
+            return
+        previous = Post(**json.loads(existing["post_json"]))
+        edited = int(post.id) > int(previous.id)
+        context_changed = post.id == previous.id and (
+            post.reset_context_id,
+            post.reset_context_type,
+        ) != (previous.reset_context_id, previous.reset_context_type)
+        if not edited and not context_changed:
+            return
+        # A context-only improvement does not require translating the same body
+        # again. A changed source body or edit invalidates the old translation.
+        clear_translation = edited or post.text != previous.text
+        self.db.execute(
+            """
+            UPDATE deliveries SET post_json=?,
+                translation_json=CASE WHEN ? THEN NULL ELSE translation_json END
+            WHERE channel_id=? AND post_key=? AND status='pending'
+            """,
+            (raw, clear_translation, channel_id, post.key),
+        )
+
     def ingest(
         self,
         source_key: str,
@@ -129,8 +213,8 @@ class State:
             source = self.source(source_key)
             initial = not source["initialized"]
             baseline = now if initial else cast(float, source["baseline_at"])
-            for post in batch.posts:
-                if not matches(post.text, keywords):
+            for post in self.contextual_posts(source_key, batch.posts, now):
+                if not matches_post(post, keywords):
                     continue
                 # A curated feed can introduce an old item later. Do not turn
                 # that into a false "new post" alert following a cold start.
@@ -151,23 +235,9 @@ class State:
                 )
                 queued += int(inserted.rowcount == 1 and status == "pending")
                 if inserted.rowcount == 0 and status == "pending":
-                    existing = self.db.execute(
-                        """
-                        SELECT post_json, status FROM deliveries
-                        WHERE channel_id=? AND post_key=?
-                        """,
-                        (channel_id, post.key),
-                    ).fetchone()
-                    if existing["status"] == "pending" and int(post.id) > int(
-                        json.loads(existing["post_json"])["id"]
-                    ):
-                        self.db.execute(
-                            """
-                            UPDATE deliveries SET post_json=?, translation_json=NULL
-                            WHERE channel_id=? AND post_key=?
-                            """,
-                            (json.dumps(asdict(post), ensure_ascii=False), channel_id, post.key),
-                        )
+                    self.refresh_pending_post(
+                        channel_id, post, json.dumps(asdict(post), ensure_ascii=False)
+                    )
             self.db.execute(
                 """
                 INSERT INTO sources

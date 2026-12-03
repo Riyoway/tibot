@@ -140,9 +140,76 @@ class DeliveryTests(unittest.TestCase):
         )
         embed = payload["embeds"][0]
         self.assertEqual(embed["title"], "Global reset")
-        self.assertFalse(
-            any(field["name"] == text("embed.reset_status", "ja") for field in embed["fields"])
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(
+            fields[text("embed.reset_status", "ja")], text("embed.status_announced", "ja")
         )
+
+    def test_distinct_actions_keep_their_own_phases_in_all_locales(self):
+        for language in ("en", "ja", "ko", "zh-CN", "zh-TW"):
+            with self.subTest(language=language):
+                embed = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(
+                        self.post,
+                        text="The global reset is done. One banked reset will be added tomorrow.",
+                    ),
+                    Translation("", "none"),
+                    language=language,
+                )["embeds"][0]
+                fields = {field["name"]: field["value"] for field in embed["fields"]}
+                updates = fields[text("embed.reset_updates", language)]
+                self.assertIn(
+                    text("embed.reset_global", language)
+                    + "｜"
+                    + text("embed.status_completed", language),
+                    updates,
+                )
+                self.assertIn(
+                    text("embed.reset_banked", language)
+                    + "｜"
+                    + text("embed.status_announced", language),
+                    updates,
+                )
+                self.assertNotIn(text("embed.reset_status", language), fields)
+
+    def test_banked_availability_and_linked_context_are_visible(self):
+        embed = DiscordNotifier(config(), FakeHTTP()).build_payload(
+            replace(
+                self.post,
+                text="All propagated.",
+                reset_context_id="12345",
+                reset_context_type="banked",
+            ),
+            Translation("", "none"),
+            ping=False,
+        )["embeds"][0]
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(embed["title"], "Banked reset")
+        self.assertEqual(fields["Status"], "Available to use")
+        self.assertIn("https://x.com/thsottiaux/status/12345", fields["Context"])
+
+    def test_multiple_events_and_context_fit_with_long_translation(self):
+        for language in ("ja", "ko", "zh-CN", "zh-TW"):
+            with self.subTest(language=language):
+                payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(
+                        self.post,
+                        text=(
+                            "Global reset is done. Banked reset is available. Another global reset tomorrow. "
+                            + "😀" * 5000
+                        ),
+                        reset_context_id="12345",
+                        reset_context_type="global",
+                        source="tracker",
+                        is_reply=True,
+                    ),
+                    Translation("😀" * 5000, "mymemory", target_language=language),
+                    language=language,
+                    detected_at=1234567890,
+                )
+                from tibot.delivery import _embed_units
+
+                self.assertLessEqual(_embed_units(payload["embeds"]), 6000)
 
     def test_translation_cannot_change_reset_category(self):
         for original, expected in (

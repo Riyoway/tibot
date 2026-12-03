@@ -1,0 +1,297 @@
+{
+  "notice": "Short, verified original excerpts; expected labels apply to these excerpts. Full-post research and uncertain cases are recorded separately in docs/research. These are selected regressions, not a random accuracy benchmark.",
+  "posts": [
+    {
+      "id": "2127647342405054646",
+      "url": "https://x.com/thsottiaux/status/2127647342405054646",
+      "text": "Global reset tomorrow around 4pm PST. We're so back",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "d9425fa3943bbad5b13749d6027ddd0e004d283522e93b173970d8bf04dcba48",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "announced"
+        ]
+      ]
+    },
+    {
+      "id": "2128395632465576043",
+      "url": "https://x.com/thsottiaux/status/2128395632465576043",
+      "text": "My dot just confirmed that the reset is done",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "2a31b1ea7d1bd1922d9a7b235fda6e96f592e4a7483e4ac67a5342118203c0a1",
+      "expected_type": "unknown",
+      "expected_events": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "id": "2125853628250599730",
+      "url": "https://x.com/thsottiaux/status/2125853628250599730",
+      "text": "Banked reset is online",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "ce2ea9d5f705da2ccf89e50ef821d24cc4d4fe831179d1cae1a67d409177f6cc",
+      "expected_type": "banked",
+      "expected_events": [
+        [
+          "banked",
+          "available"
+        ]
+      ]
+    },
+    {
+      "id": "2109812360596865224",
+      "url": "https://x.com/thsottiaux/status/2109812360596865224",
+      "text": "Global reset landing by EOD PST time. Enjoy",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "b91707f3032cf867bff652256672ebdf2845b99bf09cf0e2898cdac65d23bb7b",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "announced"
+        ]
+      ]
+    },
+    {
+      "id": "2109045392684032299",
+      "url": "https://x.com/thsottiaux/status/2109045392684032299",
+      "text": "Global reset by EOD. May the tokens do good things for you.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "ffc17aa008c3eb1b166eaac808dd44a5c203e6035fae3f42d71ac685ba1458cd",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "announced"
+        ]
+      ]
+    },
+    {
+      "id": "2109132167112782291",
+      "url": "https://x.com/thsottiaux/status/2109132167112782291",
+      "text": "Put the reset in the bag. All propagated.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "dc80e3a7abbf06f3471a9b05ab48b47f68de755a2d9d74c286a72a2f2b0c7d94",
+      "expected_type": "unknown",
+      "expected_events": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "id": "2097174560412246215",
+      "url": "https://x.com/thsottiaux/status/2097174560412246215",
+      "text": "All reset for everyone. Enjoy the week with Astra.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "a7b576705246ef1d4e3c09602bdb460de0168014c34ffac206d3f599c5055554",
+      "expected_type": "unknown",
+      "expected_events": [
+        [
+          "unknown",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "id": "2120410480204525936",
+      "url": "https://x.com/thsottiaux/status/2120410480204525936",
+      "text": "Thursday is feeling codexy to me. Perhaps also a good time for a banked reset.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "34396f550d7d1ad921fed48ceaba451d5a7fa02fe79042947e73880805bce6e5",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2116942192497533418",
+      "url": "https://x.com/thsottiaux/status/2116942192497533418",
+      "text": "@TokenGremlin I demand a banked reset",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "18d32573374ee1b5291cb300fde14c9edb2485dfdd2dd4495793ad9654f7060b",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2095370639892955269",
+      "url": "https://x.com/thsottiaux/status/2095370639892955269",
+      "text": "@melvindvivas Which Codex reset?",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "4c9db8d891e14bd42e0b65b98812eb179b30934eb1567f2ce39cba6c71e2f4fd",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2111566005684289735",
+      "url": "https://x.com/thsottiaux/status/2111566005684289735",
+      "text": "Done",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2086972802457063486",
+      "url": "https://x.com/thsottiaux/status/2086972802457063486",
+      "text": "Hi.\n\nIt is done.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "c0eb3254511e441361b5170a8e8b1701cb3123cec407bf0881d3e4396edffdee",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2108040921044639779",
+      "url": "https://x.com/thsottiaux/status/2108040921044639779",
+      "text": "Confirmed landed across all accounts. How are we doing so far?",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "10da2baa37f59d9498a822b75553561659deb7228ea360c2290e4671ad65fc64",
+      "expected_type": "unknown",
+      "expected_events": []
+    },
+    {
+      "id": "2107913674593644711",
+      "url": "https://x.com/thsottiaux/status/2107913674593644711",
+      "text": "Loading a banked reset in everyone's paid accounts.",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "38ed184e49e4ecc06b346bb520c03ab99c2f259daefc162170bc582a8f11d3d8",
+      "expected_type": "banked",
+      "expected_events": [
+        [
+          "banked",
+          "in_progress"
+        ]
+      ]
+    },
+    {
+      "id": "2028649088594436225",
+      "url": "https://x.com/thsottiaux/status/2028649088594436225",
+      "text": "Team will reset rate limits",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "efeac9093f4eaf2fad31bcadd24736c8261826174c5d19c56702c3ed5482ae4b",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "announced"
+        ]
+      ]
+    },
+    {
+      "id": "2031216405266481489",
+      "url": "https://x.com/thsottiaux/status/2031216405266481489",
+      "text": "we will be reseting rate limits in a bit.",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "971da112efe9d948a462fdf005e3b2a364bc53c9af0f5ca3b6b77fa6a1a72ed4",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "announced"
+        ]
+      ]
+    },
+    {
+      "id": "2031605592352313567",
+      "url": "https://x.com/thsottiaux/status/2031605592352313567",
+      "text": "Reset button pressed, should see it in a bit",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "bc6b062b32b085307ce98c351f49693feb91a39d68cf2a194f29613f1b5e13d8",
+      "expected_type": "unknown",
+      "expected_events": [
+        [
+          "unknown",
+          "in_progress"
+        ]
+      ]
+    },
+    {
+      "id": "2090964822422949999",
+      "url": "https://x.com/thsottiaux/status/2090964822422949999",
+      "text": "The banked reset has landed, I repeat, the banked reset has landed. Have an amazing weekend.",
+      "input_kind": "complete_primary_text",
+      "source_text_sha256": "636e1b7fdf3bc6d12f6be2a3d5045fc74f0dd72d8a9083212564a13beddd3963",
+      "expected_type": "banked",
+      "expected_events": [
+        [
+          "banked",
+          "available"
+        ]
+      ]
+    },
+    {
+      "id": "2071381664853319742",
+      "url": "https://x.com/thsottiaux/status/2071381664853319742",
+      "text": "I have reset everyone's Codex usage limits. This is a hard reset given some users had stacked up to three banked resets already",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "760f2ee0cd29042805f8013077801c4b043ffbfe945ad78848ec41f9a6eca0db",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "id": "2061106703446450392",
+      "url": "https://x.com/thsottiaux/status/2061106703446450392",
+      "text": "The Codex usage limits have been reset for all paid ChatGPT subscriptions.",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "6f93508b48185a8fcb87e7ec9008a415e2c996fc022e7ffac2886a0fb811d236",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "id": "2076735790567338203",
+      "url": "https://x.com/thsottiaux/status/2076735790567338203",
+      "text": "We have added a banked reset to everyone's account to celebrate the milestone.",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "f638ffa6e99f648e95a6b2cc1e3f345a846aa19f7eba1738f175625a8c83ed9c",
+      "expected_type": "banked",
+      "expected_events": [
+        [
+          "banked",
+          "available"
+        ]
+      ]
+    },
+    {
+      "id": "2048997818673537399",
+      "url": "https://x.com/thsottiaux/status/2048997818673537399",
+      "text": "I have reset Codex rate limits for ALL paid plans",
+      "input_kind": "verbatim_primary_excerpt",
+      "source_text_sha256": "bb4ead38db8e45fc013c6f8a161f60e0f8ae9b479b092f3147ff7466eeea713c",
+      "expected_type": "global",
+      "expected_events": [
+        [
+          "global",
+          "completed"
+        ]
+      ]
+    }
+  ],
+  "linked_cases": [
+    {
+      "child_id": "2109132167112782291",
+      "quoted_post_id": "2109045392684032299",
+      "expected_type": "global",
+      "expected_phase": "completed"
+    },
+    {
+      "child_id": "2108040921044639779",
+      "quoted_post_id": "2107913674593644711",
+      "expected_type": "banked",
+      "expected_phase": "available"
+    }
+  ]
+}

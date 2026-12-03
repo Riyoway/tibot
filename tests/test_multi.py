@@ -147,7 +147,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("<t:120:F>", payload["embeds"][0]["fields"][0]["value"])
             self.assertIn("<t:130:R>", payload["embeds"][0]["fields"][1]["value"])
             self.assertIn("timestamp", payload["embeds"][0])
-            self.assertEqual(payload["embeds"][0]["title"], "Tibo｜Reset-related post")
+            self.assertEqual(payload["embeds"][0]["title"], "Reset-related post")
             self.assertEqual(len(payload["embeds"]), 1)
         await self.runner.ghost_step()
         call = self.http.request_json.call_args
@@ -163,6 +163,20 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.state.ghosts(), [])
         self.assertEqual(self.state.pending(CHANNEL), [])
         self.assertEqual(self.state.pending(DM), [])
+
+    async def test_sample_nonce_is_unique_and_post_survives_restart(self):
+        value = post(120, id="200")
+        translation = Translation("", "none", target_language="en")
+        live = self.runner.payload(CHANNEL, value, translation, 130)
+        sample = self.runner.payload(CHANNEL, value, translation, 130, sample=True)
+        other = self.runner.payload(CHANNEL, value, translation, 130, sample=True)
+        self.assertNotEqual(live["nonce"], sample["nonce"])
+        self.assertNotEqual(sample["nonce"], other["nonce"])
+        await self.runner.send_embed(CHANNEL, value, translation, 130, sample=True)
+        self.state.close()
+        self.state = Routes(Path(self.tmp.name))
+        self.assertEqual(self.state.notification_post(CHANNEL, MID), value)
+        self.assertIsNone(self.state.notification_post(DM, MID))
 
     async def test_japanese_channel_and_dm_share_one_translation(self):
         self.state.set_channel_language(CHANNEL, "ja")
@@ -251,9 +265,9 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
             call.args[1].split("/")[-2]: call.kwargs["json_body"]
             for call in self.http.request_json.call_args_list
         }
-        self.assertEqual(bodies[CHANNEL]["embeds"][0]["title"], "Tibo｜reset関連の投稿")
+        self.assertEqual(bodies[CHANNEL]["embeds"][0]["title"], "リセット関連の投稿")
         self.assertEqual(len(bodies[CHANNEL]["embeds"]), 2)
-        self.assertEqual(bodies[DM]["embeds"][0]["title"], "Tibo｜Reset-related post")
+        self.assertEqual(bodies[DM]["embeds"][0]["title"], "Reset-related post")
         self.assertEqual(len(bodies[DM]["embeds"]), 1)
         self.assertNotIn("明日リセット", str(bodies[DM]))
 
@@ -309,7 +323,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.state.pending(CHANNEL), [])
         self.assertEqual(self.translator.translate.call_count, 1)
         payload = self.http.request_json.call_args.kwargs["json_body"]
-        self.assertEqual(payload["embeds"][0]["title"], "Tibo｜Reset-related post")
+        self.assertEqual(payload["embeds"][0]["title"], "Reset-related post")
         self.assertEqual(len(payload["embeds"]), 1)
 
     async def test_sample_language_override_is_independent_of_route(self):
@@ -317,7 +331,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         payload = self.runner.payload(
             CHANNEL, post(120), Translation("日本語", "demo"), 130, language="en"
         )
-        self.assertEqual(payload["embeds"][0]["title"], "Tibo｜Reset-related post")
+        self.assertEqual(payload["embeds"][0]["title"], "Reset-related post")
         self.assertEqual(len(payload["embeds"]), 1)
 
     async def test_no_ghost_if_unsubscribed_before_send(self):

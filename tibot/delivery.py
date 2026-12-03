@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import time
 from datetime import UTC, datetime
 from typing import Any
 
@@ -26,7 +27,9 @@ MAX_MENTIONS_PER_KIND = 100
 ORIGINAL_EXCERPT_UNITS = 2600
 TRANSLATED_EXCERPT_UNITS = 2850
 DETECTION_METADATA_RESERVE_UNITS = 200
-EMBED_COLOR = 0x2563EB
+EMBED_COLOR = 0x5865F2
+SAMPLE_COLOR = 0x747F8D
+TRANSLATE_CUSTOM_ID = "tibot:translate:v1"
 
 
 def utf16_length(text: str) -> int:
@@ -77,7 +80,7 @@ def _post_timestamp(value: str, language: str) -> tuple[str, str | None]:
 
 
 def _notification_fields(
-    post: Post, language: str, detected_at: float | None
+    post: Post, language: str, detected_at: float | None, *, sample: bool = False
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Build source and time metadata in its established display order."""
 
@@ -97,7 +100,7 @@ def _notification_fields(
         epoch = int(detected_at)
         fields.append(
             {
-                "name": message("detected_time"),
+                "name": message("sampled_time" if sample else "detected_time"),
                 "value": f"<t:{epoch}:F>\n<t:{epoch}:R>",
                 "inline": True,
             }
@@ -106,10 +109,6 @@ def _notification_fields(
         fields.append({"name": message("post_type"), "value": message("reply"), "inline": True})
     if is_demo:
         fields.append({"name": message("test_field"), "value": message("test_notice")})
-    else:
-        fields.append(
-            {"name": message("source_link"), "value": f"[{message('read_on_x')}]({post.url})"}
-        )
     if post.source == "tracker":
         fields.append({"name": message("source"), "value": message("feed_credit")})
     return fields, timestamp
@@ -148,6 +147,7 @@ def _embed_units(embeds: list[dict[str, Any]]) -> int:
         utf16_length(embed.get("title", ""))
         + utf16_length(embed.get("description", ""))
         + utf16_length(embed.get("footer", {}).get("text", ""))
+        + utf16_length(embed.get("author", {}).get("name", ""))
         + sum(
             utf16_length(field["name"]) + utf16_length(field["value"])
             for field in embed.get("fields", [])
@@ -195,6 +195,8 @@ class DiscordNotifier:
         ping: bool = True,
         detected_at: float | None = None,
         language: str | None = None,
+        sample: bool = False,
+        interactive: bool = False,
     ) -> dict[str, Any]:
         channel_id = self._channel_id()
         language = normalize_locale(
@@ -224,24 +226,32 @@ class DiscordNotifier:
         ):
             raise DeliveryError("Discord mention IDs are invalid.")
         mentions = [f"<@{value}>" for value in user_ids] + [f"<@&{value}>" for value in role_ids]
-        content = " ".join(
-            mentions + [message("content_test") if is_demo else message("content_post")]
-        )
+        content = " ".join(mentions)
         if utf16_length(content) > MAX_MESSAGE_UNITS:
             raise DeliveryError("Too many Discord mentions for one notification.")
 
-        fields, timestamp = _notification_fields(post, language, detected_at)
+        fields, timestamp = _notification_fields(post, language, detected_at, sample=sample)
         description, original = _notification_text(post, translation, language, detected_at)
 
         primary: dict[str, Any] = {
-            "title": message("test_title") if is_demo else message("post_title"),
+            "title": message("sample_title")
+            if sample
+            else message("test_title")
+            if is_demo
+            else message("post_title"),
             "description": description,
-            "color": EMBED_COLOR,
+            "color": SAMPLE_COLOR if is_demo or sample else EMBED_COLOR,
             "fields": fields,
-            "footer": {"text": message("footer")},
+            "footer": {"text": "tibot"},
         }
         if not is_demo:
             primary["url"] = post.url
+            primary["author"] = {
+                "name": f"Tibo (@{post.username})"
+                if post.username.casefold() == "thsottiaux"
+                else f"@{post.username}",
+                "url": f"https://x.com/{post.username}",
+            }
         if timestamp:
             primary["timestamp"] = timestamp
         embeds = [primary]
@@ -253,8 +263,7 @@ class DiscordNotifier:
         if _embed_units(embeds) > MAX_EMBED_UNITS:
             raise DeliveryError("Notification exceeds Discord's embed budget.")
 
-        return {
-            "content": content,
+        payload = {
             "allowed_mentions": {
                 "parse": [],
                 "users": user_ids,
@@ -262,9 +271,30 @@ class DiscordNotifier:
                 "replied_user": False,
             },
             "embeds": embeds,
-            "nonce": hashlib.sha256(f"{channel_id}:{post.key}".encode()).hexdigest()[:24],
+            "nonce": hashlib.sha256(
+                (
+                    f"sample:{channel_id}:{time.time_ns()}"
+                    if sample
+                    else f"{channel_id}:{post.key}"
+                ).encode()
+            ).hexdigest()[:24],
             "enforce_nonce": True,
         }
+        if content:
+            payload["content"] = content
+        if not is_demo:
+            buttons = [{"type": 2, "style": 5, "label": message("read_on_x"), "url": post.url}]
+            if interactive and self.config.translation_provider != "none":
+                buttons.append(
+                    {
+                        "type": 2,
+                        "style": 2,
+                        "label": message("translate_button"),
+                        "custom_id": TRANSLATE_CUSTOM_ID,
+                    }
+                )
+            payload["components"] = [{"type": 1, "components": buttons}]
+        return payload
 
     def send(
         self,
@@ -273,10 +303,19 @@ class DiscordNotifier:
         *,
         ping: bool = True,
         language: str | None = None,
+        sample: bool = False,
+        detected_at: float | None = None,
     ) -> str:
         result = self.request_message(
             "POST",
-            payload=self.build_payload(post, translation, ping=ping, language=language),
+            payload=self.build_payload(
+                post,
+                translation,
+                ping=ping,
+                language=language,
+                sample=sample,
+                detected_at=detected_at,
+            ),
         )
         message_id = result.get("id") if isinstance(result, dict) else None
         if not isinstance(message_id, str) or not _SNOWFLAKE.fullmatch(message_id):

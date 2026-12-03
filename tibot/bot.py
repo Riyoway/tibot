@@ -20,6 +20,7 @@ from .routes import Routes
 from .samples import sample_notification
 from .sources import TrackerSource, XSource
 from .translation import Translator
+from .ui import TranslationView
 
 LOG = logging.getLogger("tibot")
 
@@ -58,6 +59,7 @@ class TrackerClient(discord.Client):
                 except discord.HTTPException:
                     LOG.warning("Legacy channel unavailable; use /tibot channel on to register it.")
             self.state.import_legacy(self.config, guild_id)
+        self.add_view(TranslationView(self.runner))
         await self.tree.set_translator(CommandTranslator())
         commands = await self.tree.sync()
         LOG.info("Registered %s global application command(s)", len(commands))

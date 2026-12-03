@@ -1,8 +1,6 @@
 {
   "embed.omission": "\n… (Excerpt shortened. Open the post link for the full text.)",
   "embed.time_unavailable": "Post time unavailable",
-  "embed.content_test": "This is a tibot notification test.",
-  "embed.content_post": "Detected a reset-related post from Tibo.",
   "embed.test_time": "Test time",
   "embed.post_time": "Posted",
   "embed.detected_time": "Detected",
@@ -10,8 +8,7 @@
   "embed.reply": "Reply",
   "embed.test_field": "Notification test",
   "embed.test_notice": "Sample notification only. This is not a real post or reset announcement.",
-  "embed.source_link": "Original post",
-  "embed.read_on_x": "Read on X",
+  "embed.read_on_x": "View on X",
   "embed.source": "Source",
   "embed.feed_credit": "[Codex Reset](https://codex-reset.com/) (unofficial curated feed)",
   "embed.empty_post": "(No text)",
@@ -20,6 +17,8 @@
   "embed.translation_failure_hint": "Read the original text and follow the post link below.",
   "embed.translation_heading": "Translation (automatic)",
   "embed.test_title": "tibot｜Notification test",
-  "embed.post_title": "Tibo｜Reset-related post",
-  "embed.footer": "This reports a post. Check your own account for any usage-limit changes."
+  "embed.post_title": "Reset-related post",
+  "embed.translate_button": "Translate",
+  "embed.sample_title": "Latest post sample",
+  "embed.sampled_time": "Sampled"
 }

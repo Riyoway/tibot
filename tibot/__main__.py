@@ -16,7 +16,8 @@ from .config import Config, ConfigError
 from .delivery import DeliveryError, DiscordNotifier
 from .http import HttpClient, HttpError
 from .i18n import SUPPORTED_LANGUAGES
-from .samples import sample_notification
+from .models import Translation
+from .samples import latest_post, sample_notification
 from .samples import sample_post as sample_post
 from .sources import SourceError, TrackerSource, XSource
 from .state import matches, process_lock, read_status
@@ -102,15 +103,26 @@ def _check_source(config: Config, source: XSource | TrackerSource) -> int:
     return 0
 
 
-def _test_alert(config: Config, client: HttpClient) -> int:
+def _test_alert(config: Config, client: HttpClient, source: XSource | TrackerSource) -> int:
     config.validate(gateway=True)
     if not config.discord_channel_id:
         raise ConfigError("Use /tibot test, or set DISCORD_CHANNEL_ID for CLI testing")
     notifier = DiscordNotifier(config, client)
     # Legacy CLI test never pings; use slash commands for Ghost Ping tests.
     notifier.check_access()
-    post, translation = sample_notification(config.default_language)
-    message_id = notifier.send(post, translation, ping=False)
+    config.validate(source=True, translation=True)
+    post = latest_post(source, {})
+    try:
+        translator = Translator(
+            config,
+            HttpClient(
+                config.user_agent, timeout=5 if config.translation_provider == "mymemory" else 60
+            ),
+        )
+        translation = translator.translate(post, config.default_language)
+    except (HttpError, TranslationError):
+        translation = Translation("", "none", target_language=config.default_language)
+    message_id = notifier.send(post, translation, ping=False, sample=True, detected_at=time.time())
     print_json(
         {
             "sent": True,
@@ -164,7 +176,7 @@ def _execute(args: argparse.Namespace) -> int:
     if args.command == "check":
         return _check_source(config, source)
     if args.command == "test-alert":
-        return _test_alert(config, client)
+        return _test_alert(config, client, source)
     return _run(config, source)
 
 

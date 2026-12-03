@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import time
+from collections import OrderedDict
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
@@ -17,6 +18,7 @@ from .i18n import normalize_locale
 from .models import Post, Translation
 from .retry import retry_seconds
 from .routes import Routes
+from .samples import latest_post
 from .sources import SourceError, TrackerSource, XSource
 from .translation import TranslationError, Translator
 
@@ -47,6 +49,8 @@ class MultiRunner:
         self.next_poll = 0
         self.failures = 0
         self.http_lock = asyncio.Lock()
+        self.translation_lock = asyncio.Lock()
+        self.button_cache: OrderedDict[tuple[Post, str, str], Translation] = OrderedDict()
 
     def notifier(self, channel_id: str | int) -> DiscordNotifier:
         return DiscordNotifier(
@@ -72,15 +76,21 @@ class MultiRunner:
         detected_at: float,
         *,
         language: str | None = None,
+        sample: bool = False,
     ) -> dict[str, Any]:
         language = self.language_for(channel_id) if language is None else normalize_locale(language)
         # In failure mode the original is the primary embed, not a second card.
         if translation.failed:
             translation = Translation("", "none", target_language=language)
         result = self.notifier(channel_id).build_payload(
-            post, translation, ping=False, detected_at=detected_at, language=language
+            post,
+            translation,
+            ping=False,
+            detected_at=detected_at,
+            language=language,
+            sample=sample,
+            interactive=True,
         )
-        result.pop("content", None)
         return result
 
     async def request(
@@ -105,16 +115,52 @@ class MultiRunner:
         detected_at: float,
         *,
         language: str | None = None,
+        sample: bool = False,
     ) -> str:
         result = await self.request(
             "POST",
             channel_id,
-            self.payload(channel_id, post, translation, detected_at, language=language),
+            self.payload(
+                channel_id, post, translation, detected_at, language=language, sample=sample
+            ),
         )
         mid = result.get("id") if isinstance(result, dict) else None
         if not isinstance(mid, str) or not mid.isdigit():
             raise DeliveryError("Discord did not return a message ID")
+        self.state.remember_notification(channel_id, mid, post)
         return mid
+
+    async def translate_post(self, post: Post, language: str) -> Translation:
+        language = normalize_locale(language)
+        provider = self.config.translation_provider
+        if language == "en" or provider == "none":
+            return Translation("", "none", target_language=language)
+        key = (post, provider, language)
+        async with self.translation_lock:
+            cached = self.button_cache.get(key)
+            if cached is not None:
+                self.button_cache.move_to_end(key)
+                return cached
+            shared = self.state.shared_translation(post, provider, target_language=language)
+            if shared is not None and not shared.failed:
+                return shared
+            try:
+                translated = await asyncio.to_thread(
+                    self.translator.translate, post, target_language=language
+                )
+            except (HttpError, TranslationError):
+                return Translation("", provider, failed=True, target_language=language)
+            if translated.matches(provider, language) and not translated.failed:
+                self.button_cache[key] = translated
+                if len(self.button_cache) > 128:
+                    self.button_cache.popitem(last=False)
+            return translated
+
+    async def latest_sample(self, language: str) -> tuple[Post, Translation]:
+        # Fetch without advancing the live cursor or creating subscriptions.
+        metadata = self.state.source(self.key)["metadata"]
+        post = await asyncio.to_thread(latest_post, self.source, metadata)
+        return post, await self.translate_post(post, language)
 
     async def _translation_for(self, item: PendingDeliveryRecord, language: str) -> Translation:
         provider = self.config.translation_provider

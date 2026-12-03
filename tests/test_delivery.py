@@ -14,6 +14,7 @@ def config(**updates):
         mention_user_ids=("223456789012345678",),
         mention_role_ids=("323456789012345678",),
         project_url="https://riyo.me",
+        translation_provider="mymemory",
     )
     values.update(updates)
     return SimpleNamespace(**values)
@@ -49,7 +50,7 @@ class DeliveryTests(unittest.TestCase):
     def test_default_english_ignores_a_cached_japanese_translation(self):
         payload = DiscordNotifier(config(), FakeHTTP()).build_payload(self.post, self.translation)
         self.assertEqual(len(payload["embeds"]), 1)
-        self.assertEqual(payload["embeds"][0]["title"], "Tibo｜Reset-related post")
+        self.assertEqual(payload["embeds"][0]["title"], "Reset-related post")
         self.assertEqual(payload["embeds"][0]["description"], "**Original**\n" + self.post.text)
         self.assertNotIn(self.translation.text, str(payload))
         self.assertEqual(payload["embeds"][0]["fields"][0]["name"], "Posted")
@@ -99,7 +100,7 @@ class DeliveryTests(unittest.TestCase):
         payload = DiscordNotifier(config(default_language="ja"), FakeHTTP()).build_payload(
             self.post, self.translation, language="zz-ZZ"
         )
-        self.assertEqual(payload["embeds"][0]["title"], "Tibo｜Reset-related post")
+        self.assertEqual(payload["embeds"][0]["title"], "Reset-related post")
         self.assertEqual(len(payload["embeds"]), 1)
 
     def test_only_configured_mentions_are_allowed_and_remote_formatting_is_literal(self):
@@ -201,7 +202,7 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(fields[0]["value"], f"<t:{epoch}:F>\n<t:{epoch}:R>")
         self.assertEqual(payload["embeds"][0]["timestamp"], "2026-12-02T16:00:00+00:00")
         self.assertTrue(any(field["value"] == "返信" for field in fields))
-        self.assertIn("reset関連の投稿", payload["embeds"][0]["title"])
+        self.assertIn("リセット関連の投稿", payload["embeds"][0]["title"])
 
     def test_missing_post_time_and_english_truncation_are_localized(self):
         payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
@@ -233,13 +234,13 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(kwargs["headers"]["Authorization"], "Bot test-token")
         self.assertTrue(kwargs["headers"]["User-Agent"].startswith("DiscordBot ("))
         self.assertEqual(kwargs["json_body"]["allowed_mentions"]["users"], [])
-        self.assertNotIn("<@", kwargs["json_body"]["content"])
+        self.assertNotIn("content", kwargs["json_body"])
 
     def test_synthetic_notification_is_clearly_a_test_without_fake_post_link(self):
         payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
             replace(self.post, source="demo"), self.translation
         )
-        self.assertIn("notification test", payload["content"])
+        self.assertIn("Notification test", payload["embeds"][0]["title"])
         self.assertNotIn("url", payload["embeds"][0])
         self.assertNotIn(self.post.url, str(payload))
 
@@ -256,6 +257,37 @@ class DeliveryTests(unittest.TestCase):
     def test_check_access_rejects_user_token(self):
         with self.assertRaisesRegex(DeliveryError, "not a bot token"):
             DiscordNotifier(config(), FakeHTTP({"id": "1", "bot": False})).check_access()
+
+    def test_live_notification_buttons_and_no_redundant_warning(self):
+        payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+            self.post, Translation("", "none"), ping=False, interactive=True
+        )
+        self.assertNotIn("content", payload)
+        self.assertNotIn("Check your own account", str(payload))
+        self.assertEqual(payload["embeds"][0]["footer"]["text"], "tibot")
+        self.assertEqual(payload["embeds"][0]["author"]["url"], "https://x.com/thsottiaux")
+        buttons = payload["components"][0]["components"]
+        self.assertEqual(buttons[0]["url"], self.post.url)
+        self.assertEqual(buttons[0]["style"], 5)
+        self.assertEqual(buttons[1]["custom_id"], "tibot:translate:v1")
+        self.assertNotIn("flags", payload)
+
+    def test_real_sample_keeps_actual_post_url_and_timestamp(self):
+        payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+            self.post, Translation("", "none"), ping=False, sample=True, detected_at=1234567890
+        )
+        embed = payload["embeds"][0]
+        self.assertEqual(embed["title"], "Latest post sample")
+        self.assertEqual(embed["url"], self.post.url)
+        self.assertEqual(embed["fields"][1]["name"], "Sampled")
+        self.assertEqual(embed["timestamp"], "2026-12-02T16:00:00+00:00")
+        self.assertIn(self.post.text, embed["description"])
+
+    def test_translation_button_is_omitted_when_disabled(self):
+        payload = DiscordNotifier(config(translation_provider="none"), FakeHTTP()).build_payload(
+            self.post, Translation("", "none"), ping=False, interactive=True
+        )
+        self.assertEqual(len(payload["components"][0]["components"]), 1)
 
 
 if __name__ == "__main__":

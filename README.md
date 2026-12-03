@@ -17,6 +17,7 @@ The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes se
 - English, Japanese, Korean, Simplified Chinese, and Traditional Chinese interface messages, notification labels, and command descriptions. Each channel and user can choose a language independently.
 - Original post text, source link, post timestamp, and detection timestamp in Discord embeds. Discord renders absolute and relative times in each viewer's local format.
 - Optional post translation into the selected non-English language through the free MyMemory service. Translation errors fall back to the original text. English destinations use the original text without calling a translation service.
+- Native embeds for alerts, command replies, status and help. Open the original post or translate it privately with the buttons below each alert.
 - Slash commands for channel subscriptions, personal DMs, individual mentions, and language settings.
 - Ghost Ping in server channels: keep the embed, send a separate mention to configured users, then delete that mention message approximately one second later. DMs receive embeds only.
 - A shared polling loop, SQLite settings, a persistent delivery queue, duplicate prevention, retries, and cleanup for temporary messages with known IDs.
@@ -82,7 +83,7 @@ In a server text channel, run:
 
 Enabling a channel and sending a channel test require channel/server management permission. Members can subscribe or unsubscribe themselves from mentions. Use `/tibot dm on` for a personal DM subscription.
 
-Commands are synchronized globally at startup; allow time for Discord to display them. The first successful poll establishes a baseline without sending historical posts.
+Commands are synchronized globally at startup; allow time for Discord to display them. The first successful poll establishes a baseline without sending historical posts. `/tibot test` retrieves the latest available post from the configured source, sends just that post as a sample, and does not advance the live cursor or trigger a normal alert. The free feed is curated, so its latest post may not be Tibo's latest X post.
 
 ## Language settings
 
@@ -135,7 +136,10 @@ Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does 
 | `/tibot dm off` | Unsubscribe yourself from DM alerts. |
 | `/tibot language value:<language> [scope:<me\|channel>]` | Set your personal language or the current channel's language. |
 | `/tibot status` | Show source health, language settings, channel settings, and your DM status. |
-| `/tibot test [dm] [ping_me]` | Send a clearly labeled test embed. `dm:true` targets your own DMs; `ping_me:true` tests only your own registered channel Ghost Ping. |
+| `/tibot help` | Show the command guide in your preferred language. |
+| `/tibot test [dm] [ping_me]` | Fetch the latest available post and send it as a clearly labeled sample. `dm:true` targets your own DMs; `ping_me:true` tests only your own registered channel Ghost Ping. |
+
+The **View on X** button opens the source post. **Translate** opens a private language picker; it uses the original stored post and does not modify the shared message. The English option shows the original. Translation uses the configured provider, and failures retain the original text. New notification buttons remain usable after restarts when the data directory is retained.
 
 Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Ghost Ping supports up to 50 individual users per channel. It never targets roles, `@everyone`, or `@here`.
 

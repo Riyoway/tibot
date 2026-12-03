@@ -15,10 +15,10 @@ from .http import HttpError
 from .i18n import DISCORD_LOCALES, LANGUAGE_NAMES, SUPPORTED_LANGUAGES, text
 from .multidelivery import MultiRunner
 from .routes import RouteError, Routes
-from .samples import sample_notification
+from .sources import SourceError
+from .ui import ERROR_COLOR, NO_MENTIONS, SUCCESS_COLOR, help_embed, notice, reply
 
 LOG = logging.getLogger("tibot")
-NO_MENTIONS = discord.AllowedMentions.none()
 
 
 def command_text(key: str) -> app_commands.locale_str:
@@ -38,15 +38,6 @@ class CommandTranslator(app_commands.Translator):
             return text(key, language)
         # Preserve English defaults and all canonical command/parameter names.
         return None
-
-
-async def reply(interaction: discord.Interaction, message: str) -> None:
-    if interaction.response.is_done():
-        await interaction.followup.send(message, ephemeral=True, allowed_mentions=NO_MENTIONS)
-    else:
-        await interaction.response.send_message(
-            message, ephemeral=True, allowed_mentions=NO_MENTIONS
-        )
 
 
 def guild_channel(interaction: discord.Interaction) -> bool:
@@ -76,7 +67,38 @@ class ResetCommands:
         return text(key, self.user_language(interaction), **values)
 
     async def respond(self, interaction: discord.Interaction, key: str, **values: object) -> None:
-        await reply(interaction, self.message(interaction, key, **values))
+        success = {
+            "reply.channel_enabled",
+            "reply.channel_disabled",
+            "reply.mention_added",
+            "reply.mention_removed",
+            "reply.dm_enabled",
+            "reply.dm_disabled",
+            "reply.language_me",
+            "reply.language_channel",
+        }
+        error = {
+            "reply.guild_manager",
+            "reply.manage_required",
+            "reply.bot_permissions",
+            "reply.guild_channel_required",
+            "reply.manage_other_users",
+            "reply.human_member_required",
+            "reply.channel_required",
+            "reply.mention_limit",
+            "reply.dm_unavailable",
+            "reply.language_invalid",
+            "reply.scope_invalid",
+            "reply.ghost_no_dm",
+            "reply.test_manager",
+            "reply.ghost_register_first",
+            "reply.test_failed",
+            "reply.command_error",
+            "reply.sample_unavailable",
+        }
+        color = SUCCESS_COLOR if key in success else ERROR_COLOR if key in error else None
+        message = self.message(interaction, key, **values)
+        await reply(interaction, notice(message, color=color) if color is not None else message)
 
     def register(self, tree: app_commands.CommandTree) -> None:
         root = app_commands.Group(name="tibot", description=command_text("command.group.reset"))
@@ -86,6 +108,7 @@ class ResetCommands:
         self._register_language(root)
         self._register_status(root)
         self._register_test(root)
+        self._register_help(root)
         self._register_errors(root)
         tree.add_command(root)
 
@@ -176,7 +199,10 @@ class ResetCommands:
             try:
                 channel = await interaction.user.create_dm()
                 await channel.send(
-                    self.message(interaction, "reply.dm_confirmation"), allowed_mentions=NO_MENTIONS
+                    embed=notice(
+                        self.message(interaction, "reply.dm_confirmation"), color=SUCCESS_COLOR
+                    ),
+                    allowed_mentions=NO_MENTIONS,
                 )
             except discord.HTTPException:
                 return await self.respond(interaction, "reply.dm_unavailable")
@@ -237,42 +263,55 @@ class ResetCommands:
                 if last
                 else "value.health_initializing"
             )
-            message = self.message(
-                interaction,
-                "reply.status",
-                username=self.config.username,
-                source=self.message(
-                    interaction,
-                    "value.source_tracker" if self.config.source == "tracker" else "value.source_x",
-                ),
-                seconds=self.config.poll_seconds,
-                last=f"<t:{int(last)}:F> (<t:{int(last)}:R>)"
+            language = self.user_language(interaction)
+
+            def label(key: str) -> str:
+                return text(key, language)
+
+            embed = notice(
+                label(health_key),
+                title=f"tibot | {label('status.title')}",
+                color=ERROR_COLOR
+                if source.get("last_error")
+                else SUCCESS_COLOR
                 if last
-                else self.message(interaction, "value.not_checked"),
-                health=self.message(interaction, health_key),
-                dm=self.message(
-                    interaction,
-                    "value.on" if self.state.dm_route(interaction.user.id) else "value.off",
-                ),
-                language=LANGUAGE_NAMES[self.user_language(interaction)],
+                else 0x5865F2,
             )
+
+            def field(key: str, value: str, *, inline: bool = True) -> None:
+                embed.add_field(name=label("status." + key), value=value, inline=inline)
+
+            source_name = label(
+                "value.source_tracker" if self.config.source == "tracker" else "value.source_x"
+            )
+            field("source", f"@{self.config.username}\n{source_name}", inline=False)
+            field("interval", f"{self.config.poll_seconds}s")
+            field("last", f"<t:{int(last)}:R>" if last else label("value.not_checked"))
+            field(
+                "dm", label("value.on" if self.state.dm_route(interaction.user.id) else "value.off")
+            )
+            field("language", LANGUAGE_NAMES[language])
             if guild_channel(interaction):
                 enabled = bool(self.state.get_route(interaction.channel_id))
                 subscribed = str(interaction.user.id) in self.state.mention_ids(
                     interaction.channel_id
                 )
-                message += self.message(
-                    interaction,
-                    "reply.status_channel",
-                    enabled=self.message(interaction, "value.on" if enabled else "value.off"),
-                    subscribed=self.message(interaction, "value.on" if subscribed else "value.off"),
-                    language=LANGUAGE_NAMES[
+                field("channel", label("value.on" if enabled else "value.off"))
+                field("ghost", label("value.on" if subscribed else "value.off"))
+                field(
+                    "channel_language",
+                    LANGUAGE_NAMES[
                         self.state.language_for(
                             interaction.channel_id, self.config.default_language
                         )
                     ],
                 )
-            await reply(interaction, message)
+            await reply(interaction, embed)
+
+    def _register_help(self, root: app_commands.Group) -> None:
+        @root.command(name="help", description=command_text("command.help"))
+        async def help_command(interaction: discord.Interaction) -> None:
+            await reply(interaction, help_embed(self.user_language(interaction)))
 
     def _register_test(self, root: app_commands.Group) -> None:
         @root.command(name="test", description=command_text("command.test"))
@@ -300,7 +339,10 @@ class ResetCommands:
                 if dm or interaction.guild_id is None
                 else self.state.language_for(interaction.channel_id, self.config.default_language)
             )
-            post, translation = sample_notification(language)
+            try:
+                post, translation = await self.runner.latest_sample(language)
+            except (HttpError, SourceError):
+                return await self.respond(interaction, "reply.sample_unavailable")
             try:
                 if dm or interaction.guild_id is None:
                     dest = await interaction.user.create_dm()
@@ -309,22 +351,30 @@ class ResetCommands:
                         post,
                         translation,
                         time.time(),
-                        language=self.user_language(interaction),
+                        language=language,
+                        sample=True,
                     )
                 else:
                     await self.runner.send_embed(
-                        interaction.channel_id, post, translation, time.time()
+                        interaction.channel_id,
+                        post,
+                        translation,
+                        time.time(),
+                        language=language,
+                        sample=True,
                     )
                     if ping_me:
                         self.state.test_ghost(
-                            interaction.channel_id, "demo:" + post.id, interaction.user.id
+                            interaction.channel_id,
+                            f"sample:{post.id}:{time.time_ns()}",
+                            interaction.user.id,
                         )
             except (discord.HTTPException, HttpError, DeliveryError):
                 return await self.respond(interaction, "reply.test_failed")
             message = self.message(interaction, "reply.test_sent")
             if ping_me:
                 message += self.message(interaction, "reply.test_ghost_queued")
-            await reply(interaction, message)
+            await reply(interaction, notice(message, color=SUCCESS_COLOR))
 
     def _register_errors(self, root: app_commands.Group) -> None:
         @root.error

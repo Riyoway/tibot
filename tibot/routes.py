@@ -50,6 +50,12 @@ class Routes(State):
                 due REAL NOT NULL,
                 PRIMARY KEY(channel_id,post_key)
             );
+            CREATE TABLE IF NOT EXISTS notification_posts (
+                channel_id TEXT NOT NULL,
+                message_id TEXT NOT NULL,
+                post_json TEXT NOT NULL,
+                PRIMARY KEY(channel_id, message_id)
+            );
             CREATE TABLE IF NOT EXISTS bot_settings (key TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS language_preferences (
                 scope TEXT NOT NULL CHECK(scope IN ('user','channel')),
@@ -270,6 +276,20 @@ class Routes(State):
                 (source_key, batch.cursor, json.dumps(batch.metadata), baseline, now),
             )
         return count
+
+    def remember_notification(self, channel_id: str | int, message_id: str, post: Post) -> None:
+        with self.db:
+            self.db.execute(
+                "INSERT OR REPLACE INTO notification_posts VALUES (?, ?, ?)",
+                (str(channel_id), message_id, json.dumps(asdict(post), ensure_ascii=False)),
+            )
+
+    def notification_post(self, channel_id: str | int, message_id: str | int) -> Post | None:
+        row = self.db.execute(
+            "SELECT post_json FROM notification_posts WHERE channel_id=? AND message_id=?",
+            (str(channel_id), str(message_id)),
+        ).fetchone()
+        return Post(**json.loads(row["post_json"])) if row else None
 
     def shared_translation(
         self, post: Post, provider: str, target_language: str = "ja"

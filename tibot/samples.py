@@ -1,10 +1,12 @@
-"""Shared sample posts for offline previews and explicit notification tests."""
+"""Offline previews and read-only latest-post samples."""
 
 import time
 from datetime import UTC, datetime
 
 from .i18n import normalize_locale, text
 from .models import Post, Translation
+from .sources import SourceError, TrackerSource, XSource
+from .state import post_epoch
 
 
 def sample_post() -> Post:
@@ -23,3 +25,11 @@ def sample_notification(language: str = "en") -> tuple[Post, Translation]:
         sample_post(),
         Translation(text("demo.text", language), "demo", target_language=language),
     )
+
+
+def latest_post(source: TrackerSource | XSource, metadata: dict[str, str]) -> Post:
+    """Read the current source without modifying the polling cursor."""
+    batch = source.fetch(None, metadata, initial=True)
+    if not batch.posts:
+        raise SourceError("No recent post is available.")
+    return max(batch.posts, key=lambda item: (post_epoch(item), int(item.id)))

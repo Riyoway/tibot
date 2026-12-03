@@ -10,7 +10,9 @@ from unittest.mock import AsyncMock, Mock
 
 from tibot.config import Config
 from tibot.i18n import DISCORD_LOCALES, LANGUAGE_NAMES, text
+from tibot.models import Batch, Post, Translation
 from tibot.routes import Routes
+from tibot.sources import SourceError
 
 CHANNEL = 123456789012345678
 USER = 234567890123456789
@@ -28,7 +30,24 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.discord = discord
         self.directory = tempfile.TemporaryDirectory()
         self.state = Routes(Path(self.directory.name))
-        self.client = TrackerClient(Config(), self.state, None, None, None)
+        self.latest_post = Post(
+            "2111222333444555666",
+            "A real latest reset post.",
+            "2026-12-02T16:00:00Z",
+            source="tracker",
+        )
+        self.older_post = Post(
+            "2111222333444555665", "An older reset post.", "2026-12-01T16:00:00Z", source="tracker"
+        )
+        self.source = Mock()
+        self.source.fetch.return_value = Batch(
+            [self.latest_post, self.older_post], self.latest_post.id
+        )
+        self.translator = Mock()
+        self.translator.translate.side_effect = lambda post, target_language: Translation(
+            f"Translated {post.id}", "mymemory", target_language=target_language
+        )
+        self.client = TrackerClient(Config(), self.state, self.source, self.translator, None)
         self.group = self.client.tree.get_command("tibot")
 
     async def asyncTearDown(self):
@@ -64,7 +83,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(self.client.tree.get_command("reset"))
         self.assertEqual(
             {cmd.name for cmd in self.group.commands},
-            {"channel", "mention", "dm", "language", "status", "test"},
+            {"channel", "mention", "dm", "language", "status", "test", "help"},
         )
         self.assertEqual(
             {cmd.name for cmd in self.group.get_command("channel").commands}, {"on", "off"}
@@ -136,7 +155,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         interaction = self.interaction()
         await self.group.get_command("status").callback(interaction)
         sent = interaction.response.send_message.call_args
-        self.assertIn("Watching:", sent.args[0])
+        self.assertEqual(sent.kwargs["embed"].title, "tibot | Status")
+        self.assertIn("@thsottiaux", sent.kwargs["embed"].fields[0].value)
         self.assertTrue(sent.kwargs["ephemeral"])
         self.assertEqual(sent.kwargs["allowed_mentions"].to_dict(), {"parse": []})
 
@@ -149,7 +169,9 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.state.language_for(DM), "ja")
         self.assertEqual(self.state.language_for(CHANNEL), "en")
         self.assertEqual(self.state.user_language(USER + 1), "en")
-        self.assertIn("変更しました", interaction.response.send_message.call_args.args[0])
+        self.assertIn(
+            "変更しました", interaction.response.send_message.call_args.kwargs["embed"].description
+        )
 
     async def test_channel_language_requires_management_permission(self):
         self.state.enable(CHANNEL, "guild", GUILD)
@@ -157,7 +179,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await self.group.get_command("language").callback(interaction, "ja", "channel")
         self.assertEqual(self.state.language_for(CHANNEL), "en")
         self.assertEqual(
-            interaction.response.send_message.call_args.args[0], text("reply.guild_manager")
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.guild_manager"),
         )
 
     async def test_new_personal_languages_are_selectable_and_confirm_in_the_selected_language(self):
@@ -170,7 +193,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(self.state.language_for(DM), language)
                 self.assertEqual(self.state.language_for(CHANNEL), "en")
                 self.assertEqual(
-                    interaction.response.send_message.call_args.args[0],
+                    interaction.response.send_message.call_args.kwargs["embed"].description,
                     text("reply.language_me", language, language=LANGUAGE_NAMES[language]),
                 )
 
@@ -188,7 +211,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await self.group.get_command("language").callback(interaction, "ja", "someone_else")
         self.assertEqual(self.state.user_language(USER), "en")
         self.assertEqual(
-            interaction.response.send_message.call_args.args[0], text("reply.scope_invalid")
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.scope_invalid"),
         )
 
     async def test_dm_confirmation_uses_saved_personal_language(self):
@@ -197,9 +221,12 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         channel = SimpleNamespace(id=DM, send=AsyncMock())
         interaction.user.create_dm.return_value = channel
         await self.group.get_command("dm").get_command("on").callback(interaction)
-        self.assertEqual(channel.send.call_args.args[0], text("reply.dm_confirmation", "ja"))
         self.assertEqual(
-            interaction.followup.send.call_args.args[0], text("reply.dm_enabled", "ja")
+            channel.send.call_args.kwargs["embed"].description, text("reply.dm_confirmation", "ja")
+        )
+        self.assertEqual(
+            interaction.followup.send.call_args.kwargs["embed"].description,
+            text("reply.dm_enabled", "ja"),
         )
         self.assertEqual(self.state.language_for(DM), "ja")
 
@@ -209,7 +236,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await command.callback(interaction)
         self.assertIsNone(self.state.get_route(CHANNEL))
         self.assertEqual(
-            interaction.response.send_message.call_args.args[0], text("reply.guild_manager")
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.guild_manager"),
         )
 
         interaction = self.interaction(manager=True)
@@ -217,7 +245,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await command.callback(interaction)
         self.assertIsNone(self.state.get_route(CHANNEL))
         self.assertEqual(
-            interaction.response.send_message.call_args.args[0], text("reply.bot_permissions")
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.bot_permissions"),
         )
 
         interaction = self.interaction(manager=True)
@@ -232,7 +261,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         await commands.get_command("add").callback(interaction, other)
         self.assertEqual(self.state.mention_ids(CHANNEL), [])
         self.assertEqual(
-            interaction.response.send_message.call_args.args[0], text("reply.manage_other_users")
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("reply.manage_other_users"),
         )
 
         self.state.add_mention(CHANNEL, other.id)
@@ -262,7 +292,10 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         interaction.user.create_dm.return_value = channel
         await self.group.get_command("dm").get_command("on").callback(interaction)
         self.assertIsNone(self.state.dm_route(USER))
-        self.assertEqual(interaction.followup.send.call_args.args[0], text("reply.dm_unavailable"))
+        self.assertEqual(
+            interaction.followup.send.call_args.kwargs["embed"].description,
+            text("reply.dm_unavailable"),
+        )
 
     async def test_channel_test_uses_channel_language_and_pings_only_the_invoker(self):
         self.state.enable(CHANNEL, "guild", GUILD)
@@ -276,9 +309,11 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
 
         sent = self.client.runner.send_embed.call_args
         self.assertEqual(sent.args[0], CHANNEL)
-        self.assertEqual(sent.args[1].source, "demo")
+        self.assertEqual(sent.args[1], self.latest_post)
+        self.assertTrue(sent.kwargs["sample"])
+        self.assertFalse(self.state.source(self.client.runner.key)["initialized"])
         self.assertEqual(sent.args[2].target_language, "zh-TW")
-        self.assertEqual(sent.args[2].text, text("demo.text", "zh-TW"))
+        self.assertEqual(sent.args[2].text, f"Translated {self.latest_post.id}")
         interaction.user.create_dm.assert_not_awaited()
         jobs = self.state.ghosts()
         self.assertEqual(len(jobs), 1)
@@ -302,3 +337,68 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sent.kwargs["language"], "ko")
         self.assertEqual(self.state.ghosts(), [])
         self.assertIsNone(self.state.dm_route(USER))
+
+    async def test_help_is_localized_embed(self):
+        self.state.set_user_language(USER, "ja")
+        interaction = self.interaction()
+        await self.group.get_command("help").callback(interaction)
+        sent = interaction.response.send_message.call_args
+        self.assertEqual(sent.kwargs["embed"].title, text("help.title", "ja"))
+        self.assertTrue(sent.kwargs["ephemeral"])
+        self.assertFalse(sent.args)
+        fields = sent.kwargs["embed"].fields
+        self.assertEqual(len(fields), 4)
+        self.assertIn("/tibot channel on", fields[0].value)
+        self.assertIn("/tibot help", fields[3].value)
+
+    async def test_sample_fetch_failure_sends_no_notification_or_ping(self):
+        self.state.enable(CHANNEL, "guild", GUILD)
+        self.state.add_mention(CHANNEL, USER)
+        self.source.fetch.side_effect = SourceError("offline")
+        self.client.runner.send_embed = AsyncMock()
+        interaction = self.interaction(manager=True)
+        await self.group.get_command("test").callback(interaction, ping_me=True)
+        self.client.runner.send_embed.assert_not_awaited()
+        self.assertEqual(self.state.ghosts(), [])
+        self.assertEqual(
+            interaction.followup.send.call_args.kwargs["embed"].description,
+            text("reply.sample_unavailable"),
+        )
+
+    async def test_persistent_translation_button_opens_private_language_picker(self):
+        from tibot.ui import TranslationView
+
+        self.state.remember_notification(CHANNEL, "567890123456789012", self.latest_post)
+        view = TranslationView(self.client.runner)
+        self.assertTrue(view.is_persistent())
+        interaction = self.interaction()
+        interaction.message = SimpleNamespace(id=567890123456789012)
+        await view.children[0].callback(interaction)
+        sent = interaction.response.send_message.call_args.kwargs
+        self.assertTrue(sent["ephemeral"])
+        select = sent["view"].children[0]
+        self.assertEqual(
+            {option.value for option in select.options}, {"en", "ja", "ko", "zh-CN", "zh-TW"}
+        )
+        select._values = ["ja"]
+        interaction = self.interaction()
+        await select.callback(interaction)
+        translated = interaction.followup.send.call_args.kwargs
+        self.assertTrue(translated["ephemeral"])
+        self.assertIn(self.latest_post.id, translated["embed"].description)
+        self.translator.translate.assert_called_once_with(self.latest_post, target_language="ja")
+        await self.client.runner.translate_post(self.latest_post, "ja")
+        self.assertEqual(self.translator.translate.call_count, 1)
+
+    async def test_translation_button_does_not_fetch_unregistered_post(self):
+        from tibot.ui import TranslationView
+
+        view = TranslationView(self.client.runner)
+        interaction = self.interaction()
+        interaction.message = SimpleNamespace(id=567890123456789012)
+        await view.children[0].callback(interaction)
+        self.assertEqual(
+            interaction.response.send_message.call_args.kwargs["embed"].description,
+            text("translate.unavailable"),
+        )
+        self.translator.translate.assert_not_called()

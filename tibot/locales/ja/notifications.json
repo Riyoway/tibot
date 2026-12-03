@@ -1,8 +1,6 @@
 {
   "embed.omission": "\n…（長文のため一部を省略。全文は投稿リンクへ）",
   "embed.time_unavailable": "投稿日時を取得できませんでした",
-  "embed.content_test": "tibotの通知テストです。",
-  "embed.content_post": "Tiboのreset関連の投稿を検知しました。",
   "embed.test_time": "テスト日時",
   "embed.post_time": "投稿日時",
   "embed.detected_time": "検知日時",
@@ -10,8 +8,7 @@
   "embed.reply": "返信",
   "embed.test_field": "通知テスト",
   "embed.test_notice": "接続確認用のサンプルです。実際の投稿・リセット告知ではありません。",
-  "embed.source_link": "原文リンク",
-  "embed.read_on_x": "Xで投稿を読む",
+  "embed.read_on_x": "Xで見る",
   "embed.source": "取得元",
   "embed.feed_credit": "[Codex Reset](https://codex-reset.com/)（非公式の投稿フィード）",
   "embed.empty_post": "（本文なし）",
@@ -20,6 +17,8 @@
   "embed.translation_failure_hint": "下の原文と投稿リンクをご確認ください。",
   "embed.translation_heading": "日本語訳（自動翻訳）",
   "embed.test_title": "tibot｜通知テスト",
-  "embed.post_title": "Tibo｜reset関連の投稿",
-  "embed.footer": "投稿内容の通知です。利用枠の反映状況は各アカウントでご確認ください。"
+  "embed.post_title": "リセット関連の投稿",
+  "embed.translate_button": "翻訳",
+  "embed.sample_title": "最新投稿のサンプル",
+  "embed.sampled_time": "取得日時"
 }

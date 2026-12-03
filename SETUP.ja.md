@@ -113,9 +113,14 @@ Discord のコマンド候補の説明文は Discord クライアントの言語
 | `/tibot dm off` | 自分の DM 通知を無効にする |
 | `/tibot language value:<language> [scope:<me\|channel>]` | 自分または現在のチャンネルの言語を設定 |
 | `/tibot status` | 監視状況、言語、現在のチャンネルと自分の DM 設定を確認 |
-| `/tibot test [dm] [ping_me]` | サンプル Embed を送信。`dm:true` で自分の DM、`ping_me:true` で自分への Ghost Ping を試す |
+| `/tibot help` | 使用できるコマンドを表示 |
+| `/tibot test [dm] [ping_me]` | 取得元の最新投稿1件をサンプルとして送信。`dm:true` で自分の DM、`ping_me:true` で自分への Ghost Ping を試す |
 
 DM 通知は `/tibot dm on` の実行者本人にのみ登録されます。Discord のプライバシー設定などで DM が拒否される場合は登録できません。チャンネルと DM の両方を受け取ることもできます。
+
+`/tibot test` は取得元の最新投稿1件を使用します。無料フィードは全投稿を取得するものではありません。通常の通知履歴や監視カーソルは変更しません。
+
+通知の「Xで見る」ボタンで原文を開けます。「翻訳」ボタンで言語を選ぶと、自分だけに翻訳が表示されます。翻訳できない場合は原文を表示します。
 
 ## 5. Embed・Ghost Ping・翻訳
 

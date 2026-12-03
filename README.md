@@ -76,12 +76,12 @@ The Compose configuration stores application data in a named volume.
 In a server text channel, run:
 
 ```text
-/reset channel on
-/reset mention add
-/reset test ping_me:true
+/tibot channel on
+/tibot mention add
+/tibot test ping_me:true
 ```
 
-Enabling a channel and sending a channel test require channel/server management permission. Members can subscribe or unsubscribe themselves from mentions. Use `/reset dm on` for a personal DM subscription.
+Enabling a channel and sending a channel test require channel/server management permission. Members can subscribe or unsubscribe themselves from mentions. Use `/tibot dm on` for a personal DM subscription.
 
 Commands are synchronized globally at startup; allow time for Discord to display them. The first successful poll establishes a baseline without sending historical posts.
 
@@ -101,19 +101,19 @@ Choose a language for your DMs and replies, or for a server channel:
 
 | Setting | Command | Applies to |
 | --- | --- | --- |
-| Personal Japanese | `/reset language value:ja scope:me` | Your private command responses and DM notifications. |
-| Personal Korean | `/reset language value:ko scope:me` | Your private command responses and DM notifications. |
-| Personal English | `/reset language value:en scope:me` | Your private command responses and DM notifications. |
-| Channel Japanese | `/reset language value:ja scope:channel` | Notifications in the current registered server text channel. |
-| Channel Simplified Chinese | `/reset language value:zh-CN scope:channel` | Notifications in the current registered server text channel. |
-| Channel Traditional Chinese | `/reset language value:zh-TW scope:channel` | Notifications in the current registered server text channel. |
-| Channel English | `/reset language value:en scope:channel` | Notifications in the current registered server text channel. |
+| Personal Japanese | `/tibot language value:ja scope:me` | Your private command responses and DM notifications. |
+| Personal Korean | `/tibot language value:ko scope:me` | Your private command responses and DM notifications. |
+| Personal English | `/tibot language value:en scope:me` | Your private command responses and DM notifications. |
+| Channel Japanese | `/tibot language value:ja scope:channel` | Notifications in the current registered server text channel. |
+| Channel Simplified Chinese | `/tibot language value:zh-CN scope:channel` | Notifications in the current registered server text channel. |
+| Channel Traditional Chinese | `/tibot language value:zh-TW scope:channel` | Notifications in the current registered server text channel. |
+| Channel English | `/tibot language value:en scope:channel` | Notifications in the current registered server text channel. |
 
 `scope` defaults to `me`. Changing a channel's language requires channel/server management permission. Personal preferences can be saved before enabling DMs. Channel and personal language choices are independent, persist across restarts, and remain saved when a subscription is disabled and enabled again.
 
 `DEFAULT_LANGUAGE=en` supplies the language for users and channels without an explicit preference. Set it to another supported value if you want a different installation-wide fallback. Saved choices take precedence.
 
-Command descriptions in Discord's command picker follow the Discord client's language, with English as the default. Command names and option identifiers remain English so examples such as `/reset channel on` work consistently. Command replies and notifications follow the saved settings described above.
+Command descriptions in Discord's command picker follow the Discord client's language, with English as the default. Command names and option identifiers remain English so examples such as `/tibot channel on` work consistently. Command replies and notifications follow the saved settings described above.
 
 ### Interface language and post translation
 
@@ -127,16 +127,16 @@ Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does 
 
 | Command | Description |
 | --- | --- |
-| `/reset channel on` | Enable alerts in the current server text channel. Requires management permission. |
-| `/reset channel off` | Stop channel alerts, cancel pending deliveries, and clear its mention list. Requires management permission. |
-| `/reset mention add [user]` | Add yourself to Ghost Ping. Management permission is required to select another member. |
-| `/reset mention remove [user]` | Remove yourself from Ghost Ping. Management permission is required to select another member. |
-| `/reset mention list` | Show the current channel's configured users privately. |
-| `/reset dm on` | Subscribe yourself to DM alerts after receiving a confirmation DM. |
-| `/reset dm off` | Unsubscribe yourself from DM alerts. |
-| `/reset language value:<language> [scope:<me\|channel>]` | Set your personal language or the current channel's language. |
-| `/reset status` | Show source health, language settings, channel settings, and your DM status. |
-| `/reset test [dm] [ping_me]` | Send a clearly labeled test embed. `dm:true` targets your own DMs; `ping_me:true` tests only your own registered channel Ghost Ping. |
+| `/tibot channel on` | Enable alerts in the current server text channel. Requires management permission. |
+| `/tibot channel off` | Stop channel alerts, cancel pending deliveries, and clear its mention list. Requires management permission. |
+| `/tibot mention add [user]` | Add yourself to Ghost Ping. Management permission is required to select another member. |
+| `/tibot mention remove [user]` | Remove yourself from Ghost Ping. Management permission is required to select another member. |
+| `/tibot mention list` | Show the current channel's configured users privately. |
+| `/tibot dm on` | Subscribe yourself to DM alerts after receiving a confirmation DM. |
+| `/tibot dm off` | Unsubscribe yourself from DM alerts. |
+| `/tibot language value:<language> [scope:<me\|channel>]` | Set your personal language or the current channel's language. |
+| `/tibot status` | Show source health, language settings, channel settings, and your DM status. |
+| `/tibot test [dm] [ping_me]` | Send a clearly labeled test embed. `dm:true` targets your own DMs; `ping_me:true` tests only your own registered channel Ghost Ping. |
 
 Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Ghost Ping supports up to 50 individual users per channel. It never targets roles, `@everyone`, or `@here`.
 
@@ -182,7 +182,7 @@ python -m tibot status
 
 `preview` renders a sample embed payload offline without reading `.env`, using credentials, or sending a message. Its default language is English; `--language` is available only for `preview`.
 
-`check` reads the configured source without sending messages or advancing the live cursor. `status` reads the local heartbeat and route status. The CLI `test-alert` command requires `DISCORD_CHANNEL_ID` and sends no mentions; `/reset test` is the preferred Discord test.
+`check` reads the configured source without sending messages or advancing the live cursor. `status` reads the local heartbeat and route status. The CLI `test-alert` command requires `DISCORD_CHANNEL_ID` and sends no mentions; `/tibot test` is the preferred Discord test.
 
 Automated tests cover message rendering, settings persistence, feed processing, delivery retries, and localization. Live Discord command registration, DM delivery, and push notification behavior still require verification with a real bot and test server before deployment.
 
@@ -194,7 +194,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and translation wo
 - Newly registered destinations receive posts created after registration. The initial source baseline does not replay earlier posts.
 - The feed can publish after the original post, and its delay can exceed the polling interval. This bot cannot guarantee complete coverage or immediate alerts.
 - Ghost Ping deletion is scheduled for approximately one second after sending. Network errors, rate limits, processing delays, and Discord settings affect deletion and push delivery. Known message IDs are retained for cleanup retries. A crash or ambiguous send before the ID is saved can leave a temporary mention message behind; the bot avoids blindly repeating that uncertain ping.
-- Permanent forbidden or missing-destination responses remove DM subscriptions. Users can subscribe again with `/reset dm on`. Disabling a route cancels pending alerts, but an already in-flight message may still arrive.
+- Permanent forbidden or missing-destination responses remove DM subscriptions. Users can subscribe again with `/tibot dm on`. Disabling a route cancels pending alerts, but an already in-flight message may still arrive.
 - When enabled for a non-English destination, an external translation provider receives the public post text. Original-only English destinations do not make translation requests. Optional paid providers are used only when explicitly configured.
 
 ## License

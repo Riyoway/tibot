@@ -47,7 +47,7 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     args = parser.parse_args(argv)
     if args.language is not None and args.command != "preview":
         parser.error(
-            "--language is for preview; use DEFAULT_LANGUAGE or /reset language for live settings"
+            "--language is for preview; use DEFAULT_LANGUAGE or /tibot language for live settings"
         )
     return args
 
@@ -105,7 +105,7 @@ def _check_source(config: Config, source: XSource | TrackerSource) -> int:
 def _test_alert(config: Config, client: HttpClient) -> int:
     config.validate(gateway=True)
     if not config.discord_channel_id:
-        raise ConfigError("Use /reset test, or set DISCORD_CHANNEL_ID for CLI testing")
+        raise ConfigError("Use /tibot test, or set DISCORD_CHANNEL_ID for CLI testing")
     notifier = DiscordNotifier(config, client)
     # Legacy CLI test never pings; use slash commands for Ghost Ping tests.
     notifier.check_access()

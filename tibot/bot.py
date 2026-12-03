@@ -56,7 +56,7 @@ class TrackerClient(discord.Client):
                     if isinstance(channel, discord.TextChannel):
                         guild_id = channel.guild.id
                 except discord.HTTPException:
-                    LOG.warning("Legacy channel unavailable; use /reset channel on to register it.")
+                    LOG.warning("Legacy channel unavailable; use /tibot channel on to register it.")
             self.state.import_legacy(self.config, guild_id)
         await self.tree.set_translator(CommandTranslator())
         commands = await self.tree.sync()

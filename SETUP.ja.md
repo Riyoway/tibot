@@ -73,54 +73,54 @@ Docker の場合は `.env` の設定後、`docker compose up -d --build` で起�
 ### 自分の返信と DM を日本語にする
 
 ```text
-/reset language value:ja scope:me
+/tibot language value:ja scope:me
 ```
 
 `scope` を省略しても `me` になります。この設定は自分だけに表示されるコマンド返信と、自分宛ての DM 通知に適用されます。DM 通知の登録前にも設定できます。
 
-英語に戻す場合は `/reset language value:en scope:me` を実行してください。
-韓国語なら `/reset language value:ko scope:me`、中国語なら `value:zh-CN` または `value:zh-TW` を選びます。チャンネルの言語も同じ値を `scope:channel` で設定できます。
+英語に戻す場合は `/tibot language value:en scope:me` を実行してください。
+韓国語なら `/tibot language value:ko scope:me`、中国語なら `value:zh-CN` または `value:zh-TW` を選びます。チャンネルの言語も同じ値を `scope:channel` で設定できます。
 
 ### サーバーチャンネルの通知を日本語にする
 
 通知したいチャンネルで、管理権限を持つ人が以下を実行します。
 
 ```text
-/reset channel on
-/reset language value:ja scope:channel
+/tibot channel on
+/tibot language value:ja scope:channel
 ```
 
 チャンネルの言語は個人の設定と独立しています。自分の DM は日本語、サーバーの通知は英語という使い方もできます。言語設定は再起動や通知の停止・再登録後も保持されます。
 
 未設定のユーザーとチャンネルには `.env` の `DEFAULT_LANGUAGE` を使います。標準は `en` です。自分の Bot 全体の初期値を日本語にしたい場合だけ `DEFAULT_LANGUAGE=ja` に変更して再起動してください。保存済みの言語設定が優先されます。
 
-Discord のコマンド候補の説明文は Discord クライアントの言語に合わせて表示されます。コマンド名や引数名は英語のままなので、`/reset channel on` などの入力方法は変わりません。
+Discord のコマンド候補の説明文は Discord クライアントの言語に合わせて表示されます。コマンド名や引数名は英語のままなので、`/tibot channel on` などの入力方法は変わりません。
 
 ## 4. 通知先とメンションを設定する
 
 サーバーチャンネルの通知を有効にしたら、以下で自分を Ghost Ping の対象に追加し、テストできます。
 
 ```text
-/reset mention add
-/reset test ping_me:true
+/tibot mention add
+/tibot test ping_me:true
 ```
 
 `channel on` とチャンネルへの `test` にはチャンネル管理またはサーバー管理権限が必要です。自分のメンション登録・解除には管理権限は不要です。他のメンバーを設定する場合は管理権限が必要です。テストの Ping は登録済みの実行者本人だけが対象です。
 
 | コマンド | 内容 |
 | --- | --- |
-| `/reset channel on` | 現在のチャンネルを通知先に追加 |
-| `/reset channel off` | 通知を停止し、未送信通知とメンション設定を削除 |
-| `/reset mention add [user]` | Ghost Ping 対象を追加。省略時は自分 |
-| `/reset mention remove [user]` | 対象を解除。省略時は自分 |
-| `/reset mention list` | 現在の対象者を確認 |
-| `/reset dm on` | 自分の DM 通知を有効にする |
-| `/reset dm off` | 自分の DM 通知を無効にする |
-| `/reset language value:<language> [scope:<me\|channel>]` | 自分または現在のチャンネルの言語を設定 |
-| `/reset status` | 監視状況、言語、現在のチャンネルと自分の DM 設定を確認 |
-| `/reset test [dm] [ping_me]` | サンプル Embed を送信。`dm:true` で自分の DM、`ping_me:true` で自分への Ghost Ping を試す |
+| `/tibot channel on` | 現在のチャンネルを通知先に追加 |
+| `/tibot channel off` | 通知を停止し、未送信通知とメンション設定を削除 |
+| `/tibot mention add [user]` | Ghost Ping 対象を追加。省略時は自分 |
+| `/tibot mention remove [user]` | 対象を解除。省略時は自分 |
+| `/tibot mention list` | 現在の対象者を確認 |
+| `/tibot dm on` | 自分の DM 通知を有効にする |
+| `/tibot dm off` | 自分の DM 通知を無効にする |
+| `/tibot language value:<language> [scope:<me\|channel>]` | 自分または現在のチャンネルの言語を設定 |
+| `/tibot status` | 監視状況、言語、現在のチャンネルと自分の DM 設定を確認 |
+| `/tibot test [dm] [ping_me]` | サンプル Embed を送信。`dm:true` で自分の DM、`ping_me:true` で自分への Ghost Ping を試す |
 
-DM 通知は `/reset dm on` の実行者本人にのみ登録されます。Discord のプライバシー設定などで DM が拒否される場合は登録できません。チャンネルと DM の両方を受け取ることもできます。
+DM 通知は `/tibot dm on` の実行者本人にのみ登録されます。Discord のプライバシー設定などで DM が拒否される場合は登録できません。チャンネルと DM の両方を受け取ることもできます。
 
 ## 5. Embed・Ghost Ping・翻訳
 
@@ -153,7 +153,7 @@ DM 通知は `/reset dm on` の実行者本人にのみ登録されます。Disc
 - Bot を動かす PC やサーバーは稼働し続ける必要があります。無料 API を使っても、実行環境によってはホスティング費用がかかります。
 - Discord の通知設定や通信状態により、Ghost Ping で必ずプッシュ通知されるわけではありません。削除エラー時は再試行しますが、送信直後にクラッシュしてメッセージ ID が保存できなかった場合などは Ping が残る可能性があります。
 - チャンネル停止時は未送信の通知をキャンセルします。ただし、すでに送信中のメッセージは取り消せない場合があります。
-- DM が恒久的な権限エラー・宛先消失エラーになった場合は登録を解除します。再度 `/reset dm on` で登録してください。
+- DM が恒久的な権限エラー・宛先消失エラーになった場合は登録を解除します。再度 `/tibot dm on` で登録してください。
 - 英語以外への翻訳を有効にすると、外部翻訳サービスに公開投稿本文を送ります。Bot Token は翻訳サービスに送りません。
 
 ## 7. 確認コマンド

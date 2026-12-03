@@ -29,7 +29,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.state = Routes(Path(self.directory.name))
         self.client = TrackerClient(Config(), self.state, None, None, None)
-        self.group = self.client.tree.get_command("reset")
+        self.group = self.client.tree.get_command("tibot")
 
     async def asyncTearDown(self):
         await self.client.close()
@@ -60,6 +60,8 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
         )
 
     def test_command_tree_and_stable_option_values(self):
+        self.assertEqual(self.group.name, "tibot")
+        self.assertIsNone(self.client.tree.get_command("reset"))
         self.assertEqual(
             {cmd.name for cmd in self.group.commands},
             {"channel", "mention", "dm", "language", "status", "test"},
@@ -126,7 +128,7 @@ class SlashTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertIsNone(
             await translator.translate(
-                app_commands.locale_str("reset"), self.discord.Locale.japanese, None
+                app_commands.locale_str("tibot"), self.discord.Locale.japanese, None
             )
         )
 

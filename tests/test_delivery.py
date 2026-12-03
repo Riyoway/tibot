@@ -3,7 +3,8 @@ from dataclasses import replace
 from datetime import datetime
 from types import SimpleNamespace
 
-from tibot.delivery import DeliveryError, DiscordNotifier, utf16_length
+from tibot.delivery import SAMPLE_COLOR, DeliveryError, DiscordNotifier, utf16_length
+from tibot.i18n import SUPPORTED_LANGUAGES, text
 from tibot.models import Post, Translation
 
 
@@ -54,6 +55,84 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(payload["embeds"][0]["description"], "**Original**\n" + self.post.text)
         self.assertNotIn(self.translation.text, str(payload))
         self.assertEqual(payload["embeds"][0]["fields"][0]["name"], "Posted")
+
+    def test_reset_types_are_visible_in_every_supported_language(self):
+        cases = (
+            ("global", "Global reset tomorrow around 4pm PST."),
+            ("banked", "Banked reset is online"),
+            ("mixed", "Full reset within the hour plus one additional banked reset"),
+            ("unknown", "My dot just confirmed that the reset is done"),
+        )
+        colors = set()
+        for language in SUPPORTED_LANGUAGES:
+            for kind, original in cases:
+                with self.subTest(language=language, kind=kind):
+                    payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                        replace(self.post, text=original),
+                        Translation("", "none", target_language=language),
+                        language=language,
+                        detected_at=1234567890,
+                    )
+                    embed = payload["embeds"][0]
+                    title_key = "post_title" if kind == "unknown" else kind + "_title"
+                    self.assertEqual(embed["title"], text("embed." + title_key, language))
+                    category = next(
+                        field
+                        for field in embed["fields"]
+                        if field["name"] == text("embed.reset_type", language)
+                    )
+                    self.assertEqual(category["value"], text("embed.reset_" + kind, language))
+                    self.assertEqual(embed["url"], self.post.url)
+                    self.assertEqual(embed["fields"][0]["name"], text("embed.post_time", language))
+                    self.assertEqual(
+                        embed["fields"][1]["name"], text("embed.detected_time", language)
+                    )
+                    self.assertEqual(
+                        payload["content"], "||<@223456789012345678> <@&323456789012345678>||"
+                    )
+                    colors.add(embed["color"])
+        self.assertEqual(len(colors), 4)
+
+    def test_translation_cannot_change_reset_category(self):
+        for original, expected in (
+            ("Banked reset is online", "banked"),
+            ("My dot just confirmed that the reset is done", "unknown"),
+        ):
+            with self.subTest(original=original):
+                payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(self.post, text=original),
+                    Translation("Global reset", "mymemory", target_language="ja"),
+                    language="ja",
+                )
+                embed = payload["embeds"][0]
+                category = next(
+                    field
+                    for field in embed["fields"]
+                    if field["name"] == text("embed.reset_type", "ja")
+                )
+                self.assertEqual(category["value"], text("embed.reset_" + expected, "ja"))
+                self.assertEqual(payload["embeds"][1]["description"], original)
+                self.assertEqual(payload["embeds"][1]["color"], embed["color"])
+
+    def test_typed_samples_keep_their_sample_title_and_color(self):
+        for source, sample, title in (
+            ("x", True, "Latest post sample"),
+            ("demo", False, "tibot｜Notification test"),
+        ):
+            with self.subTest(source=source):
+                payload = DiscordNotifier(config(), FakeHTTP()).build_payload(
+                    replace(self.post, text="Banked reset is online", source=source),
+                    Translation("", "none"),
+                    ping=False,
+                    sample=sample,
+                )
+                embed = payload["embeds"][0]
+                self.assertEqual(embed["title"], title)
+                self.assertEqual(embed["color"], SAMPLE_COLOR)
+                self.assertTrue(
+                    any(field["value"] == "Banked · Use later" for field in embed["fields"])
+                )
+                self.assertNotIn("content", payload)
 
     def test_japanese_preference_has_translation_and_original(self):
         payload = DiscordNotifier(config(default_language="ja"), FakeHTTP()).build_payload(
@@ -168,7 +247,13 @@ class DeliveryTests(unittest.TestCase):
                 payload = DiscordNotifier(
                     config(default_language=language), FakeHTTP()
                 ).build_payload(
-                    replace(self.post, text=samples["en"] * 3000, is_reply=True, source="tracker"),
+                    replace(
+                        self.post,
+                        text="Full reset within the hour plus one additional banked reset. "
+                        + samples["en"] * 3000,
+                        is_reply=True,
+                        source="tracker",
+                    ),
                     Translation(sample * 3000, "mymemory", target_language=language),
                     detected_at=1234567890,
                 )

@@ -13,6 +13,7 @@ from .http import HttpClient
 from .i18n import normalize_locale, resolve_locale
 from .i18n import text as localize
 from .models import Post, Translation
+from .reset_types import ResetType, classify_reset_type
 
 
 class DeliveryError(RuntimeError):
@@ -29,6 +30,12 @@ TRANSLATED_EXCERPT_UNITS = 2850
 DETECTION_METADATA_RESERVE_UNITS = 200
 EMBED_COLOR = 0x5865F2
 SAMPLE_COLOR = 0x747F8D
+RESET_COLORS: dict[ResetType, int] = {
+    "global": EMBED_COLOR,
+    "banked": 0x9B59B6,
+    "mixed": 0x1ABC9C,
+    "unknown": SAMPLE_COLOR,
+}
 TRANSLATE_CUSTOM_ID = "tibot:translate:v1"
 
 
@@ -80,7 +87,12 @@ def _post_timestamp(value: str, language: str) -> tuple[str, str | None]:
 
 
 def _notification_fields(
-    post: Post, language: str, detected_at: float | None, *, sample: bool = False
+    post: Post,
+    language: str,
+    detected_at: float | None,
+    *,
+    reset_type: ResetType,
+    sample: bool = False,
 ) -> tuple[list[dict[str, Any]], str | None]:
     """Build source and time metadata in its established display order."""
 
@@ -105,6 +117,13 @@ def _notification_fields(
                 "inline": True,
             }
         )
+    fields.append(
+        {
+            "name": message("reset_type"),
+            "value": message("reset_" + reset_type),
+            "inline": True,
+        }
+    )
     if post.is_reply:
         fields.append({"name": message("post_type"), "value": message("reply"), "inline": True})
     if is_demo:
@@ -230,17 +249,27 @@ class DiscordNotifier:
         if utf16_length(content) > MAX_MESSAGE_UNITS:
             raise DeliveryError("Too many Discord mentions for one notification.")
 
-        fields, timestamp = _notification_fields(post, language, detected_at, sample=sample)
+        # Classification uses the original text, never translation or feed labels.
+        reset_type = classify_reset_type(post.text)
+        color = SAMPLE_COLOR if is_demo or sample else RESET_COLORS[reset_type]
+        title_key = (
+            "sample_title"
+            if sample
+            else "test_title"
+            if is_demo
+            else "post_title"
+            if reset_type == "unknown"
+            else reset_type + "_title"
+        )
+        fields, timestamp = _notification_fields(
+            post, language, detected_at, reset_type=reset_type, sample=sample
+        )
         description, original = _notification_text(post, translation, language, detected_at)
 
         primary: dict[str, Any] = {
-            "title": message("sample_title")
-            if sample
-            else message("test_title")
-            if is_demo
-            else message("post_title"),
+            "title": message(title_key),
             "description": description,
-            "color": SAMPLE_COLOR if is_demo or sample else EMBED_COLOR,
+            "color": color,
             "fields": fields,
             "footer": {"text": "tibot"},
         }
@@ -256,9 +285,7 @@ class DiscordNotifier:
             primary["timestamp"] = timestamp
         embeds = [primary]
         if translation.provider != "none" or translation.failed:
-            embeds.append(
-                {"title": message("original"), "description": original, "color": EMBED_COLOR}
-            )
+            embeds.append({"title": message("original"), "description": original, "color": color})
         # Both excerpts plus metadata stay below the total 6000-unit budget.
         if _embed_units(embeds) > MAX_EMBED_UNITS:
             raise DeliveryError("Notification exceeds Discord's embed budget.")

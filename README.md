@@ -16,6 +16,7 @@ The free [Codex Reset feed](https://codex-reset.com/) is curated. It includes se
 
 - English, Japanese, Korean, Simplified Chinese, and Traditional Chinese interface messages, notification labels, and command descriptions. Each channel and user can choose a language independently.
 - Original post text, source link, post timestamp, and detection timestamp in Discord embeds. Discord renders absolute and relative times in each viewer's local format.
+- Global and Banked reset labels derived from the original post, including combined announcements and posts whose reset type is unspecified.
 - Optional post translation into the selected non-English language through the free MyMemory service. Translation errors fall back to the original text. English destinations use the original text without calling a translation service.
 - Native embeds for alerts, command replies, status and help. Open the original post or translate it privately with the buttons below each alert.
 - Slash commands for channel subscriptions, personal DMs, individual mentions, and language settings.
@@ -142,6 +143,21 @@ Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does 
 The **View on X** button opens the source post. **Translate** opens a private language picker; it uses the original stored post and does not modify the shared message. The English option shows the original. Translation uses the configured provider, and failures retain the original text. New notification buttons remain usable after restarts when the data directory is retained.
 
 Configuration replies are visible only to the person running the command. A DM subscription is global per user and can coexist with channel subscriptions. Channel mentions support up to 50 individual users. Only registered users appear in the spoiler text; roles, `@everyone`, and `@here` are excluded.
+
+## Reset types
+
+Notifications show a reset type based on the original English post:
+
+| Label | Meaning |
+| --- | --- |
+| **Global reset** | An automatic reset of the eligible usage allowances. |
+| **Banked reset** | A reset saved to an account for later use. Receiving it does not itself refresh usage. |
+| **Global + Banked reset** | The post describes both an automatic reset and a separate banked reset. |
+| **Not specified** | The post does not provide enough information to distinguish the types. |
+
+The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. A generic update such as “the reset is done” remains **Not specified**; the bot does not infer its type from the timing of other posts or the feed's `scope` label. All keyword-matching posts still qualify for notification.
+
+These labels describe the reset type, not whether a rollout has finished or an individual account is eligible. “Global” refers to the accounts and allowances covered by the offer. See OpenAI's [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) for the official definitions.
 
 ## Configuration
 

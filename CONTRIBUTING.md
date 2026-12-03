@@ -56,6 +56,7 @@ These commands do not send Discord messages. Use your own dedicated bot and test
 | `tibot/multidelivery.py` | Delivery to multiple destinations with registered channel mentions. |
 | `tibot/app.py` | Synchronous single-channel delivery runner. |
 | `tibot/delivery.py` | Safe, bounded Discord embed payloads and message API requests. |
+| `tibot/reset_types.py` | Local classification of Global, Banked, combined, and unspecified reset posts. |
 | `tibot/retry.py` | Shared retry timing for polling and delivery. |
 | `tibot/http.py` | Bounded HTTP requests, redacted errors, and service cooldowns. |
 | `tibot/sources.py` | Public feed and optional X API adapters. |

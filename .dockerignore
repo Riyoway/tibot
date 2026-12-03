@@ -1,0 +1,6 @@
+**
+!tibot/
+!tibot/**
+tibot/**/__pycache__/
+tibot/**/*.pyc
+!requirements.txt

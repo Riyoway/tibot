@@ -30,12 +30,7 @@ notepad .env
 `.env` の `DISCORD_BOT_TOKEN` に取得した Token を入力します。通常はチャンネル ID やメンション ID の入力は不要です。
 
 ```dotenv
-SOURCE=tracker
 DISCORD_BOT_TOKEN=ここに自分のBotトークン
-DEFAULT_LANGUAGE=en
-TRANSLATION_PROVIDER=mymemory
-POLL_SECONDS=60
-KEYWORDS=reset
 ```
 
 X API キーや翻訳 API キーは不要です。以下で仮想環境を作成し、依存パッケージをインストールして起動します。

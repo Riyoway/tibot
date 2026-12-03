@@ -66,6 +66,14 @@ class ConfigTests(unittest.TestCase):
         with patch.dict(os.environ, {"TRANSLATION_PROVIDER": "none"}, clear=True):
             Config.from_env(self.path).validate(translation=True)
 
+    def test_minimal_env_is_sufficient_for_default_gateway(self):
+        template = Path(__file__).resolve().parents[1] / ".env.example"
+        self.assertEqual(template.read_text(encoding="utf-8").strip(), "DISCORD_BOT_TOKEN=")
+        self.write(f"DISCORD_BOT_TOKEN={SECRET}\n")
+        config = Config.from_env(self.path)
+        config.validate(source=True, translation=True, gateway=True)
+        self.assertEqual(config, Config(discord_bot_token=SECRET))
+
     def test_default_language_is_explicit_and_validated(self):
         self.write("DEFAULT_LANGUAGE=ja\n")
         self.assertEqual(Config.from_env(self.path).default_language, "ja")

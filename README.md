@@ -36,14 +36,9 @@ Copy `.env.example` to `.env`, then set the token locally:
 
 ```dotenv
 DISCORD_BOT_TOKEN=your_bot_token
-SOURCE=tracker
-DEFAULT_LANGUAGE=en
-TRANSLATION_PROVIDER=mymemory
-POLL_SECONDS=60
-KEYWORDS=reset
 ```
 
-Keep `.env` private. Channel and user IDs can remain blank; use slash commands to register notification destinations.
+Keep `.env` private. The bot obtains its application ID after login and reads channel and user IDs from Discord interactions. Use slash commands to register notification destinations; no IDs are required in `.env`.
 
 ### 3. Install and run
 
@@ -121,7 +116,7 @@ Interface strings are translated locally from bundled catalogs; they need no tra
 
 MyMemory is an optional anonymous service with usage and request-size limits. Posts that are too long or unsuitable for a request, quota errors, and service failures fall back to the original. The bot does not automatically switch to a paid provider.
 
-Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does **not** disable localized menus, replies, or embed labels. Optional DeepL and local Ollama adapters also support the selected target language; their configuration is in `.env.example`.
+Set `TRANSLATION_PROVIDER=none` to disable post translation entirely. This does **not** disable localized menus, replies, or embed labels. Optional DeepL and local Ollama adapters also support the selected target language; see the optional configuration below.
 
 ## Slash commands
 
@@ -142,7 +137,7 @@ Configuration replies are visible only to the person running the command. A DM s
 
 ## Configuration
 
-Environment variables override `.env`. Restart the bot after changing environment configuration. Slash-command settings take effect without restarting.
+Only `DISCORD_BOT_TOKEN` is required for the default setup. Add optional variables to `.env` only when overriding the built-in defaults. Environment variables override `.env`. Restart the bot after changing environment configuration; slash-command settings take effect without restarting.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -155,7 +150,9 @@ Environment variables override `.env`. Restart the bot after changing environmen
 | `KEYWORDS` | `reset` | Comma-separated, case-insensitive substring matches. |
 | `DATA_DIR` | `./data` | Persistent SQLite data directory. |
 
-Optional `.env` channel and individual-user IDs are imported once when the channel can be verified as a server text channel. Subsequent changes should use slash commands. Role IDs are not used for Ghost Ping.
+For optional provider overrides, set `SOURCE=x` with `X_BEARER_TOKEN` (the official X API may incur charges). The X user ID is looked up automatically unless `X_USER_ID` is explicitly supplied. For translation, set `TRANSLATION_PROVIDER=deepl` with `DEEPL_API_KEY` or `TRANSLATION_PROVIDER=ollama` with `OLLAMA_MODEL` (and `OLLAMA_URL` if not local). The DeepL API endpoint is inferred from the key unless `DEEPL_API_URL` is supplied.
+
+Existing installations can still import legacy `DISCORD_CHANNEL_ID` and `MENTION_USER_IDS` settings once. Use slash commands for new subscriptions. Role IDs are not used for Ghost Ping.
 
 ## Verification and development
 

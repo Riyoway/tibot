@@ -93,7 +93,7 @@ class DeliveryTests(unittest.TestCase):
                     colors.add(embed["color"])
         self.assertEqual(len(colors), 4)
 
-    def test_generic_completion_has_its_own_title_and_separate_type_and_status(self):
+    def test_tibo_generic_completion_defaults_to_global_in_all_languages(self):
         original = "My dot just confirmed that the reset is done"
         for language in SUPPORTED_LANGUAGES:
             with self.subTest(language=language):
@@ -104,10 +104,10 @@ class DeliveryTests(unittest.TestCase):
                 )
                 embed = payload["embeds"][0]
                 fields = {field["name"]: field["value"] for field in embed["fields"]}
-                self.assertEqual(embed["title"], text("embed.completed_title", language))
+                self.assertEqual(embed["title"], text("embed.global_title", language))
                 self.assertEqual(
                     fields[text("embed.reset_type", language)],
-                    text("embed.reset_unknown", language),
+                    text("embed.reset_global", language),
                 )
                 self.assertEqual(
                     fields[text("embed.reset_status", language)],
@@ -214,7 +214,7 @@ class DeliveryTests(unittest.TestCase):
     def test_translation_cannot_change_reset_category(self):
         for original, expected in (
             ("Banked reset is online", "banked"),
-            ("My dot just confirmed that the reset is done", "unknown"),
+            ("My dot just confirmed that the reset is done", "global"),
         ):
             with self.subTest(original=original):
                 payload = DiscordNotifier(config(), FakeHTTP()).build_payload(

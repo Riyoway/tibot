@@ -14,6 +14,7 @@ from tibot.reset_context import (
     bind_reset_context,
     post_analysis,
 )
+from tibot.reset_types import analyze_reset_post
 from tibot.routes import Routes
 from tibot.state import State, matches_post
 
@@ -25,6 +26,122 @@ def post(id, offset, text, **kwargs):
 
 
 class ResetContextTests(unittest.TestCase):
+    def test_tibo_completion_default_does_not_rewrite_text_evidence(self):
+        body = "My dot just confirmed that the reset is done"
+        self.assertEqual(analyze_reset_post(body).reset_type, "unknown")
+        for username in ("thsottiaux", "THSOTTIAUX"):
+            with self.subTest(username=username):
+                analysis = post_analysis(post("100", 0, body, username=username))
+                self.assertEqual(analysis.reset_type, "global")
+                self.assertEqual(analysis.phase, "completed")
+                self.assertEqual(analysis.signals[0].rule, "tibo_completion_default")
+        other = post_analysis(post("100", 0, body, username="someone_else"))
+        self.assertEqual(other.reset_type, "unknown")
+        self.assertEqual(other.phase, "completed")
+
+    def test_completion_default_requires_an_asserted_reset_completion(self):
+        for body in (
+            "Done.",
+            "The migration is done.",
+            "Is the reset done?",
+            "The reset is not done.",
+            "Maybe the reset is done.",
+            "The reset will be done tomorrow.",
+            "The reset is propagating.",
+            "The reset is almost done.",
+            "The reset is done. Correction: it is not done yet.",
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(post_analysis(post("100", 0, body)).reset_type, "unknown")
+        self.assertFalse(matches_post(post("100", 0, "Done."), ("reset",)))
+
+    def test_explicit_banked_and_same_post_references_block_global_default(self):
+        for body in (
+            "The banked reset is done.",
+            "Reset is done. Banked.",
+            "Banked reset. Done.",
+            "Banked reset tomorrow. The reset is done.",
+            "The reset is done. A banked reset.",
+        ):
+            with self.subTest(body=body):
+                analysis = post_analysis(post("100", 0, body))
+                self.assertEqual(analysis.reset_type, "banked")
+                self.assertFalse(any(signal.reset_type == "global" for signal in analysis.signals))
+
+    def test_separate_future_banked_grant_does_not_retype_generic_completion(self):
+        analysis = post_analysis(
+            post("100", 0, "The reset is done. Another banked reset tomorrow.")
+        )
+        self.assertEqual(
+            {(signal.reset_type, signal.phase) for signal in analysis.signals},
+            {("global", "completed"), ("banked", "announced")},
+        )
+        untyped_plan = post_analysis(post("100", 0, "The reset is done. Another reset tomorrow."))
+        self.assertEqual(
+            {(signal.reset_type, signal.phase) for signal in untyped_plan.signals},
+            {("global", "completed"), ("unknown", "announced")},
+        )
+
+    def test_default_and_explicit_completion_do_not_duplicate_an_event(self):
+        for body in (
+            "The reset is done. The global reset is complete.",
+            "The global reset is complete. The reset is done.",
+        ):
+            with self.subTest(body=body):
+                signals = post_analysis(post("100", 0, body)).signals
+                self.assertEqual(len(signals), 1)
+                self.assertEqual(signals[0].reset_type, "global")
+                self.assertEqual(signals[0].phase, "completed")
+                self.assertNotEqual(signals[0].rule, "tibo_completion_default")
+
+    def test_verified_banked_context_overrides_tibo_default(self):
+        parent = post("100", 0, "Loading a banked reset.")
+        for body in ("Done.", "The reset is done."):
+            with self.subTest(body=body):
+                child = post("200", 60, body, reply_to_id="100")
+                linked = bind_reset_context(child, {"100": parent})
+                self.assertEqual(linked.reset_context_id, "100")
+                self.assertEqual(post_analysis(linked).reset_type, "banked")
+
+    def test_untyped_reset_parent_allows_tibo_completion_default(self):
+        parent = post("100", 0, "Reset tomorrow.")
+        child = post("200", 60, "Done.", reply_to_id="100")
+        linked = bind_reset_context(child, {"100": parent})
+        self.assertEqual(linked.reset_context_type, "unspecified")
+        self.assertEqual(post_analysis(linked).reset_type, "global")
+        self.assertEqual(post_analysis(linked).phase, "completed")
+        self.assertTrue(matches_post(linked, ("reset",)))
+
+    def test_ambiguous_context_blocks_default_even_with_explicit_reset_word(self):
+        for body in ("Global and banked resets tomorrow.", "I applied a banked reset."):
+            with self.subTest(parent=body):
+                parent = post("100", 0, body)
+                child = post("200", 60, "The reset is done.", reply_to_id="100")
+                linked = bind_reset_context(child, {"100": parent})
+                self.assertEqual(linked.reset_context_id, "100")
+                self.assertEqual(linked.reset_context_type, "unknown")
+                self.assertEqual(post_analysis(linked).reset_type, "unknown")
+                final = post("300", 120, "Done.", quoted_post_id="200")
+                chained = bind_reset_context(final, {p.id: p for p in (parent, child)})
+                self.assertEqual(chained.reset_context_type, "unknown")
+                self.assertEqual(post_analysis(chained).reset_type, "unknown")
+
+    def test_ambiguous_context_survives_an_untyped_timing_or_rollout_update(self):
+        for root_body in ("Global and banked resets tomorrow.", "I applied a banked reset."):
+            for middle_body, expected in (
+                ("Reset tomorrow.", "unknown"),
+                ("The reset is propagating.", "unknown"),
+                ("Global reset tomorrow.", "global"),
+                ("Another reset tomorrow.", "global"),
+            ):
+                with self.subTest(root=root_body, middle=middle_body):
+                    root = post("100", 0, root_body)
+                    middle = post("200", 60, middle_body, reply_to_id="100")
+                    child = post("300", 120, "Done.", quoted_post_id="200")
+                    linked = bind_reset_context(child, {p.id: p for p in (root, middle)})
+                    self.assertEqual(post_analysis(linked).reset_type, expected)
+                    self.assertEqual(post_analysis(linked).phase, "completed")
+
     def test_legacy_json_is_hashable_and_keeps_defaults(self):
         old = '{"id":"100","text":"Reset done","created_at":"2026-12-02T00:00:00Z"}'
         value = Post(**json.loads(old))
@@ -127,8 +244,17 @@ class ResetContextTests(unittest.TestCase):
 
 class PersistedResetContextTests(unittest.TestCase):
     def test_late_parent_refreshes_pending_context_and_preserves_translation(self):
-        for state_type in (State, Routes):
-            with self.subTest(state_type=state_type), tempfile.TemporaryDirectory() as directory:
+        cases = (
+            (State, "Global reset by EOD.", "global"),
+            (Routes, "Global reset by EOD.", "global"),
+            (State, "Loading a banked reset.", "banked"),
+            (Routes, "Loading a banked reset.", "banked"),
+        )
+        for state_type, parent_text, expected_type in cases:
+            with (
+                self.subTest(state_type=state_type, parent=parent_text),
+                tempfile.TemporaryDirectory() as directory,
+            ):
                 state = state_type(Path(directory))
                 if isinstance(state, Routes):
                     state.enable("10", "guild", "20", now=START)
@@ -141,8 +267,12 @@ class PersistedResetContextTests(unittest.TestCase):
 
                 ingest([], START)
                 child = post("200", 10, "The reset is done.", reply_to_id="100")
-                parent = post("100", -10, "Global reset by EOD.")
+                parent = post("100", -10, parent_text)
                 self.assertEqual(ingest([child], START + 20), 1)
+                self.assertEqual(
+                    post_analysis(state.pending("10", now=START + 20)[0]["post"]).reset_type,
+                    "global",
+                )
                 cached_translation = json.dumps(asdict(Translation("完了", "mymemory")))
                 with state.db:
                     state.db.execute(
@@ -152,6 +282,7 @@ class PersistedResetContextTests(unittest.TestCase):
                 self.assertEqual(ingest([parent, child], START + 30), 0)
                 pending = state.pending("10", now=START + 30)[0]
                 self.assertEqual(pending["post"].reset_context_id, "100")
+                self.assertEqual(post_analysis(pending["post"]).reset_type, expected_type)
                 self.assertEqual(pending["translation"].text, "完了")
                 state.sent("10", "200", "999", now=START + 31)
                 self.assertEqual(ingest([child], START + CONTEXT_MAX_AGE + 60), 0)

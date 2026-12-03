@@ -18,7 +18,7 @@ X documents its public embedding interface in the [oEmbed API reference](https:/
 
 An automatic usage reset and a banked grant are different actions. A banked grant can be distributed to everyone while still requiring later redemption. An automatic reset can cover only selected plans. OpenAI's [reset definitions](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex) explicitly distinguish these mechanisms and account eligibility.
 
-The classifier uses **Global** for direct or automatic replenishment of the eligible usage allowance. The word does not mean every account is covered. **Banked** means a stored reset that can be redeemed later. An unspecified reset remains **Not specified**.
+The text-only classifier uses **Global** for direct or automatic replenishment of the eligible usage allowance. The word does not mean every account is covered. **Banked** means a stored reset that can be redeemed later. An unspecified reset remains unspecified in these evidence annotations. The runtime notification policy described below can supply a Global default.
 
 The phases describe statements in the post:
 
@@ -49,7 +49,7 @@ Each action retains its own phase. A post reporting an earlier completion and a 
 | [November 1](https://x.com/thsottiaux/status/2116942192497533418) | A request for a banked reset is not a grant, even when the author is Tibo. |
 | [November 11](https://x.com/thsottiaux/status/2120410480204525936) | A tentative banked-reset hint does not establish a firm announcement or completed delivery. |
 | [December 2](https://x.com/thsottiaux/status/2127987172976529572) | The previous propagation completed and another reset was promised. The official quote links the earlier action to the December 1 Global announcement. |
-| [December 3](https://x.com/thsottiaux/status/2128395632465576043) | Completion is explicit. The post has no verified quote or reply target, and its own body does not specify Global or Banked. Type remains unspecified. |
+| [December 3](https://x.com/thsottiaux/status/2128395632465576043) | Completion is explicit. The post has no verified quote or reply target, and its own body does not specify Global or Banked. The evidence annotation remains unspecified; the runtime notification policy displays Global / Completed. |
 
 ## Source problems found during collection
 
@@ -63,6 +63,8 @@ Each action retains its own phase. A post reporting an earlier completion and a 
 ## Runtime boundaries
 
 Classification is a pure local operation on original text. There is no LLM call, model download, additional API key, or paid inference service. Translation cannot alter the labels.
+
+The notification layer applies an author-specific default after text and linked-context analysis: a supported but untyped completion from `@thsottiaux` is displayed as **Global / Completed**. Explicit Banked evidence takes priority, and ambiguous Banked or mixed context blocks the default. A separate future Banked grant retains its own state. Bare completion words without a reset referent and other authors do not receive this default. The rule is recorded as `tibo_completion_default`; it does not change the independent historical annotations or the text-only evaluator's results.
 
 For linked updates, the source must provide an explicit reply or quote ID. Only previously observed posts from the same author and source are eligible. The cache is bounded to 512 observations per source and 14 days, and traversal stops after two edges. It is stored transactionally with ingestion and survives restarts. Historical observations seed context without replaying old notifications.
 

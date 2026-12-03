@@ -153,7 +153,7 @@ Notifications show a reset type based on the original English post:
 | **Global reset** | An automatic reset of the eligible usage allowances. |
 | **Banked reset** | A reset saved to an account for later use. Receiving it does not itself refresh usage. |
 | **Global + Banked reset** | The post describes both an automatic reset and a separate banked reset. |
-| **Not specified** | The post does not provide enough information to distinguish the types. |
+| **Not specified** | Neither the original evidence nor the completion default below resolves the type. |
 
 The classifier runs locally using fixed rules, with no API key or translation service. It uses the original text, so translating the post does not change its category. It does not use a feed's editorial event labels, `scope`, or a nearby post's timing as classification evidence. All keyword-matching posts still qualify for notification.
 
@@ -166,7 +166,9 @@ Each reset action retains its own type and state:
 | **Completed** | A direct or unspecified reset is reported complete. |
 | **Available to use** | A banked grant is reported delivered for later redemption. |
 
-A Global completion and a Banked promise in the same post appear as separate **Reset updates**. Historical banked balances do not establish a new grant. An explicit generic completion still shows **Reset complete** with **Reset type: Not specified** when its subtype cannot be established. Questions, hints, and uncertain wording can remain unclassified while their original text is retained.
+A Global completion and a Banked promise in the same post appear as separate **Reset updates**. Historical banked balances do not establish a new grant. Questions, hints, and uncertain wording can remain unclassified while their original text is retained.
+
+For `@thsottiaux`, a completed reset without a specified type, such as **the reset is done**, defaults to **Global · Automatic / Completed**. Explicit Banked wording and verified Banked reply/quote context take priority. Ambiguous mixed announcements and possible same-post Banked references block this default; a clearly separate future Banked grant keeps its own state. This is a notification policy for the monitored author, not a claim that the word *done* itself identifies a Global reset. It does not apply to other authors, unspecified future plans, or standalone **Done** without a reset referent.
 
 Short updates can use explicit reply or quote links to observed posts by the same author. The bot follows at most two links, keeps up to 512 observations per source for 14 days, and shows a **Context** link when that evidence changes the classification. It never copies a parent's completion state. A parent mentioning both types cannot make a bare confirmation mean that both completed. The default `reset` keyword also permits unambiguous short reset updates; other configured keywords keep literal substring matching.
 

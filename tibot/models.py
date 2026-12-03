@@ -20,6 +20,8 @@ class Post:
     # Derived only from observed same-author references, never time proximity.
     # Scalar defaults keep old outbox JSON and translation-cache keys compatible.
     reset_context_id: str = ""
+    # "unspecified" is an untyped parent; "unknown" retains an ambiguity guard
+    # for mixed announcements, completed Banked redemptions, and legacy records.
     reset_context_type: str = ""
 
     @property

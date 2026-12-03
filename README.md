@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/tibot.webp" alt="tibot" width="200" />
+</p>
+
 # tibot
 
 **v1.0.0** · Discord notifications for reset-related posts from [@thsottiaux](https://x.com/thsottiaux).
